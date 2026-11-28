@@ -11,7 +11,7 @@
 
 pkgname=krdc-m-git
 _name=krdc-m
-pkgver=26.08.2.r0.g0000000
+pkgver=26.08.3.r0.g0000000
 pkgrel=1
 pkgdesc='KDE remote desktop client for RDP and VNC, with AV1 (fork of KRDC)'
 arch=(x86_64)
