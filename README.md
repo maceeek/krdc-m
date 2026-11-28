@@ -1,7 +1,7 @@
 # KRDC-M
 
 KRDC-M is a fork of [KRDC](https://invent.kde.org/network/krdc), the remote
-desktop client of KDE, based on its 26.08 release (26.08.2). It is the client
+desktop client of KDE, based on its 26.08 release (26.08.3). It is the client
 counterpart of [KRdp-M](https://github.com/maceeek/krdp-m), the fork of the RDP
 server of KDE Plasma, and builds as a drop-in replacement of the `krdc`
 package. For Arch Linux and CachyOS see
