@@ -9,8 +9,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: krdc\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-03-04 00:45+0000\n"
-"PO-Revision-Date: 2026-09-25 22:07+0300\n"
+"POT-Creation-Date: 2026-11-26 03:14+0000\n"
+"PO-Revision-Date: 2026-11-06 14:30+0200\n"
 "Last-Translator: Liudas Ališauskas <liudas@akmc.lt>\n"
 "Language-Team: Lithuanian <kde-i18n-lt@kde.org>\n"
 "Language: lt\n"
@@ -19,7 +19,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=4; plural=(n==1 ? 0 : n%10>=2 && (n%100<10 || n"
 "%100>=20) ? 1 : n%10==0 || (n%100>10 && n%100<20) ? 2 : 3);\n"
-"X-Generator: Poedit 3.9\n"
+"X-Generator: Poedit 3.10\n"
 
 #, kde-format
 msgctxt "NAME OF TRANSLATORS"
@@ -31,7 +31,7 @@ msgctxt "EMAIL OF TRANSLATORS"
 msgid "Your emails"
 msgstr "laisve@gmail.com, liudas@akmc.lt, <>"
 
-#: bookmarkmanager.cpp:37
+#: bookmarkmanager.cpp:125
 #, kde-format
 msgid "History"
 msgstr "Istorija"
@@ -214,12 +214,13 @@ msgstr "Konfigūruoti…"
 msgid "Remove"
 msgstr "Šalinti"
 
-#: config/hostpreferenceslist.cpp:99 mainwindow.cpp:292 mainwindow.cpp:698
+#: config/hostpreferenceslist.cpp:99 mainwindow.cpp:338 mainwindow.cpp:957
+#: mainwindow.cpp:973
 #, kde-format
 msgid "Unusable URL"
 msgstr "Netinkamas naudoti URL"
 
-#: config/hostpreferenceslist.cpp:99 mainwindow.cpp:698
+#: config/hostpreferenceslist.cpp:99 mainwindow.cpp:973
 #, kde-format
 msgid "The selected host cannot be handled."
 msgstr "Nepavyko apdoroti pasirinkto mazgo."
@@ -240,8 +241,7 @@ msgstr "Bendra konfigūracija"
 msgid "Hosts"
 msgstr "Mazgai"
 
-#: config/preferencesdialog.cpp:28 core/hostpreferences.cpp:213
-#: core/hostpreferences.cpp:217
+#: config/preferencesdialog.cpp:28 core/hostpreferences.cpp:308
 #, kde-format
 msgid "Host Configuration"
 msgstr "Mazgų konfigūracija"
@@ -306,7 +306,640 @@ msgstr[1] "Prieš %1 metus"
 msgstr[2] "Prieš %1 metų"
 msgstr[3] "Prieš %1 metus"
 
-#: core/hostpreferences.cpp:220
+#: connectionstatuswidget.cpp:63
+#, kde-format
+msgctxt "@info:status connection step"
+msgid "Not started"
+msgstr "Nepradėta"
+
+#: connectionstatuswidget.cpp:66
+#, kde-format
+msgctxt "@info:status connection step"
+msgid "Done"
+msgstr "Atlikta"
+
+#: connectionstatuswidget.cpp:69
+#, kde-format
+msgctxt "@info:status connection step"
+msgid "Failed"
+msgstr "Nepavyko"
+
+#: connectionstatuswidget.cpp:72
+#, kde-format
+msgctxt "@info:status connection step"
+msgid "Information"
+msgstr "Informacija"
+
+#: connectionstatuswidget.cpp:244
+#, kde-format
+msgctxt "@info"
+msgid "Diagnostic information copied to the clipboard"
+msgstr "Diagnostinė informacija nukopijuota į iškarpinę"
+
+#: connectionstatuswidget.cpp:251
+#, kde-format
+msgctxt "@title"
+msgid "Connecting to %1"
+msgstr "Jungiamasi prie %1"
+
+#: connectionstatuswidget.cpp:252
+#, kde-format
+msgctxt "@info diagnostic timeline"
+msgid "Connecting to %1"
+msgstr "Jungiamasi prie %1"
+
+#: connectionstatuswidget.cpp:268
+#, kde-format
+msgctxt "@action:button"
+msgid "Cancel"
+msgstr "Atsisakyti"
+
+#: connectionstatuswidget.cpp:329
+#, kde-format
+msgctxt "@info:status connection step"
+msgid "In progress"
+msgstr "Eigoje"
+
+#: connectionstatuswidget.cpp:405
+#, kde-format
+msgctxt "@info connection step"
+msgid "Looking up the server address"
+msgstr "Ieškoma serverio adreso"
+
+#: connectionstatuswidget.cpp:407
+#, kde-format
+msgctxt "@info connection step"
+msgid "Opening the SSH tunnel"
+msgstr "Atveriamas SSH tunelis"
+
+#: connectionstatuswidget.cpp:409
+#, kde-format
+msgctxt "@info connection step"
+msgid "Opening a network connection"
+msgstr "Atveriamas tinklo ryšys"
+
+#: connectionstatuswidget.cpp:411
+#, kde-format
+msgctxt "@info connection step"
+msgid "Securing the connection"
+msgstr "Užtikrinamas ryšio saugumas"
+
+#: connectionstatuswidget.cpp:413
+#, kde-format
+msgctxt "@info connection step"
+msgid "Logging in"
+msgstr "Prisijungiama prie kompiuterio paskyros"
+
+#: connectionstatuswidget.cpp:415
+#, kde-format
+msgctxt "@info connection step"
+msgid "Starting the remote session"
+msgstr "Pradedamas nuotolinis seansas"
+
+#: connectionstatuswidget.cpp:417
+#, kde-format
+msgctxt "@info connection step"
+msgid "Reconnecting"
+msgstr "Jungiamasi iš naujo"
+
+#: connectionstatuswidget.cpp:427
+#, kde-format
+msgctxt "@info connection step"
+msgid "Server address resolved"
+msgstr "Nustatytas serverio adresas"
+
+#: connectionstatuswidget.cpp:429
+#, kde-format
+msgctxt "@info connection step"
+msgid "SSH tunnel established"
+msgstr "SSH tunelis užmegztas"
+
+#: connectionstatuswidget.cpp:431
+#, kde-format
+msgctxt "@info connection step"
+msgid "Network connection established"
+msgstr "Tinklo ryšys užmegztas"
+
+#: connectionstatuswidget.cpp:433
+#, kde-format
+msgctxt "@info connection step"
+msgid "Connection secured"
+msgstr "Ryšys apsaugotas"
+
+#: connectionstatuswidget.cpp:436
+#, kde-format
+msgctxt "@info connection step"
+msgid "Access granted"
+msgstr "Prieiga suteikta"
+
+#: connectionstatuswidget.cpp:438
+#, kde-format
+msgctxt "@info connection step"
+msgid "Remote session started"
+msgstr "Pradėtas nuotolinis seansas"
+
+#: connectionstatuswidget.cpp:448
+#, kde-format
+msgctxt "@info"
+msgid "Resolved to %1."
+msgstr "Nustatyta į %1."
+
+#: connectionstatuswidget.cpp:460
+#, kde-format
+msgctxt "@info diagnostic timeline"
+msgid "Local address lookup failed: %1"
+msgstr "Vietinio adreso paieškos patyrė nesėkmę: %1"
+
+#: connectionstatuswidget.cpp:468
+#, kde-format
+msgctxt "@info diagnostic timeline"
+msgid "%1 resolved to %2"
+msgstr "%1 nustatyta į %2"
+
+#: connectionstatuswidget.cpp:500
+#, kde-format
+msgctxt "@info diagnostic timeline"
+msgid "Connecting to the remote desktop service"
+msgstr "Prisijungiama prie nuotolinio darbalaukio tarnybos"
+
+#: connectionstatuswidget.cpp:507
+#, kde-format
+msgctxt "@info diagnostic timeline"
+msgid "Authenticating"
+msgstr "Nustatoma tapatybė"
+
+#: connectionstatuswidget.cpp:511
+#, kde-format
+msgctxt "@info diagnostic timeline"
+msgid "Preparing the session"
+msgstr "Ruošiamas seansas"
+
+#: connectionstatuswidget.cpp:515
+#, kde-format
+msgctxt "@info diagnostic timeline"
+msgid "Connected"
+msgstr "Prisijungta"
+
+#: connectionstatuswidget.cpp:548
+#, kde-format
+msgctxt "@info diagnostic timeline"
+msgid "Connection dropped, reconnecting: %1"
+msgstr "Ryšys nutrūko, jungiamasi iš naujo: %1"
+
+#: connectionstatuswidget.cpp:548
+#, kde-format
+msgctxt "@info diagnostic timeline"
+msgid "Reconnected"
+msgstr "Prisijungta iš naujo"
+
+#: connectionstatuswidget.cpp:561
+#, kde-format
+msgctxt "@info"
+msgid "KRDC keeps trying until the connection is back."
+msgstr "KRDC bando tol, kol ryšys bus sugrąžintas."
+
+#: connectionstatuswidget.cpp:565
+#, kde-format
+msgctxt "@title"
+msgid "Connection to %1 interrupted"
+msgstr "Ryšys su %1 pertrauktas"
+
+#: connectionstatuswidget.cpp:567
+#, kde-format
+msgctxt "@action:button"
+msgid "Disconnect"
+msgstr "Atsijungti"
+
+#: connectionstatuswidget.cpp:577
+#, kde-format
+msgctxt "@info diagnostic timeline"
+msgid "Failed while: %1"
+msgstr "Nepavyko, kai: %1"
+
+#: connectionstatuswidget.cpp:658
+#, kde-format
+msgctxt "@title"
+msgid "Session with %1 ended"
+msgstr "Seansas su %1 pasibaigė"
+
+#: connectionstatuswidget.cpp:660
+#, kde-format
+msgctxt "@title"
+msgid "Connection to %1 lost"
+msgstr "Ryšys su %1 nutrūko"
+
+#: connectionstatuswidget.cpp:662
+#, kde-format
+msgctxt "@title"
+msgid "Could not connect to %1"
+msgstr "Nepavyko prisijungti prie %1"
+
+#: connectionstatuswidget.cpp:668
+#, kde-format
+msgctxt "@action:button"
+msgid "Reconnect"
+msgstr "Prisijungti iš naujo"
+
+#: connectionstatuswidget.cpp:668
+#, kde-format
+msgctxt "@action:button"
+msgid "Connect Again"
+msgstr "Prisijungti dar kartą"
+
+#: connectionstatuswidget.cpp:673
+#, kde-format
+msgctxt "@action:button"
+msgid "Edit Address"
+msgstr "Taisyti adresą"
+
+#: connectionstatuswidget.cpp:676
+#, kde-format
+msgctxt "@action:button"
+msgid "Edit Host Settings…"
+msgstr "Taisyti mazgo nuostatas…"
+
+#: connectionstatuswidget.cpp:678
+#, kde-format
+msgctxt "@action:button"
+msgid "Close Tab"
+msgstr "Užverti kortelę"
+
+#: connectionstatuswidget.cpp:716
+#, kde-format
+msgctxt "@action:button"
+msgid "Copy diagnostic information"
+msgstr "Kopijuoti diagnostinę informaciją"
+
+#: connectionstatuswidget.cpp:721
+#, kde-format
+msgctxt "@action:button"
+msgid "Hide details"
+msgstr "Slėpti išsamesnę informaciją"
+
+#: connectionstatuswidget.cpp:721
+#, kde-format
+msgctxt "@action:button"
+msgid "Show details"
+msgstr "Rodyti išsamiau"
+
+#: core/connectionerror.cpp:15
+#, kde-format
+msgctxt "@info connection stage"
+msgid "Setting up the SSH tunnel"
+msgstr "Paruošiamas SSH tunelis"
+
+#: core/connectionerror.cpp:17
+#, kde-format
+msgctxt "@info connection stage"
+msgid "Looking up the host name"
+msgstr "Ieškoma mazgo pavadinimo"
+
+#: core/connectionerror.cpp:19
+#, kde-format
+msgctxt "@info connection stage"
+msgid "Connecting to the server"
+msgstr "Jungiamasi prie serverio"
+
+#: core/connectionerror.cpp:21
+#, kde-format
+msgctxt "@info connection stage"
+msgid "Securing the connection"
+msgstr "Užtikrinamas ryšio saugumas"
+
+#: core/connectionerror.cpp:23
+#, kde-format
+msgctxt "@info connection stage"
+msgid "Logging in"
+msgstr "Prisijungiama prie kompiuterio paskyros"
+
+#: core/connectionerror.cpp:25
+#, kde-format
+msgctxt "@info connection stage"
+msgid "Starting the remote session"
+msgstr "Pradedamas nuotolinis seansas"
+
+#: core/connectionerror.cpp:27
+#, kde-format
+msgctxt "@info connection stage"
+msgid "Connection interrupted"
+msgstr "Ryšys pertrauktas"
+
+#: core/connectionerror.cpp:29
+#, kde-format
+msgctxt "@info connection stage"
+msgid "Session ended remotely"
+msgstr "Seansas pasibaigė nuotoliniu būdu"
+
+#: core/connectionerror.cpp:33
+#, kde-format
+msgctxt "@info connection stage"
+msgid "Unknown"
+msgstr "Nežinoma"
+
+#: core/connectionerror.cpp:45
+#, kde-format
+msgctxt "@title connection error"
+msgid "SSH tunnel failed"
+msgstr "SSH tunelis patyrė nesėkmę"
+
+#: core/connectionerror.cpp:47
+#, kde-format
+msgctxt "@info"
+msgid "Check the SSH tunnel user name and port in the host settings."
+msgstr "Patikrinkite mazgo nuostatose SSH tunelio naudotojo vardą ir prievadą."
+
+#: core/connectionerror.cpp:48
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Log in with an SSH client in a terminal to confirm that the server is "
+"reachable and your credentials work."
+msgstr ""
+"Prisijunkite naudodami SSH kliento programą terminale, kad patvirtintumėte, "
+"jog serveris yra pasiekiamas, o jūsų prisijungimo duomenys veikia."
+
+#: core/connectionerror.cpp:49
+#, kde-format
+msgctxt "@info"
+msgid ""
+"If you use key authentication, add the key to your SSH agent with ssh-add."
+msgstr ""
+"Jeigu naudojate tapatybės nustatymą raktu, tada pridėkite raktą į SSH agentą "
+"naudodami ssh-add."
+
+#: core/connectionerror.cpp:50
+#, kde-format
+msgctxt "@info"
+msgid "Make sure the SSH server allows port forwarding."
+msgstr "Įsitikinkite, kad SSH serveris leidžia prievadų peradresavimą."
+
+#: core/connectionerror.cpp:54
+#, kde-format
+msgctxt "@title connection error"
+msgid "Server not found"
+msgstr "Serveris nerastas"
+
+#: core/connectionerror.cpp:56
+#, kde-format
+msgctxt "@info"
+msgid "Check the spelling of the address."
+msgstr "Patikrinkite adreso rašybą."
+
+#: core/connectionerror.cpp:57
+#, kde-format
+msgctxt "@info"
+msgid "Connect to the network or VPN the computer is on."
+msgstr "Prisijunkite prie tinklo ar VPN, kuriame yra tas kompiuteris."
+
+#: core/connectionerror.cpp:58
+#, kde-format
+msgctxt "@info"
+msgid "Try the IP address of the computer instead of its name."
+msgstr "Vietoj kompiuterio pavadinimo, pabandykite naudoti jo IP adresą."
+
+#: core/connectionerror.cpp:63
+#, kde-format
+msgctxt "@title connection error"
+msgid "Server not reachable"
+msgstr "Serveris nepasiekiamas"
+
+#: core/connectionerror.cpp:65 core/connectionerror.cpp:145
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Make sure the remote computer is turned on, awake and connected to the "
+"network."
+msgstr ""
+"Įsitikinkite, kad nuotolinis kompiuteris yra įjungtas, aktyvioje būsenoje ir "
+"prijungtas prie tinklo."
+
+#: core/connectionerror.cpp:66 core/connectionerror.cpp:135
+#, kde-format
+msgctxt "@info"
+msgid "Check that remote desktop sharing is enabled on the remote computer."
+msgstr ""
+"Patikrinkite, ar nuotoliniame kompiuteryje įjungtas nuotolinis darbalaukio "
+"bendrinimas."
+
+#: core/connectionerror.cpp:67 core/connectionerror.cpp:136
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Check the port in the address. The defaults are 3389 for RDP and 5900 for "
+"VNC and SPICE."
+msgstr ""
+"Patikrinkite prievadą adrese. Numatytieji prievadai yra: 3389, skirtas RDP, "
+"o 5900, skirtas VNC ir SPICE."
+
+#: core/connectionerror.cpp:68 core/connectionerror.cpp:146
+#, kde-format
+msgctxt "@info"
+msgid "Check that no firewall blocks the connection."
+msgstr "Patikrinkite, ar jokia užkarda neblokuoja ryšio."
+
+#: core/connectionerror.cpp:73
+#, kde-format
+msgctxt "@title connection error"
+msgid "Secure connection failed"
+msgstr "Saugus ryšys patyrė nesėkmę"
+
+#: core/connectionerror.cpp:75
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Review the security settings for this host, or reset them to their defaults."
+msgstr ""
+"Peržiūrėkite šio mazgo saugumo nuostatas arba atstatykite jas į numatytąsias "
+"reikšmes."
+
+#: core/connectionerror.cpp:76
+#, kde-format
+msgctxt "@info"
+msgid ""
+"If the server certificate changed unexpectedly, confirm the change with the "
+"server administrator before accepting it."
+msgstr ""
+"Jei serverio liudijimas netikėtai pasikeitė, prieš jį priimdami, "
+"patvirtinkite pakeitimą pas serverio administratorių."
+
+#: core/connectionerror.cpp:80
+#, kde-format
+msgctxt "@title connection error"
+msgid "Authentication failed"
+msgstr "Nepavyko nustatyti tapatybės"
+
+#: core/connectionerror.cpp:82
+#, kde-format
+msgctxt "@info"
+msgid "Check the user name, password and domain, and that Caps Lock is off."
+msgstr ""
+"Patikrinkite naudotojo vardą, slaptažodį ir domeną ir užtikrinkite, kad "
+"nebūtų įjungtos didžiosios raidės."
+
+#: core/connectionerror.cpp:83
+#, kde-format
+msgctxt "@info"
+msgid "If you use a saved password, enter it again. It may be out of date."
+msgstr ""
+"Jeigu naudojate įrašytą slaptažodį, įveskite jį dar kartą. Gali būti, kad "
+"jis jau pasenęs."
+
+#: core/connectionerror.cpp:84
+#, kde-format
+msgctxt "@info"
+msgid ""
+"If the account is locked or expired, contact the administrator of the remote "
+"computer."
+msgstr ""
+"Jei paskyra užrakinta ar nebegalioja, susisiekite su nuotolinio kompiuterio "
+"administratoriumi."
+
+#: core/connectionerror.cpp:88
+#, kde-format
+msgctxt "@title connection error"
+msgid "Session setup failed"
+msgstr "Seanso sąranka patyrė nesėkmę"
+
+#: core/connectionerror.cpp:90
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Reset advanced options in the host settings, such as graphics acceleration "
+"or color depth, to their defaults."
+msgstr ""
+"Atstatykite mazgo nuostatose išplėstines parinktis, tokias kaip grafikos "
+"spartinimas ar spalvų skaičius, į jų numatytąsias reikšmes."
+
+#: core/connectionerror.cpp:91
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Ask the administrator of the remote computer whether new sessions are "
+"allowed. The number of users may be limited."
+msgstr ""
+"Paklauskite nuotolinio kompiuterio administratoriaus, ar leidžiami nauji "
+"seansai. Gali būti, kad naudotojų skaičius yra ribotas."
+
+#: core/connectionerror.cpp:96
+#, kde-format
+msgctxt "@title connection error"
+msgid "Network connection interrupted"
+msgstr "Tinklo ryšys pertrauktas"
+
+#: core/connectionerror.cpp:98
+#, kde-format
+msgctxt "@info"
+msgid "Check your network connection, then reconnect."
+msgstr "Patikrinkite savo ryšį, o tada bandykite dar kartą."
+
+#: core/connectionerror.cpp:99
+#, kde-format
+msgctxt "@info"
+msgid ""
+"If the remote computer restarted or went to sleep, wait until it is back, "
+"then reconnect."
+msgstr ""
+"Jei nuotolinis kompiuteris pasileido iš naujo ar įžengė į miego būseną, "
+"palaukite, kol jis sugrįš į įprastą veikseną, o tada bandykite prisijungti "
+"iš naujo."
+
+#: core/connectionerror.cpp:104
+#, kde-format
+msgctxt "@title connection error"
+msgid "Closed by the server"
+msgstr "Serveris užbaigė"
+
+#: core/connectionerror.cpp:109
+#, kde-format
+msgctxt "@title connection error"
+msgid "Unexpected error"
+msgstr "Netikėta klaida"
+
+#: core/connectionerror.cpp:118
+#, kde-format
+msgctxt "@label"
+msgid "It accepted the connection, then closed it before the session started."
+msgstr "Jis priėmė ryšį, o tada, dar seansui neprasidėjus, jį užbaigė."
+
+#: core/connectionerror.cpp:119
+#, kde-format
+msgctxt "@title connection error"
+msgid "Server closed the connection"
+msgstr "Serveris nutraukė ryšį"
+
+#: core/connectionerror.cpp:121
+#, kde-format
+msgctxt "@info"
+msgid ""
+"If another viewer is connected, close it. Some servers allow only one at a "
+"time."
+msgstr ""
+"Jei yra prisijungusi kita žiūryklė, užverkite ją. Kai kurie serveriai vienu "
+"metu leidžia tik vieną žiūryklę."
+
+#: core/connectionerror.cpp:122
+#, kde-format
+msgctxt "@info"
+msgid "Check that this port belongs to the remote desktop service you expect."
+msgstr ""
+"Patikrinkite, ar šis prievadas priklauso nuotolinio darbalaukio tarnybai, "
+"kurios tikitės."
+
+#: core/connectionerror.cpp:123
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Check the access and security settings of the server, or its log, for why it "
+"closed the connection."
+msgstr ""
+"Patikrinkite prieigos prie serverio ir jo saugumo nuostatas arba jo žurnalą, "
+"kad sužinotumėte, kodėl jis užbaigė ryšį."
+
+#: core/connectionerror.cpp:133
+#, kde-format
+msgctxt "@title connection error"
+msgid "Connection refused"
+msgstr "Ryšio atsisakyta"
+
+#: core/connectionerror.cpp:137
+#, kde-format
+msgctxt "@info"
+msgid "Check that no firewall on the remote computer rejects the connection."
+msgstr ""
+"Patikrinkite, ar jokia nuotoliniame kompiuteryje esanti užkarda neatmeta "
+"ryšio."
+
+#: core/connectionerror.cpp:143
+#, kde-format
+msgctxt "@title connection error"
+msgid "Server not responding"
+msgstr "Serveris neatsako"
+
+#: core/connectionerror.cpp:147 core/connectionerror.cpp:156
+#, kde-format
+msgctxt "@info"
+msgid "Check that the address is right."
+msgstr "Patikrinkite, ar adresas yra teisingas."
+
+#: core/connectionerror.cpp:153
+#, kde-format
+msgctxt "@title connection error"
+msgid "No route to the server"
+msgstr "Nėra maršruto į serverį"
+
+#: core/connectionerror.cpp:155
+#, kde-format
+msgctxt "@info"
+msgid "Connect to the network or VPN the remote computer is on."
+msgstr "Prisijunkite prie tinklo ar VPN, kuriame yra nuotolinis kompiuteris."
+
+#: core/hostpreferences.cpp:306
+#, kde-format
+msgctxt "@title:window %1 is a host name"
+msgid "Connect to %1"
+msgstr "Prisijungti prie %1"
+
+#: core/hostpreferences.cpp:313
 #, kde-format
 msgid ""
 "Note that settings might only apply when you connect next time to this host."
@@ -314,15 +947,34 @@ msgstr ""
 "Turėkite omenyje, kad gali būti, jog nuostatos bus pritaikytos tik kitą "
 "kartą jungiantis prie šio mazgo."
 
-#: core/hostpreferences.cpp:249
+#: core/hostpreferences.cpp:336
+#, kde-format
+msgctxt "@action:button"
+msgid "Connect"
+msgstr "Prisijungti"
+
+#: core/hostpreferences.cpp:350
+#, kde-format
+msgctxt "@label:textbox Name of a remote connection"
+msgid "Name:"
+msgstr "Pavadinimas:"
+
+#: core/hostpreferences.cpp:356
+#, kde-format
+msgctxt "@label:textbox URL of a remote connection"
+msgid "URL:"
+msgstr "URL:"
+
+#: core/hostpreferences.cpp:398
 #, kde-format
 msgid "Show this dialog again for this host"
 msgstr "Rodyti šiam mazgui šį dialogą dar kartą"
 
-#: core/hostpreferences.cpp:253
+#: core/hostpreferences.cpp:421
 #, kde-format
-msgid "Remember password"
-msgstr "Prisiminti slaptažodį"
+msgctxt "@action:button"
+msgid "All Settings…"
+msgstr "Visos nuostatos…"
 
 #. i18n: ectx: label, entry (OpenSessions), group (General)
 #: core/krdc.kcfg:16
@@ -330,28 +982,126 @@ msgstr "Prisiminti slaptažodį"
 msgid "Sessions"
 msgstr "Seansai"
 
-#: core/remoteview.cpp:568
+#: core/remoteview.cpp:726
 #, kde-format
 msgid "Please enter the SSH password."
 msgstr "Įveskite SSH slaptažodį."
 
-#: core/remoteview.cpp:586
+#: core/remoteview.cpp:747
 #, kde-format
-msgid "SSH Tunnel failure"
-msgstr "SSH tunelio nesėkmė"
+msgctxt "@label"
+msgid "The SSH tunnel on port %1 could not be set up."
+msgstr "Nepavyko paruošti SSH tunelio prievade %1."
 
-#: core/sshtunnelthread.cpp:99
+#: core/remoteview.cpp:750
+#, kde-format
+msgctxt "@title connection error"
+msgid "SSH server not reachable"
+msgstr "SSH serveris nepasiekiamas"
+
+#: core/remoteview.cpp:751
+#, kde-format
+msgctxt "@label"
+msgid "The SSH server did not accept a connection on port %1."
+msgstr "SSH serveris nepriėmė ryšio prievade %1."
+
+#: core/remoteview.cpp:753
+#, kde-format
+msgctxt "@info"
+msgid "Make sure the SSH server is running and listens on port %1."
+msgstr "Įsitikinkite, kad SSH serveris veikia ir klausosi prievado %1."
+
+#: core/remoteview.cpp:754
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Check the host name, and that the computer is reachable from this network."
+msgstr ""
+"Patikrinkite mazgo pavadinimą ir ar kompiuteris pasiekiamas iš šio tinklo."
+
+#: core/remoteview.cpp:755
+#, kde-format
+msgctxt "@info"
+msgid "Check that no firewall blocks SSH connections."
+msgstr "Patikrinkite, ar jokia užkarda neblokuoja SSH ryšių."
+
+#: core/remoteview.cpp:759
+#, kde-format
+msgctxt "@title connection error"
+msgid "SSH login failed"
+msgstr "SSH prisijungimas patyrė nesėkmę"
+
+#: core/remoteview.cpp:760
+#, kde-format
+msgctxt "@label"
+msgid "The SSH server did not accept the login."
+msgstr "SSH serveris nepriėmė prisijungimo prie kompiuterio."
+
+#: core/remoteview.cpp:761
+#, kde-format
+msgctxt "@label"
+msgid "The SSH server did not accept the login for “%1”."
+msgstr "SSH serveris nepriėmė prisijungimo, skirto „%1“."
+
+#: core/remoteview.cpp:763
+#, kde-format
+msgctxt "@info"
+msgid "Check the SSH user name in the host settings, and the password."
+msgstr ""
+"Patikrinkite mazgo nuostatose SSH naudotojo vardą, o taip pat patikrinkite "
+"slaptažodį."
+
+#: core/remoteview.cpp:764
+#, kde-format
+msgctxt "@info"
+msgid ""
+"If you use key authentication, add the key to your SSH agent with ssh-add, "
+"and make sure it is authorized on the server."
+msgstr ""
+"Jeigu naudojate tapatybės nustatymą raktu, tada pridėkite raktą į SSH agentą "
+"naudodami ssh-add ir įsitikinkite, kad serveryje jam suteiktos prieigos "
+"teisės."
+
+#: core/remoteview.cpp:765
+#, kde-format
+msgctxt "@info"
+msgid ""
+"If the SSH server does not allow password logins, set up key authentication."
+msgstr ""
+"Jei SSH serveris neleidžia prisijungimo prie kompiuterio paskyros naudojant "
+"slaptažodį, tada nusistatykite ir paruoškite tapatybės nustatymą raktu."
+
+#: core/remoteview.cpp:769
+#, kde-format
+msgctxt "@label"
+msgid "No free local port could be opened for the tunnel on this computer."
+msgstr ""
+"Šiame kompiuteryje nepavyko atverti jokio laisvo vietinio prievado, skirto "
+"tuneliui."
+
+#: core/remoteview.cpp:771
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Close other applications that open many network connections, then connect "
+"again."
+msgstr ""
+"Užverkite kitas programas, atveriančias daug tinklo ryšių, o tada bandykite "
+"dar kartą."
+
+#: core/sshtunnelthread.cpp:104
 #, kde-format
 msgid "Error connecting to %1: %2"
 msgstr "Klaida jungiantis prie %1: %2"
 
-#: core/sshtunnelthread.cpp:124
+#: core/sshtunnelthread.cpp:129
 #, kde-format
 msgid "Error authenticating with password: %1"
 msgstr "Klaida nustatant tapatybę naudojant slaptažodį: %1"
 
-#: core/sshtunnelthread.cpp:130 core/sshtunnelthread.cpp:148
-#: core/sshtunnelthread.cpp:155 core/sshtunnelthread.cpp:163
+#: core/sshtunnelthread.cpp:135 core/sshtunnelthread.cpp:153
+#: core/sshtunnelthread.cpp:160 core/sshtunnelthread.cpp:168
+#: core/sshtunnelthread.cpp:181
 #, kde-format
 msgid "Error creating tunnel socket"
 msgstr "Klaida kuriant tunelio lizdą"
@@ -363,34 +1113,28 @@ msgid "SSH tunnel"
 msgstr "SSH tunelis"
 
 #. i18n: ectx: property (text), widget (QCheckBox, use_ssh_tunnel)
-#: core/sshtunnelwidget.ui:32
+#: core/sshtunnelwidget.ui:35
 #, kde-format
 msgid "Connect via SSH tunnel"
 msgstr "Prisijungti per SSH tunelį"
 
-#. i18n: ectx: property (title), widget (QGroupBox, ssh_groupBox)
-#: core/sshtunnelwidget.ui:39
+#. i18n: ectx: property (text), widget (QLabel, label_2)
+#: core/sshtunnelwidget.ui:42
 #, kde-format
-msgid "SSH tunnel options"
-msgstr "SSH tunelio parinktys"
-
-#. i18n: ectx: property (text), widget (QCheckBox, use_loopback)
-#: core/sshtunnelwidget.ui:45
-#, kde-format
-msgid "Tunnel via loopback address"
-msgstr "Tunelis per kilpinio sujunginio adresą"
+msgid "User name:"
+msgstr "Naudotojo vardas:"
 
 #. i18n: ectx: property (text), widget (QLabel, label)
-#: core/sshtunnelwidget.ui:52
+#: core/sshtunnelwidget.ui:55
 #, kde-format
 msgid "Port:"
 msgstr "Prievadas:"
 
-#. i18n: ectx: property (text), widget (QLabel, label_2)
-#: core/sshtunnelwidget.ui:75
+#. i18n: ectx: property (text), widget (QCheckBox, use_loopback)
+#: core/sshtunnelwidget.ui:78
 #, kde-format
-msgid "User name:"
-msgstr "Naudotojo vardas:"
+msgid "Tunnel via loopback address"
+msgstr "Tunelis per kilpinio sujunginio adresą"
 
 #. i18n: ectx: Menu (session)
 #: krdcui.rc:8
@@ -508,244 +1252,260 @@ msgstr ""
 msgid "URLs to connect after startup"
 msgstr "Paleidus programą jungtis prie šių URL"
 
-#: mainwindow.cpp:106
+#: mainwindow.cpp:111
 #, kde-format
 msgid "KDE Remote Desktop Client started"
 msgstr "KDE nuotolinio darbalaukio kliento programa paleista"
 
-#: mainwindow.cpp:111 mainwindow.cpp:128 mainwindow.cpp:1146
-#: mainwindow.cpp:1241
+#: mainwindow.cpp:116 mainwindow.cpp:133 mainwindow.cpp:1427
+#: mainwindow.cpp:1524
 #, kde-format
 msgid "New Connection"
 msgstr "Naujas ryšys"
 
-#: mainwindow.cpp:134
+#: mainwindow.cpp:141
 #, kde-format
 msgid "Copy Screenshot to Clipboard"
 msgstr "Kopijuoti ekrano kopiją į iškarpinę"
 
-#: mainwindow.cpp:135
+#: mainwindow.cpp:142
 #, kde-format
 msgid "Screenshot"
 msgstr "Ekrano kopija"
 
-#: mainwindow.cpp:141 mainwindow.cpp:519
+#: mainwindow.cpp:148 mainwindow.cpp:680
 #, kde-format
 msgid "Switch to Full Screen Mode"
 msgstr "Perjungti į viso ekrano veikseną"
 
-#: mainwindow.cpp:142 mainwindow.cpp:520
+#: mainwindow.cpp:149 mainwindow.cpp:681
 #, kde-format
 msgid "Full Screen"
 msgstr "Visas ekranas"
 
-#: mainwindow.cpp:149
+#: mainwindow.cpp:156
 #, kde-format
 msgid "View Only"
 msgstr "Tik žiūrėti"
 
-#: mainwindow.cpp:155
+#: mainwindow.cpp:162
 #, kde-format
 msgid "Clipboard Sharing"
 msgstr "Iškarpinės bendrinimas"
 
-#: mainwindow.cpp:160
+#: mainwindow.cpp:167
 #, kde-format
 msgid "Disconnect"
 msgstr "Atsijungti"
 
-#: mainwindow.cpp:168
+#: mainwindow.cpp:175
 #, kde-format
 msgid "Show Local Cursor"
 msgstr "Rodyti vietinį žymeklį"
 
-#: mainwindow.cpp:169
+#: mainwindow.cpp:176
 #, kde-format
 msgid "Local Cursor"
 msgstr "Vietinis žymeklis"
 
-#: mainwindow.cpp:175
+#: mainwindow.cpp:182
 #, kde-format
 msgid "Grab All Possible Keys"
 msgstr "Perimti visus įmanomus klavišus"
 
-#: mainwindow.cpp:176
+#: mainwindow.cpp:183
 #, kde-format
 msgid "Grab Keys"
 msgstr "Perimti klavišus"
 
-#: mainwindow.cpp:182
+#: mainwindow.cpp:189
 #, kde-format
 msgid "Scale Remote Screen to Fit Window Size"
 msgstr "Keisti nuotolinio ekrano mastelį taip, kad tilptų į langą"
 
-#: mainwindow.cpp:183
+#: mainwindow.cpp:190
 #, kde-format
 msgid "Scale"
 msgstr "Keisti mastelį"
 
-#: mainwindow.cpp:186
+#: mainwindow.cpp:193
 #, kde-format
 msgid "Scaling Factor"
 msgstr "Mastelio keitimo veiksnys"
 
-#: mainwindow.cpp:197
+#: mainwindow.cpp:204
 #, kde-format
 msgid "Bookmarks"
 msgstr "Žymelės"
 
-#: mainwindow.cpp:265
+#: mainwindow.cpp:297
 #, kde-format
-msgid "Unable to load connection data from the provided file."
-msgstr "Nepavyko iš pateikto failo įkelti ryšio duomenų."
+msgid ""
+"Unable to load connection data from “%1”.\n"
+"The file may be damaged, or it is in a format KRDC does not support."
+msgstr ""
+"Nepavyko įkelti ryšio duomenų iš „%1“.\n"
+"Gali būti, kad failas yra pažeistas arba tokio formato, kurio KRDC nepalaiko."
 
-#: mainwindow.cpp:265
+#: mainwindow.cpp:298
 #, kde-format
 msgid "Load failed"
 msgstr "Nepavyko įkelti"
 
-#: mainwindow.cpp:271
+#: mainwindow.cpp:305
 #, kde-format
 msgid ""
-"The entered address does not have the required form.\n"
-" Syntax: [username@]host[:port]"
+"“%1” is not a valid address.\n"
+"\n"
+"Use the form [username@]host[:port], for example: user@192.168.1.10:5900"
 msgstr ""
-"Įvestas adresas nėra reikalaujamos formos.\n"
-"Sintaksė:  [naudotojovardas@]mazgas[:prievadas]"
+"„%1“ nėra tinkamas adresas.\n"
+"\n"
+"Naudokite tokią formą [naudotojo_vardas@]mazgas[:prievadas], pavyzdžiui, "
+"naudotojas@192.168.1.10:5900"
 
-#: mainwindow.cpp:271
+#: mainwindow.cpp:307
 #, kde-format
 msgid "Malformed URL"
 msgstr "Netaisyklingas URL"
 
-#: mainwindow.cpp:292
+#: mainwindow.cpp:337
 #, kde-format
-msgid "The entered address cannot be handled."
-msgstr "Įvestas adresas negali būti apdorotas."
+msgid ""
+"No installed plugin can handle the “%1” protocol.\n"
+"Supported protocols: %2"
+msgstr ""
+"Joks įdiegtas įskiepis negali apdoroti „%1“ protokolo.\n"
+"Palaikomi protokolai: %2"
 
-#: mainwindow.cpp:427
+#: mainwindow.cpp:562
 #, kde-format
 msgid "Connecting to %1"
 msgstr "Jungiamasi prie %1"
 
-#: mainwindow.cpp:431
+#: mainwindow.cpp:566
 #, kde-format
 msgid "Authenticating at %1"
 msgstr "Nustatoma tapatybė ties %1"
 
-#: mainwindow.cpp:435
+#: mainwindow.cpp:570
 #, kde-format
 msgid "Preparing connection to %1"
 msgstr "Ruošiamasi prisijungti prie %1"
 
-#: mainwindow.cpp:439
+#: mainwindow.cpp:574
 #, kde-format
 msgid "Connected to %1"
 msgstr "Prisijungta prie %1"
 
-#: mainwindow.cpp:563
+#: mainwindow.cpp:727
 #, kde-format
 msgid "Switch to Window Mode"
 msgstr "Perjungti į lango veikseną"
 
-#: mainwindow.cpp:564
+#: mainwindow.cpp:728
 #, kde-format
 msgid "Window Mode"
 msgstr "Lango veiksena"
 
-#: mainwindow.cpp:717
+#: mainwindow.cpp:957
+#, kde-format
+msgid "The entered address cannot be handled by this connection type."
+msgstr "Šio tipo ryšys negali apdoroti įvesto adreso."
+
+#: mainwindow.cpp:992
 #, kde-format
 msgid "Connect"
 msgstr "Prisijungti"
 
-#: mainwindow.cpp:718
+#: mainwindow.cpp:993
 #, kde-format
 msgid "Rename"
 msgstr "Pervadinti"
 
-#: mainwindow.cpp:719
+#: mainwindow.cpp:994
 #, kde-format
 msgid "Settings"
 msgstr "Nuostatos"
 
-#: mainwindow.cpp:720
+#: mainwindow.cpp:995
 #, kde-format
 msgid "Delete"
 msgstr "Ištrinti"
 
-#: mainwindow.cpp:723 remotedesktopsmodel.cpp:108
+#: mainwindow.cpp:998 remotedesktopsmodel.cpp:108
 #, kde-format
 msgctxt "Where each displayed link comes from"
 msgid "Bookmarks"
 msgstr "Žymelės"
 
-#: mainwindow.cpp:723 remotedesktopsmodel.cpp:110
+#: mainwindow.cpp:998 remotedesktopsmodel.cpp:110
 #, kde-format
 msgctxt "Where each displayed link comes from"
 msgid "History"
 msgstr "Istorija"
 
-#: mainwindow.cpp:735
+#: mainwindow.cpp:1010
 #, kde-format
 msgid "Rename %1"
 msgstr "Pervadinti %1"
 
-#: mainwindow.cpp:735
+#: mainwindow.cpp:1010
 #, kde-format
 msgid "Rename %1 to"
 msgstr "Pervadinti %1 į"
 
-#: mainwindow.cpp:742
+#: mainwindow.cpp:1017
 #, kde-format
 msgid "Are you sure you want to delete %1?"
 msgstr "Ar tikrai norite ištrinti %1?"
 
-#: mainwindow.cpp:742
+#: mainwindow.cpp:1017
 #, kde-format
 msgid "Delete %1"
 msgstr "Ištrinti %1"
 
-#: mainwindow.cpp:766
+#: mainwindow.cpp:1041
 #, kde-format
 msgid "Add Bookmark"
 msgstr "Pridėti žymelę"
 
-#: mainwindow.cpp:767
+#: mainwindow.cpp:1042
 #, kde-format
 msgid "Close Tab"
 msgstr "Užverti kortelę"
 
-#: mainwindow.cpp:886
+#: mainwindow.cpp:1159
 #, kde-format
 msgid "Minimize Full Screen Window"
 msgstr "Suskleisti viso ekrano langą"
 
-#: mainwindow.cpp:903
+#: mainwindow.cpp:1176
 #, kde-format
 msgid "Stick Toolbar"
 msgstr "Pritvirtinti įrankių juostą"
 
-#: mainwindow.cpp:1010
+#: mainwindow.cpp:1295
 #, kde-format
 msgid "Are you sure you want to quit the KDE Remote Desktop Client?"
 msgstr "Ar tikrai norite išjungti KDE nuotolinio darbalaukio kliento programą?"
 
-#: mainwindow.cpp:1011
+#: mainwindow.cpp:1296
 #, kde-format
 msgid "Confirm Quit"
 msgstr "Patvirtinti išjungimą"
 
-#: mainwindow.cpp:1169
+#: mainwindow.cpp:1450
 #, kde-format
 msgid "Connect to:"
 msgstr "Prisijungti prie:"
 
-#: mainwindow.cpp:1173
+#: mainwindow.cpp:1454
 #, kde-format
 msgid "Type here to connect to an address and filter the list."
 msgstr "Rašykite čia, norėdami prisijungti prie adreso ir filtruoti sąrašą."
 
-#: mainwindow.cpp:1182
+#: mainwindow.cpp:1465
 #, kde-format
 msgid ""
 "Type an IP or DNS Name here. Clear the line to get a list of connection "
@@ -754,36 +1514,51 @@ msgstr ""
 "Čia įveskite IP arba DNS vardą. Išvalykite eilutę norėdami gauti "
 "prisijungimo metodų sąrašą."
 
-#: mainwindow.cpp:1185
+#: mainwindow.cpp:1468
 #, kde-format
 msgid "Goto Address"
 msgstr "Eiti adresu"
 
-#: mainwindow.cpp:1277
+#: mainwindow.cpp:1560
 #, kde-format
 msgid "Remote Desktops"
 msgstr "Nuotoliniai darbalaukiai"
 
-#: mainwindow.cpp:1306
+#: mainwindow.cpp:1589
 #, kde-format
 msgid "Filter"
 msgstr "Filtras"
 
-#. i18n: ectx: attribute (title), widget (QWidget, mainSettingsTab)
-#: rdp/rdppreferences.ui:21
+#: mainwindow.cpp:1642
 #, kde-format
-msgid "General"
-msgstr "Bendra"
+msgctxt "@label"
+msgid "The remote computer may have shut down or restarted."
+msgstr ""
+"Gali būti, kad nuotolinis kompiuteris išsijungė arba pasileido iš naujo."
+
+#: mainwindow.cpp:1646
+#, kde-format
+msgctxt "@title connection error"
+msgid "Closed before the session started"
+msgstr "Užbaigtas dar neprasidėjus seansui"
+
+#. i18n: ectx: attribute (title), widget (QWidget, displayTab)
+#. i18n: ectx: property (text), widget (QLabel, displayHeading)
+#: rdp/rdppreferences.ui:33 spice/spicepreferences.ui:48
+#: vnc/vncpreferences.ui:48
+#, kde-format
+msgid "Display"
+msgstr "Rodyti"
 
 #. i18n: ectx: property (text), widget (QLabel, resolutionLabel)
-#: rdp/rdppreferences.ui:27
+#: rdp/rdppreferences.ui:39 spice/spicepreferences.ui:55
 #, kde-format
-msgid "Resolution"
-msgstr "Skiriamoji geba"
+msgid "Resolution:"
+msgstr "Skiriamoji geba:"
 
 #. i18n: ectx: property (whatsThis), widget (KComboBox, kcfg_Resolution)
 #. i18n: ectx: property (whatsThis), widget (KComboBox, resolutionComboBox)
-#: rdp/rdppreferences.ui:49 vnc/vncpreferences.ui:86
+#: rdp/rdppreferences.ui:76 vnc/vncpreferences.ui:86
 #, kde-format
 msgid ""
 "Here you can specify the resolution of the remote desktop. This resolution "
@@ -793,52 +1568,61 @@ msgstr ""
 "nustato jums pateikiamo darbalaukio vaizdo dydį."
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Resolution)
-#: rdp/rdppreferences.ui:56
+#: rdp/rdppreferences.ui:83 spice/spicepreferences.ui:93
 #, kde-format
 msgid "Small (1280x720)"
 msgstr "Mažas (1280x720)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Resolution)
-#: rdp/rdppreferences.ui:61
+#: rdp/rdppreferences.ui:88 spice/spicepreferences.ui:98
 #, kde-format
 msgid "Medium (1600x900)"
 msgstr "Vidutinis (1600x900)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Resolution)
-#: rdp/rdppreferences.ui:66
+#: rdp/rdppreferences.ui:93 spice/spicepreferences.ui:103
 #, kde-format
 msgid "Large (1920x1080)"
 msgstr "Didelis (1920x1080)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Resolution)
-#: rdp/rdppreferences.ui:71
+#: rdp/rdppreferences.ui:98 spice/spicepreferences.ui:108
 #, kde-format
 msgid "Current Window Size"
 msgstr "Dabartinis lango dydis"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Resolution)
 #. i18n: ectx: property (text), item, widget (KComboBox, resolutionComboBox)
-#: rdp/rdppreferences.ui:76 vnc/vncpreferences.ui:118
+#: rdp/rdppreferences.ui:103 spice/spicepreferences.ui:113
+#: vnc/vncpreferences.ui:118
 #, kde-format
 msgid "Current Screen Resolution"
 msgstr "Dabartinė ekrano skiriamoji geba"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Resolution)
 #. i18n: ectx: property (text), item, widget (KComboBox, resolutionComboBox)
-#: rdp/rdppreferences.ui:81 vnc/vncpreferences.ui:123
+#: rdp/rdppreferences.ui:108 spice/spicepreferences.ui:118
+#: vnc/vncpreferences.ui:123
 #, kde-format
 msgid "Custom Resolution (…)"
 msgstr "Tinkinta skiriamoji geba (…)"
 
+#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Resolution)
+#: rdp/rdppreferences.ui:113
+#, kde-format
+msgid "Use All Screens Resolution"
+msgstr "Naudoti visų ekranų skiriamąją gebą"
+
 #. i18n: ectx: property (text), widget (QLabel, widthLabel)
-#: rdp/rdppreferences.ui:94 vnc/vncpreferences.ui:136
+#: rdp/rdppreferences.ui:139 spice/spicepreferences.ui:144
+#: vnc/vncpreferences.ui:149
 #, kde-format
 msgid "&Width:"
 msgstr "&Plotis:"
 
 #. i18n: ectx: property (whatsThis), widget (QSpinBox, kcfg_Width)
 #. i18n: ectx: property (whatsThis), widget (QSpinBox, kcfg_ScalingWidth)
-#: rdp/rdppreferences.ui:110 vnc/vncpreferences.ui:152
+#: rdp/rdppreferences.ui:155 vnc/vncpreferences.ui:165
 #, kde-format
 msgid ""
 "This is the width of the remote desktop. You can only change this value "
@@ -849,14 +1633,15 @@ msgstr ""
 "skiriamąją gebą“."
 
 #. i18n: ectx: property (text), widget (QLabel, heightLabel)
-#: rdp/rdppreferences.ui:126 vnc/vncpreferences.ui:168
+#: rdp/rdppreferences.ui:171 spice/spicepreferences.ui:176
+#: vnc/vncpreferences.ui:181
 #, kde-format
 msgid "H&eight:"
 msgstr "&Aukštis:"
 
 #. i18n: ectx: property (whatsThis), widget (QSpinBox, kcfg_Height)
 #. i18n: ectx: property (whatsThis), widget (QSpinBox, kcfg_ScalingHeight)
-#: rdp/rdppreferences.ui:142 vnc/vncpreferences.ui:184
+#: rdp/rdppreferences.ui:187 vnc/vncpreferences.ui:197
 #, kde-format
 msgid ""
 "This is the height of the remote desktop. You can only change this value "
@@ -867,81 +1652,14 @@ msgstr ""
 "skiriamąją gebą“."
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_ScaleToSize)
-#: rdp/rdppreferences.ui:163
+#. i18n: ectx: property (text), widget (QCheckBox, kcfg_ScaleToWindow)
+#: rdp/rdppreferences.ui:212 spice/spicepreferences.ui:211
 #, kde-format
 msgid "Scale window contents to match resolution"
 msgstr "Keisti lango turinio dydį taip, kad atitiktų skiriamąją gebą"
 
-#. i18n: ectx: property (text), widget (QLabel, accelerationLabel)
-#: rdp/rdppreferences.ui:173
-#, kde-format
-msgid "Acceleration:"
-msgstr "Spartinimas:"
-
-#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Acceleration)
-#: rdp/rdppreferences.ui:196
-#, kde-format
-msgctxt "Use best acceleration supported by both the server and krdc"
-msgid "Use Best Available"
-msgstr "Naudoti geriausią prieinamą"
-
-#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Acceleration)
-#: rdp/rdppreferences.ui:201
-#, kde-format
-msgid "Force H.264"
-msgstr "Priverstinai naudoti H.264"
-
-#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Acceleration)
-#: rdp/rdppreferences.ui:206
-#, kde-format
-msgid "Force RemoteFX"
-msgstr "Priverstinai naudoti RemoteFX"
-
-#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Acceleration)
-#: rdp/rdppreferences.ui:211
-#, kde-format
-msgid "Disable All Acceleration"
-msgstr "Išjungti visą spartinimą"
-
-#. i18n: ectx: property (text), widget (QLabel, colorDepthLabel)
-#: rdp/rdppreferences.ui:219
-#, kde-format
-msgid "Color &depth:"
-msgstr "Spalvų &skaičius:"
-
-#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_ColorDepth)
-#: rdp/rdppreferences.ui:245
-#, kde-format
-msgctxt "Use best color depth supported by both the server and krdc"
-msgid "Use Best Available"
-msgstr "Naudoti geriausią prieinamą"
-
-#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_ColorDepth)
-#: rdp/rdppreferences.ui:250
-#, kde-format
-msgid "True Color with Alpha (32 Bit)"
-msgstr "Tikros spalvos su alfa (32 bitų)"
-
-#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_ColorDepth)
-#: rdp/rdppreferences.ui:255
-#, kde-format
-msgid "True Color (24 Bit)"
-msgstr "Tikros spalvos (24 bitų)"
-
-#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_ColorDepth)
-#: rdp/rdppreferences.ui:260
-#, kde-format
-msgid "High Color (16 Bit)"
-msgstr "Daug spalvų (16 bitų)"
-
-#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_ColorDepth)
-#: rdp/rdppreferences.ui:265
-#, kde-format
-msgid "Low Color (8 Bit)"
-msgstr "Mažai spalvų (8 bitų)"
-
 #. i18n: ectx: property (text), widget (QLabel, desktopScaleFactorLabel)
-#: rdp/rdppreferences.ui:273
+#: rdp/rdppreferences.ui:222
 #, kde-format
 msgid "Desktop scale factor:"
 msgstr "Darbalaukio mastelio koeficientas:"
@@ -949,56 +1667,157 @@ msgstr "Darbalaukio mastelio koeficientas:"
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_DesktopScaleFactor)
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_DeviceScaleFactor)
 #. i18n: ectx: property (text), item, widget (QComboBox, kcfg_GatewayTransportType)
-#: rdp/rdppreferences.ui:295 rdp/rdppreferences.ui:363
-#: rdp/rdppreferences.ui:977
+#: rdp/rdppreferences.ui:256 rdp/rdppreferences.ui:324
+#: rdp/rdppreferences.ui:884
 #, kde-format
 msgid "Auto"
 msgstr "Automatinis"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_DesktopScaleFactor)
-#: rdp/rdppreferences.ui:300
+#: rdp/rdppreferences.ui:261
 #, kde-format
 msgid "Do not scale"
 msgstr "Nekeisti mastelio"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_DesktopScaleFactor)
-#: rdp/rdppreferences.ui:305
+#: rdp/rdppreferences.ui:266
 #, kde-format
 msgid "Custom"
 msgstr "Tinkintas"
 
 #. i18n: ectx: property (text), widget (QLabel, deviceScaleFactorLabel)
-#: rdp/rdppreferences.ui:337
+#: rdp/rdppreferences.ui:298
 #, kde-format
 msgid "Device scale factor:"
 msgstr "Įrenginio mastelio koeficientas:"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_DeviceScaleFactor)
-#: rdp/rdppreferences.ui:368
+#: rdp/rdppreferences.ui:329
 #, kde-format
 msgid "100"
 msgstr "100"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_DeviceScaleFactor)
-#: rdp/rdppreferences.ui:373
+#: rdp/rdppreferences.ui:334
 #, kde-format
 msgid "140"
 msgstr "140"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_DeviceScaleFactor)
-#: rdp/rdppreferences.ui:378
+#: rdp/rdppreferences.ui:339
 #, kde-format
 msgid "180"
 msgstr "180"
 
+#. i18n: ectx: property (text), widget (QLabel, accelerationLabel)
+#: rdp/rdppreferences.ui:347
+#, kde-format
+msgid "Acceleration:"
+msgstr "Spartinimas:"
+
+#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Acceleration)
+#: rdp/rdppreferences.ui:370
+#, kde-format
+msgctxt "Use best acceleration supported by both the server and krdc"
+msgid "Use Best Available"
+msgstr "Naudoti geriausią prieinamą"
+
+#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Acceleration)
+#: rdp/rdppreferences.ui:375
+#, kde-format
+msgid "Force H.264"
+msgstr "Priverstinai naudoti H.264"
+
+#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Acceleration)
+#: rdp/rdppreferences.ui:380
+#, kde-format
+msgid "Force RemoteFX"
+msgstr "Priverstinai naudoti RemoteFX"
+
+#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Acceleration)
+#: rdp/rdppreferences.ui:385
+#, kde-format
+msgid "Disable All Acceleration"
+msgstr "Išjungti visą spartinimą"
+
+#. i18n: ectx: property (text), widget (QLabel, colorDepthLabel)
+#: rdp/rdppreferences.ui:393
+#, kde-format
+msgid "Color &depth:"
+msgstr "Spalvų &skaičius:"
+
+#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_ColorDepth)
+#: rdp/rdppreferences.ui:419
+#, kde-format
+msgctxt "Use best color depth supported by both the server and krdc"
+msgid "Use Best Available"
+msgstr "Naudoti geriausią prieinamą"
+
+#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_ColorDepth)
+#: rdp/rdppreferences.ui:424
+#, kde-format
+msgid "True Color with Alpha (32 Bit)"
+msgstr "Tikros spalvos su alfa (32 bitų)"
+
+#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_ColorDepth)
+#: rdp/rdppreferences.ui:429
+#, kde-format
+msgid "True Color (24 Bit)"
+msgstr "Tikros spalvos (24 bitų)"
+
+#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_ColorDepth)
+#: rdp/rdppreferences.ui:434
+#, kde-format
+msgid "High Color (16 Bit)"
+msgstr "Daug spalvų (16 bitų)"
+
+#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_ColorDepth)
+#: rdp/rdppreferences.ui:439
+#, kde-format
+msgid "Low Color (8 Bit)"
+msgstr "Mažai spalvų (8 bitų)"
+
+#. i18n: ectx: attribute (title), widget (QWidget, localResourcesTab)
+#. i18n: ectx: property (text), widget (QLabel, localResourcesHeading)
+#: rdp/rdppreferences.ui:448 spice/spicepreferences.ui:242
+#: vnc/vncpreferences.ui:237
+#, kde-format
+msgid "Local Resources"
+msgstr "Vietiniai ištekliai"
+
+#. i18n: ectx: property (text), widget (QLabel, soundLabel)
+#: rdp/rdppreferences.ui:454
+#, kde-format
+msgctxt "label for soundsettings in preferences dialog"
+msgid "Sound:"
+msgstr "Garsas:"
+
+#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Sound)
+#: rdp/rdppreferences.ui:480
+#, kde-format
+msgid "On This Computer"
+msgstr "Šiame kompiuteryje"
+
+#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Sound)
+#: rdp/rdppreferences.ui:485
+#, kde-format
+msgid "On Remote Computer"
+msgstr "Nuotoliniame kompiuteryje"
+
+#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Sound)
+#: rdp/rdppreferences.ui:490
+#, kde-format
+msgid "Disable Sound"
+msgstr "Išjungti garsą"
+
 #. i18n: ectx: property (text), widget (QLabel, layoutLabel)
-#: rdp/rdppreferences.ui:386
+#: rdp/rdppreferences.ui:498
 #, kde-format
 msgid "&Keyboard layout:"
 msgstr "&Klaviatūros išdėstymas:"
 
 #. i18n: ectx: property (whatsThis), widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:411
+#: rdp/rdppreferences.ui:523
 #, kde-format
 msgid ""
 "Use this to specify your keyboard layout. This layout setting is used to "
@@ -1008,450 +1827,554 @@ msgstr ""
 "siųsti teisingas klavišų reikšmes į serverį."
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:418
+#: rdp/rdppreferences.ui:530
+#, kde-format
+msgid "Same as This Computer"
+msgstr "Toks pats, kaip šiame kompiuteryje"
+
+#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
+#: rdp/rdppreferences.ui:535
 #, kde-format
 msgid "Arabic (ar)"
 msgstr "Arabų (ar)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:423
+#: rdp/rdppreferences.ui:540
 #, kde-format
 msgid "Czech (cs)"
 msgstr "Čekų (cs)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:428
+#: rdp/rdppreferences.ui:545
 #, kde-format
 msgid "Danish (da)"
 msgstr "Danų (da)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:433
+#: rdp/rdppreferences.ui:550
 #, kde-format
 msgid "German (de)"
 msgstr "Vokiečių (de)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:438
+#: rdp/rdppreferences.ui:555
 #, kde-format
 msgid "Swiss German (de-ch)"
 msgstr "Vokiečių (Šveicarija) (de-ch)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:443
+#: rdp/rdppreferences.ui:560
 #, kde-format
 msgid "American Dvorak (en-dv)"
 msgstr "Amerikiečių Dvorako (en-dv)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:448
+#: rdp/rdppreferences.ui:565
 #, kde-format
 msgid "British English (en-gb)"
 msgstr "Anglų (Britų) (en-gb)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:453
+#: rdp/rdppreferences.ui:570
 #, kde-format
 msgid "US English (en-us)"
 msgstr "Anglų (JAV) (en-us)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:458
+#: rdp/rdppreferences.ui:575
 #, kde-format
 msgid "Spanish (es)"
 msgstr "Ispanų (es)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:463
+#: rdp/rdppreferences.ui:580
 #, kde-format
 msgid "Estonian (et)"
 msgstr "Estų (et)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:468
+#: rdp/rdppreferences.ui:585
 #, kde-format
 msgid "Finnish (fi)"
 msgstr "Suomių (fi)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:473
+#: rdp/rdppreferences.ui:590
 #, kde-format
 msgid "Faroese (fo)"
 msgstr "Farerų (fo)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:478
+#: rdp/rdppreferences.ui:595
 #, kde-format
 msgid "French (fr)"
 msgstr "Prancūzų (fr)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:483
+#: rdp/rdppreferences.ui:600
 #, kde-format
 msgid "Belgian (fr-be)"
 msgstr "Belgų (fr-be)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:488
+#: rdp/rdppreferences.ui:605
 #, kde-format
 msgid "French Canadian (fr-ca)"
 msgstr "Prancūzų (Kanada) (fr-ca)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:493
+#: rdp/rdppreferences.ui:610
 #, kde-format
 msgid "Swiss French (fr-ch)"
 msgstr "Prancūzų (Šveicarija) (fr-ch)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:498
+#: rdp/rdppreferences.ui:615
 #, kde-format
 msgid "Hebrew (he)"
 msgstr "Hebrajų (he)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:503
+#: rdp/rdppreferences.ui:620
 #, kde-format
 msgid "Croatian (hr)"
 msgstr "Kroatų (hr)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:508
+#: rdp/rdppreferences.ui:625
 #, kde-format
 msgid "Hungarian (hu)"
 msgstr "Vengrų (hu)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:513
+#: rdp/rdppreferences.ui:630
 #, kde-format
 msgid "Icelandic (is)"
 msgstr "Islandų (is)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:518
+#: rdp/rdppreferences.ui:635
 #, kde-format
 msgid "Italian (it)"
 msgstr "Italų (it)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:523
+#: rdp/rdppreferences.ui:640
 #, kde-format
 msgid "Japanese (ja)"
 msgstr "Japonų (jp)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:528
+#: rdp/rdppreferences.ui:645
 #, kde-format
 msgid "Korean (ko)"
 msgstr "Korėjiečių (ko)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:533
+#: rdp/rdppreferences.ui:650
 #, kde-format
 msgid "Lithuanian (lt)"
 msgstr "Lietuvių (lt)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:538
+#: rdp/rdppreferences.ui:655
 #, kde-format
 msgid "Latvian (lv)"
 msgstr "Latvių (lv)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:543
+#: rdp/rdppreferences.ui:660
 #, kde-format
 msgid "Macedonian (mk)"
 msgstr "Makedoniečių (mk)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:548
+#: rdp/rdppreferences.ui:665
 #, kde-format
 msgid "Dutch (nl)"
 msgstr "Olandų (nl)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:553
+#: rdp/rdppreferences.ui:670
 #, kde-format
 msgid "Belgian Dutch (nl-be)"
 msgstr "Belgijos olandų (nl-be)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:558
+#: rdp/rdppreferences.ui:675
 #, kde-format
 msgid "Norwegian (no)"
 msgstr "Norvegų (no)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:563
+#: rdp/rdppreferences.ui:680
 #, kde-format
 msgid "Polish (pl)"
 msgstr "Lenkų (pl)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:568
+#: rdp/rdppreferences.ui:685
 #, kde-format
 msgid "Portuguese (pt)"
 msgstr "Portugalų (pt)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:573
+#: rdp/rdppreferences.ui:690
 #, kde-format
 msgid "Brazilian (pt-br)"
 msgstr "Brazilų (pt-br)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:578
+#: rdp/rdppreferences.ui:695
 #, kde-format
 msgid "Russian (ru)"
 msgstr "Rusų (ru)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:583
+#: rdp/rdppreferences.ui:700
 #, kde-format
 msgid "Slovenian (sl)"
 msgstr "Slovėnų (sl)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:588
+#: rdp/rdppreferences.ui:705
 #, kde-format
 msgid "Swedish (sv)"
 msgstr "Švedų (sv)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:593
+#: rdp/rdppreferences.ui:710
 #, kde-format
 msgid "Thai (th)"
 msgstr "Tailandiečių (th)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:598
+#: rdp/rdppreferences.ui:715
 #, kde-format
 msgid "Turkish (tr)"
 msgstr "Turkų (tr)"
 
-#. i18n: ectx: property (text), widget (QLabel, soundLabel)
-#: rdp/rdppreferences.ui:606
-#, kde-format
-msgctxt "label for soundsettings in preferences dialog"
-msgid "Sound:"
-msgstr "Garsas:"
-
-#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Sound)
-#: rdp/rdppreferences.ui:632
-#, kde-format
-msgid "On This Computer"
-msgstr "Šiame kompiuteryje"
-
-#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Sound)
-#: rdp/rdppreferences.ui:637
-#, kde-format
-msgid "On Remote Computer"
-msgstr "Nuotoliniame kompiuteryje"
-
-#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Sound)
-#: rdp/rdppreferences.ui:642
-#, kde-format
-msgid "Disable Sound"
-msgstr "Išjungti garsą"
-
 #. i18n: ectx: property (text), widget (QLabel, shareMediaLabel)
-#: rdp/rdppreferences.ui:650
+#: rdp/rdppreferences.ui:723
 #, kde-format
-msgid "Share Media:"
-msgstr "Bendrinti mediją:"
+msgid "Shared folder:"
+msgstr "Bendrinamas aplankas:"
+
+#. i18n: ectx: property (toolTip), widget (SharedFolderField, kcfg_ShareMedia)
+#: rdp/rdppreferences.ui:739
+#, kde-format
+msgid "A folder on this computer that the remote computer can read and write."
+msgstr ""
+"Šiame kompiuteryje esantis aplankas, kurį nuotolinis kompiuteris galės "
+"skaityti ir į kurį galės rašyti."
 
 #. i18n: ectx: property (text), widget (QLabel, shareSmartcardLabel)
-#: rdp/rdppreferences.ui:676
-#, kde-format
-msgid "Share Smartcard:"
-msgstr "Bendrinti lustinę kortelę:"
+#: rdp/rdppreferences.ui:746
+#, fuzzy, kde-format
+#| msgid "Shared smartcard:"
+msgctxt "@label:listbox"
+msgid "Shared smartcard:"
+msgstr "Bendrinama lustinė kortelė:"
 
-#. i18n: ectx: property (text), widget (QLabel, consoleModeLabel)
-#: rdp/rdppreferences.ui:689
+#. i18n: ectx: attribute (title), widget (QWidget, connectionTab)
+#: rdp/rdppreferences.ui:767
 #, kde-format
-msgid "Alternate Session Type:"
-msgstr "Alternatyvus seanso tipas:"
+msgid "Connection"
+msgstr "Prisijungimas"
+
+#. i18n: ectx: property (text), widget (QLabel, sessionLabel)
+#: rdp/rdppreferences.ui:773
+#, kde-format
+msgid "Session:"
+msgstr "Seansas:"
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_ConsoleMode)
-#: rdp/rdppreferences.ui:699
+#: rdp/rdppreferences.ui:780
 #, kde-format
-msgid "Admin (or console) session"
-msgstr "Administratoriaus (ar pulto) seansas"
+msgid "Connect to the console (admin) session"
+msgstr "Prisijungti prie pulto (administratoriaus) seanso"
 
-#. i18n: ectx: property (text), widget (QLabel, preventSessionLockLabel)
-#: rdp/rdppreferences.ui:706
+#. i18n: ectx: property (toolTip), widget (QCheckBox, kcfg_ConsoleMode)
+#: rdp/rdppreferences.ui:783
 #, kde-format
-msgid "Session lock:"
-msgstr "Seanso užraktas:"
+msgid ""
+"Connect to the session an administrator uses to manage the remote computer, "
+"instead of a new user session."
+msgstr ""
+"Užuot jungiantis prie naujo naudotojo seanso, prisijungti prie seanso, kurį "
+"administratorius naudoja, kad valdytų nuotolinį kompiuterį."
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_PreventSessionLock)
-#: rdp/rdppreferences.ui:716
+#: rdp/rdppreferences.ui:790
 #, kde-format
-msgid "Prevent remote session lock"
+msgid "Keep the remote session from locking"
 msgstr "Neleisti užrakinti nuotolinį seansą"
 
-#. i18n: ectx: attribute (title), widget (QWidget, securitySettingsTab)
-#: rdp/rdppreferences.ui:724
+#. i18n: ectx: property (toolTip), widget (QCheckBox, kcfg_PreventSessionLock)
+#: rdp/rdppreferences.ui:793
 #, kde-format
-msgid "Security"
-msgstr "Saugumas"
+msgid ""
+"Move the remote mouse pointer every few minutes so that the remote computer "
+"does not lock the session while it is idle."
+msgstr ""
+"Kas kelias minutes judinkite nuotolinę pelės rodyklę, kad nuotolinis "
+"kompiuteris neužrakintų seanso, kol jis neveiklus."
 
-#. i18n: ectx: property (text), widget (QLabel, gSecurityLabel)
-#: rdp/rdppreferences.ui:732
+#. i18n: ectx: property (text), widget (QCheckBox, kcfg_UseGateway)
+#: rdp/rdppreferences.ui:819
 #, kde-format
-msgid "Security:"
-msgstr "Saugumas:"
+msgid "Connect through a Remote Desktop Gateway"
+msgstr "Prisijungti per nuotolinio darbalaukio tinklų sietuvą"
 
-#. i18n: ectx: property (text), widget (QCheckBox, kcfg_SecurityNLA)
-#: rdp/rdppreferences.ui:744
-#, kde-format
-msgid "NLA"
-msgstr "NLA"
-
-#. i18n: ectx: property (text), widget (QCheckBox, kcfg_SecurityTLS)
-#: rdp/rdppreferences.ui:751
-#, kde-format
-msgid "TLS"
-msgstr "TLS"
-
-#. i18n: ectx: property (text), widget (QCheckBox, kcfg_SecurityRDP)
-#: rdp/rdppreferences.ui:758
-#, kde-format
-msgid "RDP"
-msgstr "RDP"
-
-#. i18n: ectx: property (text), widget (QCheckBox, kcfg_SecurityEXT)
-#: rdp/rdppreferences.ui:765
-#, kde-format
-msgid "Ext"
-msgstr "Ext"
-
-#. i18n: ectx: property (text), widget (QLabel, TlsSecLevelLabel)
-#: rdp/rdppreferences.ui:774
-#, kde-format
-msgid "TLS security level:"
-msgstr "TLS saugumo lygis:"
-
-#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_TlsSecLevel)
-#: rdp/rdppreferences.ui:800
-#, kde-format
-msgid "any"
-msgstr "bet koks"
-
-#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_TlsSecLevel)
-#: rdp/rdppreferences.ui:805
-#, kde-format
-msgid "80 bit"
-msgstr "80 bitų"
-
-#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_TlsSecLevel)
-#: rdp/rdppreferences.ui:810
-#, kde-format
-msgid "112 bit"
-msgstr "112 bitų"
-
-#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_TlsSecLevel)
-#: rdp/rdppreferences.ui:815
-#, kde-format
-msgid "128 bit"
-msgstr "128 bitai"
-
-#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_TlsSecLevel)
-#: rdp/rdppreferences.ui:820
-#, kde-format
-msgid "192 bit"
-msgstr "192 bitai"
-
-#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_TlsSecLevel)
-#: rdp/rdppreferences.ui:825
-#, kde-format
-msgid "256 bit"
-msgstr "256 bitai"
-
-#. i18n: ectx: property (text), widget (QLabel, authPkgListLabel)
-#: rdp/rdppreferences.ui:833
-#, kde-format
-msgid "Authentication Package List:"
-msgstr "Tapatybės nustatymo paketų sąrašas:"
-
-#. i18n: ectx: attribute (title), widget (QWidget, proxySettingsTab)
-#: rdp/rdppreferences.ui:849
-#, kde-format
-msgid "Proxy"
-msgstr "Įgaliotasis serveris"
-
-#. i18n: ectx: property (text), widget (QLabel, protocolLabel)
-#: rdp/rdppreferences.ui:857
-#, kde-format
-msgid "Protocol:"
-msgstr "Protokolas:"
-
-#. i18n: ectx: property (text), item, widget (QComboBox, kcfg_ProxyProtocol)
-#. i18n: ectx: property (text), item, widget (QComboBox, kcfg_GatewayTransportType)
-#: rdp/rdppreferences.ui:871 rdp/rdppreferences.ui:982
-#, kde-format
-msgid "HTTP"
-msgstr "HTTP"
-
-#. i18n: ectx: property (text), item, widget (QComboBox, kcfg_ProxyProtocol)
-#: rdp/rdppreferences.ui:876
-#, kde-format
-msgid "SOCKS"
-msgstr "SOCKS"
-
-#. i18n: ectx: property (text), widget (QLabel, pPasswordLabel)
-#. i18n: ectx: property (text), widget (QLabel, gPasswordLabel)
-#: rdp/rdppreferences.ui:887 rdp/rdppreferences.ui:943
-#, kde-format
-msgid "Password:"
-msgstr "Slaptažodis:"
-
-#. i18n: ectx: property (text), widget (QLabel, pUsernameLabel)
-#. i18n: ectx: property (text), widget (QLabel, gUsernameLabel)
-#: rdp/rdppreferences.ui:897 rdp/rdppreferences.ui:936
-#, kde-format
-msgid "Username:"
-msgstr "Naudotojo vardas:"
-
-#. i18n: ectx: property (text), widget (QLabel, pHostLabel)
 #. i18n: ectx: property (text), widget (QLabel, gServerLabel)
-#: rdp/rdppreferences.ui:904 rdp/rdppreferences.ui:929
+#. i18n: ectx: property (text), widget (QLabel, pHostLabel)
+#: rdp/rdppreferences.ui:826 rdp/rdppreferences.ui:912
 #, kde-format
 msgid "Server:"
 msgstr "Serveris:"
 
-#. i18n: ectx: property (placeholderText), widget (KLineEdit, kcfg_ProxyHost)
 #. i18n: ectx: property (placeholderText), widget (KLineEdit, kcfg_GatewayServer)
-#: rdp/rdppreferences.ui:911 rdp/rdppreferences.ui:950
+#. i18n: ectx: property (placeholderText), widget (KLineEdit, kcfg_ProxyHost)
+#: rdp/rdppreferences.ui:833 rdp/rdppreferences.ui:919
 #, kde-format
 msgid "host:port"
 msgstr "mazgas:prievadas"
 
-#. i18n: ectx: attribute (title), widget (QWidget, gatewaySettingsTab)
-#: rdp/rdppreferences.ui:921
+#. i18n: ectx: property (text), widget (QLabel, gUsernameLabel)
+#. i18n: ectx: property (text), widget (QLabel, pUsernameLabel)
+#: rdp/rdppreferences.ui:840 rdp/rdppreferences.ui:926
 #, kde-format
-msgid "Gateway"
-msgstr "Tinklų sietuvas"
+msgid "Username:"
+msgstr "Naudotojo vardas:"
+
+#. i18n: ectx: property (text), widget (QLabel, gPasswordLabel)
+#. i18n: ectx: property (text), widget (QLabel, pPasswordLabel)
+#: rdp/rdppreferences.ui:850 rdp/rdppreferences.ui:936
+#, kde-format
+msgid "Password:"
+msgstr "Slaptažodis:"
+
+#. i18n: ectx: property (text), widget (QLabel, gDomainLabel)
+#: rdp/rdppreferences.ui:860
+#, kde-format
+msgid "Domain:"
+msgstr "Domenas:"
 
 #. i18n: ectx: property (text), widget (QLabel, gTransportTypeLabel)
-#: rdp/rdppreferences.ui:963
+#: rdp/rdppreferences.ui:870
 #, kde-format
 msgid "Transport type:"
 msgstr "Perdavimo tipas:"
 
 #. i18n: ectx: property (text), item, widget (QComboBox, kcfg_GatewayTransportType)
-#: rdp/rdppreferences.ui:987
+#. i18n: ectx: property (text), item, widget (QComboBox, kcfg_ProxyProtocol)
+#: rdp/rdppreferences.ui:889 rdp/rdppreferences.ui:960
+#, kde-format
+msgid "HTTP"
+msgstr "HTTP"
+
+#. i18n: ectx: property (text), item, widget (QComboBox, kcfg_GatewayTransportType)
+#: rdp/rdppreferences.ui:894
 #, kde-format
 msgid "RPC"
 msgstr "RPC"
 
-#. i18n: ectx: property (text), widget (QLabel, gDomainLabel)
-#: rdp/rdppreferences.ui:995
+#. i18n: ectx: property (text), widget (QCheckBox, kcfg_UseProxy)
+#: rdp/rdppreferences.ui:905
 #, kde-format
-msgid "Domain:"
-msgstr "Domenas:"
+msgid "Connect through a proxy server"
+msgstr "Prisijungti per įgaliotąjį serverį"
 
-#: rdp/rdpsession.cpp:869
+#. i18n: ectx: property (text), widget (QLabel, protocolLabel)
+#: rdp/rdppreferences.ui:946
+#, kde-format
+msgid "Protocol:"
+msgstr "Protokolas:"
+
+#. i18n: ectx: property (text), item, widget (QComboBox, kcfg_ProxyProtocol)
+#: rdp/rdppreferences.ui:965
+#, kde-format
+msgid "SOCKS"
+msgstr "SOCKS"
+
+#. i18n: ectx: attribute (title), widget (QWidget, securityTab)
+#: rdp/rdppreferences.ui:992
+#, kde-format
+msgid "Security"
+msgstr "Saugumas"
+
+#. i18n: ectx: property (text), widget (QLabel, protocolsLabel)
+#: rdp/rdppreferences.ui:998
+#, kde-format
+msgid "Protocols:"
+msgstr "Protokolai:"
+
+#. i18n: ectx: property (text), widget (QCheckBox, kcfg_SecurityNLA)
+#: rdp/rdppreferences.ui:1007
+#, kde-format
+msgid "NLA"
+msgstr "NLA"
+
+#. i18n: ectx: property (toolTip), widget (QCheckBox, kcfg_SecurityNLA)
+#: rdp/rdppreferences.ui:1010
+#, kde-format
+msgid "Network Level Authentication: sign in before the remote session starts."
+msgstr ""
+"Tinklo lygio tapatybės nustatymas (Network Level Authentication): "
+"prisijungti prieš prasidedant nuotoliniam seansui."
+
+#. i18n: ectx: property (text), widget (QCheckBox, kcfg_SecurityTLS)
+#: rdp/rdppreferences.ui:1017
+#, kde-format
+msgid "TLS"
+msgstr "TLS"
+
+#. i18n: ectx: property (toolTip), widget (QCheckBox, kcfg_SecurityTLS)
+#: rdp/rdppreferences.ui:1020
+#, kde-format
+msgid "TLS encryption, signing in on the login screen of the remote computer."
+msgstr ""
+"TLS šifravimas, prisijungimas nuotolinio kompiuterio prisijungimo lange."
+
+#. i18n: ectx: property (text), widget (QCheckBox, kcfg_SecurityRDP)
+#: rdp/rdppreferences.ui:1027
+#, kde-format
+msgid "RDP"
+msgstr "RDP"
+
+#. i18n: ectx: property (toolTip), widget (QCheckBox, kcfg_SecurityRDP)
+#: rdp/rdppreferences.ui:1030
+#, kde-format
+msgid "Standard RDP security, the older encryption built into the protocol."
+msgstr "Standartinis RDP saugumas, senesnis šifravimas įtaisytas į protokolą."
+
+#. i18n: ectx: property (text), widget (QCheckBox, kcfg_SecurityEXT)
+#: rdp/rdppreferences.ui:1037
+#, kde-format
+msgid "Ext"
+msgstr "Ext"
+
+#. i18n: ectx: property (toolTip), widget (QCheckBox, kcfg_SecurityEXT)
+#: rdp/rdppreferences.ui:1040
+#, kde-format
+msgid ""
+"Extended Network Level Authentication, which also checks that the account "
+"may sign in before the session starts."
+msgstr ""
+"Išplėstinis tinklo lygio tapatybės nustatymas (Extended Network Level "
+"Authentication), kuris tuo pačiu tikrina, kad paskyra galėtų prisijungti "
+"prieš prasidedant seansui."
+
+#. i18n: ectx: property (text), widget (QLabel, TlsSecLevelLabel)
+#: rdp/rdppreferences.ui:1062
+#, kde-format
+msgid "TLS security level:"
+msgstr "TLS saugumo lygis:"
+
+#. i18n: ectx: property (toolTip), widget (KComboBox, kcfg_TlsSecLevel)
+#: rdp/rdppreferences.ui:1072
+#, kde-format
+msgid ""
+"The weakest TLS encryption to accept. A higher level may refuse to connect "
+"to older servers."
+msgstr ""
+"Silpniausias TLS šifravimas, kurį priimti. Aukštesnis lygis gali atsisakyti "
+"prisijungti prie senesnių serverių."
+
+#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_TlsSecLevel)
+#: rdp/rdppreferences.ui:1082
+#, kde-format
+msgid "Any"
+msgstr "Bet koks"
+
+#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_TlsSecLevel)
+#: rdp/rdppreferences.ui:1087
+#, kde-format
+msgid "80 bit"
+msgstr "80 bitų"
+
+#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_TlsSecLevel)
+#: rdp/rdppreferences.ui:1092
+#, kde-format
+msgid "112 bit"
+msgstr "112 bitų"
+
+#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_TlsSecLevel)
+#: rdp/rdppreferences.ui:1097
+#, kde-format
+msgid "128 bit"
+msgstr "128 bitai"
+
+#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_TlsSecLevel)
+#: rdp/rdppreferences.ui:1102
+#, kde-format
+msgid "192 bit"
+msgstr "192 bitai"
+
+#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_TlsSecLevel)
+#: rdp/rdppreferences.ui:1107
+#, kde-format
+msgid "256 bit"
+msgstr "256 bitai"
+
+#. i18n: ectx: property (text), widget (QLabel, authPkgListLabel)
+#: rdp/rdppreferences.ui:1115
+#, kde-format
+msgid "Authentication packages:"
+msgstr "Tapatybės nustatymo paketai:"
+
+#. i18n: ectx: property (toolTip), widget (QLabel, authPkgListLabel)
+#. i18n: ectx: property (toolTip), widget (QCheckBox, kcfg_AuthPkgKerberos)
+#. i18n: ectx: property (toolTip), widget (QCheckBox, kcfg_AuthPkgNtlm)
+#. i18n: ectx: property (toolTip), widget (QCheckBox, kcfg_AuthPkgU2u)
+#: rdp/rdppreferences.ui:1118 rdp/rdppreferences.ui:1130
+#: rdp/rdppreferences.ui:1140 rdp/rdppreferences.ui:1150
+#, kde-format
+msgid ""
+"Checked packages may be used during CredSSP/NLA negotiation; unchecked "
+"packages are explicitly forbidden. For Kerberos-only authentication (e.g. "
+"Active Directory Protected Users accounts), uncheck NTLM."
+msgstr ""
+"Pažymėti paketai gali būti naudojami CredSSP/NLA suderinimo metu; nepažymėti "
+"paketai yra aiškiai uždrausti. Tapatybės nustatymui tik per Kerberos (pvz., "
+"Aktyvaus katalogo apsaugotų naudotojų (Active Directory Protected Users) "
+"paskyroms), nuimkite žymėjimą nuo NTLM."
+
+#. i18n: ectx: property (text), widget (QCheckBox, kcfg_AuthPkgKerberos)
+#: rdp/rdppreferences.ui:1127
+#, kde-format
+msgid "Kerberos"
+msgstr "Kerberos"
+
+#. i18n: ectx: property (text), widget (QCheckBox, kcfg_AuthPkgNtlm)
+#: rdp/rdppreferences.ui:1137
+#, kde-format
+msgid "NTLM"
+msgstr "NTLM"
+
+#. i18n: ectx: property (text), widget (QCheckBox, kcfg_AuthPkgU2u)
+#: rdp/rdppreferences.ui:1147
+#, kde-format
+msgid "U2U"
+msgstr "U2U"
+
+#. i18n: ectx: property (text), widget (QCheckBox, kcfg_UseDefaultKerberosRealm)
+#: rdp/rdppreferences.ui:1172
+#, kde-format
+msgid "Use the default Kerberos realm for unmapped domains"
+msgstr ""
+
+#. i18n: ectx: property (toolTip), widget (QCheckBox, kcfg_UseDefaultKerberosRealm)
+#: rdp/rdppreferences.ui:1175
+#, kde-format
+msgid ""
+"Enable this for an alternate sign-in suffix that uses the default realm in "
+"your Kerberos configuration. The desktop and gateway login names may be sent "
+"to that realm. Leave this unchecked if the default realm is unrelated to "
+"this connection."
+msgstr ""
+
+#: rdp/rdpsession.cpp:1407
 #, kde-format
 msgctxt "@label"
 msgid ""
@@ -1467,44 +2390,72 @@ msgstr ""
 "Išdavė: %5\n"
 "Kontrolinis kodas: %6\n"
 
-#: rdp/rdpview.cpp:202
+#: rdp/rdpview.cpp:295
+#, kde-format
+msgctxt "@label"
+msgid "Access to the gateway and this system requires a username and password."
+msgstr ""
+"Norint gauti prieigą prie tinklų sietuvo ir šio kompiuterio, reikia nurodyti "
+"naudotojo vardą ir slaptažodį."
+
+#: rdp/rdpview.cpp:296
 #, kde-format
 msgctxt "@label"
 msgid "Access to this system requires a username and password."
 msgstr ""
 "Prieigai prie šios sistemos reikia nurodyti naudotojo vardą ir slaptažodį."
 
-#: rdp/rdpview.cpp:235
+#: rdp/rdpview.cpp:351
+#, kde-format
+msgctxt "@label %1 is a server address"
+msgid "Access to the gateway %1 requires a username and password."
+msgstr ""
+"Norint gauti prieigą prie tinklų sietuvo %1, reikia nurodyti naudotojo vardą "
+"ir slaptažodį."
+
+#: rdp/rdpview.cpp:372
+#, kde-format
+msgctxt "@label"
+msgid "The certificate for this gateway is unknown. Do you wish to continue?"
+msgstr "Šio tinklų sietuvo liudijimas yra nežinomas. Ar norite tęsti?"
+
+#: rdp/rdpview.cpp:373
 #, kde-format
 msgctxt "@label"
 msgid "The certificate for this system is unknown. Do you wish to continue?"
 msgstr "Šios sistemos liudijimas yra nežinomas. Ar norite tęsti?"
 
-#: rdp/rdpview.cpp:236
+#: rdp/rdpview.cpp:374
 #, kde-format
 msgctxt "@title:dialog"
 msgid "Verify Certificate"
 msgstr "Patvirtinti liudijimą"
 
-#: rdp/rdpview.cpp:241 rdp/rdpview.cpp:266
+#: rdp/rdpview.cpp:379 rdp/rdpview.cpp:411
 #, kde-format
 msgctxt "@label"
 msgid "Remember this certificate"
 msgstr "Prisiminti šį liudijimą"
 
-#: rdp/rdpview.cpp:260
+#: rdp/rdpview.cpp:404
+#, kde-format
+msgctxt "@label"
+msgid "The certificate for this gateway has changed. Do you wish to continue?"
+msgstr "Šio tinklų sietuvo liudijimas pasikeitė. Ar norite tęsti?"
+
+#: rdp/rdpview.cpp:405
 #, kde-format
 msgctxt "@label"
 msgid "The certificate for this system has changed. Do you wish to continue?"
 msgstr "Šios sistemos liudijimas pasikeitė. Ar norite tęsti?"
 
-#: rdp/rdpview.cpp:261
+#: rdp/rdpview.cpp:406
 #, kde-format
 msgctxt "@title:dialog"
 msgid "Certificate has Changed"
 msgstr "Liudijimas pasikeitė"
 
-#: rdp/rdpview.cpp:264
+#: rdp/rdpview.cpp:409
 #, kde-format
 msgctxt "@label"
 msgid ""
@@ -1518,137 +2469,375 @@ msgstr ""
 "Naujas liudijimas:\n"
 "%2"
 
-#: rdp/rdpview.cpp:296
+#: rdp/rdpview.cpp:459
 #, kde-format
-msgctxt "@title:dialog"
-msgid "Login Failure"
-msgstr "Prisijungimo nesėkmė"
+msgctxt "@label"
+msgid "The credentials for “%1” were not accepted."
+msgstr "Prisijungimo duomenys, skirti „%1“, nebuvo priimti."
 
-#: rdp/rdpview.cpp:297
+#: rdp/rdpview.cpp:462
+#, kde-format
+msgctxt "@info"
+msgid "Check the RD Gateway credentials in the host settings."
+msgstr "Patikrinkite mazgo nuostatose RD tinklų sietuvo prisijungimo duomenis."
+
+#: rdp/rdpview.cpp:478
+#, kde-format
+msgctxt "@label"
+msgid "This account may not log in remotely."
+msgstr "Ši paskyra negali prisijungti nuotoliniu būdu."
+
+#: rdp/rdpview.cpp:479
+#, kde-format
+msgctxt "@label"
+msgid "“%1” may not log in remotely."
+msgstr "„%1“ negali prisijungti nuotoliniu būdu."
+
+#: rdp/rdpview.cpp:481 rdp/rdpview.cpp:574 rdp/rdpview.cpp:582
+#, kde-format
+msgctxt "@title connection error"
+msgid "Access denied"
+msgstr "Prieiga negalima"
+
+#: rdp/rdpview.cpp:484
+#, kde-format
+msgctxt "@label"
+msgid "The gateway or the remote computer refused this login."
+msgstr ""
+"Tinklų sietuvas ar nuotolinis kompiuteris atsisakė šio prisijungimo prie "
+"paskyros."
+
+#: rdp/rdpview.cpp:490
+#, kde-format
+msgctxt "@info"
+msgid "Check whether the account is locked, disabled or expired."
+msgstr ""
+"Patikrinkite, ar paskyra nėra užrakinta, išjungta ir, ar vis dar tebegalioja."
+
+#: rdp/rdpview.cpp:492
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Ask the administrator of the remote computer to add the account to the "
+"Remote Desktop Users group, or log in with a different account."
+msgstr ""
+"Paprašykite nuotolinio kompiuterio administratoriaus, kad pridėtų paskyrą į "
+"nuotolinio darbalaukio naudotojų grupę, arba prisijunkite naudodami kitą "
+"paskyrą."
+
+#: rdp/rdpview.cpp:500
+#, kde-format
+msgctxt "@label"
+msgid "The password must be changed before it can be used to log in remotely."
+msgstr ""
+"Slaptažodis privalo būti pakeistas dar prieš tai, kai galima bus jį naudoti "
+"nuotoliniam prisijungimui."
+
+#: rdp/rdpview.cpp:501
+#, kde-format
+msgctxt "@title connection error"
+msgid "Password expired"
+msgstr "Slaptažodis nebegalioja"
+
+#: rdp/rdpview.cpp:503
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Change the password by logging in locally on the remote computer, or ask its "
+"administrator to reset it."
+msgstr ""
+"Pakeiskite slaptažodį prisijungdami prie kompiuterio paskyros ten vietoje, "
+"nuotoliniame kompiuteryje, arba paprašykite kompiuterio administratoriaus, "
+"kad atstatytų slaptažodį."
+
+#: rdp/rdpview.cpp:508
+#, kde-format
+msgctxt "@label"
+msgid "The Kerberos domain controller could not be reached."
+msgstr "Nepavyko pasiekti Kerberos domeno valdiklio."
+
+#: rdp/rdpview.cpp:510
+#, kde-format
+msgctxt "@info"
+msgid "Check the domain you entered when logging in."
+msgstr "Patikrinkite domeną, kurį įvedėte prisijungdami."
+
+#: rdp/rdpview.cpp:511
+#, kde-format
+msgctxt "@info"
+msgid "Connect to the network or VPN of the domain."
+msgstr "Prisijunkite prie domeno tinklo ar VPN."
+
+#: rdp/rdpview.cpp:516 spice/spiceview.cpp:964 vnc/vncview.cpp:298
+#, kde-format
+msgctxt "@label"
+msgid "No IP address was found for this name."
+msgstr "Šiuo pavadinimu nerastas joks IP adresas."
+
+#: rdp/rdpview.cpp:527
+#, kde-format
+msgctxt "@label"
+msgid "The server and KRDC could not agree on a security protocol."
+msgstr ""
+"Serveriui ir KRDC nepavyko sutarti dėl to, kokį saugumo protokolą naudoti."
+
+#: rdp/rdpview.cpp:530
 #, kde-format
 msgctxt "@label"
 msgid ""
-"Unable to login with the provided credentials. Please double check the user "
-"and password."
+"Logging in to the gateway failed, or the server and KRDC could not agree on "
+"a security protocol."
 msgstr ""
-"Nepavyko prisijungti naudojant pateiktus prisijungimo duomenis. Dar kartą "
-"patikrinkite naudotoją ir slaptažodį."
+"Nepavyko prisijungti prie tinklų sietuvo paskyros, arba serveris ir KRDC "
+"nesutarė dėl saugumo protokolo."
 
-#: rdp/rdpview.cpp:306
+#: rdp/rdpview.cpp:534
 #, kde-format
-msgctxt "@title:dialog"
-msgid "Account Problems"
-msgstr "Problemos su paskyra"
-
-#: rdp/rdpview.cpp:307
-#, kde-format
-msgctxt "@label"
+msgctxt "@info"
 msgid ""
-"The provided account is not allowed to log in to this machine. Please "
-"contact your system administrator."
+"NTLM is turned off for this host. Turn it on in the host settings unless the "
+"domain controller can be reached."
 msgstr ""
-"Pateiktai paskyrai neleidžiama prisijungti prie šio kompiuterio. Susisiekite "
-"su sistemos administratoriumi."
+"Šiam mazgui NTLM yra išjungtas. Įjunkite jį mazgo nuostatose, nebent gali "
+"būti pasiektas domeno valdiklis."
 
-#: rdp/rdpview.cpp:312
+#: rdp/rdpview.cpp:537
 #, kde-format
-msgctxt "@title:dialog"
-msgid "Password Problems"
-msgstr "Problemos su slaptažodžiu"
-
-#: rdp/rdpview.cpp:313
-#, kde-format
-msgctxt "@label"
+msgctxt "@info"
 msgid ""
-"Unable to login with the provided password. Please contact your system "
-"administrator to change it."
+"Set the TLS security level in the host settings to “Any”. The server may not "
+"support the level selected."
 msgstr ""
-"Nepavyko prisijungti naudojant pateiktą slaptažodį. Susisiekite su sistemos "
-"administratoriumi, kad jį pakeistų."
+"Mazgo nuostatose nustatykite TLS saugumo lygį į „Bet koks“. Gali būti, kad "
+"serveris nepalaiko pasirinkto lygio."
 
-#: rdp/rdpview.cpp:319
-#, kde-format
-msgctxt "@title:dialog"
-msgid "Connection Lost"
-msgstr "Ryšys nutrūko"
-
-#: rdp/rdpview.cpp:320
+#: rdp/rdpview.cpp:541
 #, kde-format
 msgctxt "@label"
-msgid "Lost connection to the server."
-msgstr "Nutrūko ryšys su serveriu."
+msgid "The server requires Network Level Authentication (NLA)."
+msgstr ""
+"Serveris reikalauja tinklo lygmens tapatybės nustatymo (Network Level "
+"Authentication (NLA))."
 
-#: rdp/rdpview.cpp:322
+#: rdp/rdpview.cpp:542
 #, kde-format
-msgctxt "@title:dialog"
-msgid "Could not Connect"
-msgstr "Nepavyko prisijungti"
+msgctxt "@info"
+msgid "Enable NLA in the security settings for this host."
+msgstr "Šiam mazgui saugumo nuostatose įjunkite NLA."
 
-#: rdp/rdpview.cpp:323
+#: rdp/rdpview.cpp:560
 #, kde-format
-msgctxt "@label"
-msgid "Could not connect to the server."
-msgstr "Nepavyko prisijungti prie serverio."
+msgctxt "@info"
+msgid ""
+"Check the RD Gateway settings for this host. The gateway “%1” may be "
+"unreachable or reject the connection."
+msgstr ""
+"Patikrinkite šio mazgo RD tinklų sietuvo nuostatas. Gali būti, kad tinklų "
+"sietuvas „%1“ yra nepasiekiamas arba atmeta ryšį."
 
-#: rdp/rdpview.cpp:328
-#, kde-format
-msgctxt "@title:dialog"
-msgid "Server not Found"
-msgstr "Serveris nerastas"
-
-#: rdp/rdpview.cpp:329
-#, kde-format
-msgctxt "@label"
-msgid "Could not find the server."
-msgstr "Nepavyko rasti serverio."
-
-#: rdp/rdpview.cpp:332
-#, kde-format
-msgctxt "@title:dialog"
-msgid "Connection Refused"
-msgstr "Ryšys atmestas"
-
-#: rdp/rdpview.cpp:333
+#: rdp/rdpview.cpp:567
 #, kde-format
 msgctxt "@label"
-msgid "The server refused the connection request."
-msgstr "Serveris atsisakė priimti užklausą užmegzti ryšį."
+msgid "The remote computer did not finish starting the session in time."
+msgstr "Nuotolinis kompiuteris neužbaigė seanso paleidimą laiku."
 
-#: rdp/rdpview.cpp:343
+#: rdp/rdpview.cpp:568
 #, kde-format
-msgctxt "@title:dialog"
-msgid "Connection Closed"
-msgstr "Ryšys nutrauktas"
+msgctxt "@info"
+msgid ""
+"The remote computer may still be starting up or be under heavy load. Wait a "
+"minute, then connect again."
+msgstr ""
+"Gali būti, kad nuotolinis kompiuteris vis dar pasileidžia arba patiria "
+"didelį krūvį. Palaukite minutėlę, o tada bandykite prisijungti dar kartą."
 
-#: rdp/rdpview.cpp:348
-#, kde-format
-msgctxt "@title:dialog"
-msgid "Connection Failed"
-msgstr "Ryšys patyrė nesėkmę"
-
-#: rdp/rdpview.cpp:349
+#: rdp/rdpview.cpp:573
 #, kde-format
 msgctxt "@label"
-msgid "An unknown error occurred"
-msgstr "Įvyko nežinoma klaida"
+msgid "The gateway does not allow this account to connect to “%1”."
+msgstr "Šis tinklų sietuvas neleidžia šiai paskyrai prisijungti prie „%1“."
 
-#: rdp/rdpview.cpp:360
+#: rdp/rdpview.cpp:576
 #, kde-format
-msgctxt "@title:dialog"
-msgid "Logon Error"
-msgstr "Prisijungimo klaida"
+msgctxt "@info"
+msgid ""
+"Try the full name of the computer. The gateway may only know it by that name."
+msgstr ""
+"Pabandykite visą kompiuterio pavadinimą. Gali būti, kad tinklų sietuvas "
+"pažįsta kompiuterį tik pagal tą pavadinimą."
 
-#: rdp/rdpviewfactory.cpp:26
+#: rdp/rdpview.cpp:577
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Ask the administrator of the gateway to allow this account and computer in "
+"its resource authorization policy."
+msgstr ""
+"Paprašykite tinklų sietuvo administratoriaus, kad prieigos teisių suteikimo "
+"ištekliams taisyklėse suteiktų šiai paskyrai ir kompiuteriui leidimą."
+
+#: rdp/rdpview.cpp:581
+#, kde-format
+msgctxt "@label"
+msgid "The gateway does not allow this device to connect."
+msgstr "Tinklų sietuvas neleidžia šiam įrenginiui prisijungti."
+
+#: rdp/rdpview.cpp:583
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Ask the administrator of the gateway to check its connection authorization "
+"policy."
+msgstr ""
+"Paprašykite tinklų sietuvo administratoriaus, kad patikrintų prieigos teisių "
+"suteikimo ryšiams taisykles."
+
+#: rdp/rdpview.cpp:586
+#, kde-format
+msgctxt "@label"
+msgid "The gateway could not reach “%1”."
+msgstr "Tinklų sietuvui nepavyko pasiekti „%1“."
+
+#: rdp/rdpview.cpp:588
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Make sure the remote computer is running, and that the gateway can reach it "
+"by this name."
+msgstr ""
+"Įsitikinkite, kad nuotolinis kompiuteris veikia ir kad tinklų sietuvas gali "
+"jį pasiekti pagal jo pavadinimą."
+
+#: rdp/rdpview.cpp:592
+#, kde-format
+msgctxt "@label"
+msgid "It accepted the connection, then refused to start a session."
+msgstr "Jis priėmė ryšį, o tada atsisakė pradėti seansą."
+
+#: rdp/rdpview.cpp:593
+#, kde-format
+msgctxt "@title connection error"
+msgid "Session refused"
+msgstr "Seanso atsisakyta"
+
+#: rdp/rdpview.cpp:597
+#, kde-format
+msgctxt "@label"
+msgid "The server did not accept the options selected for this host."
+msgstr "Serveris nepriėmė šiam mazgui pasirinktų parinkčių."
+
+#: rdp/rdpview.cpp:600
+#, kde-format
+msgctxt "@label"
+msgid "An administrator or another program disconnected this session."
+msgstr "Administratorius arba kita programa atjungė šį seansą."
+
+#: rdp/rdpview.cpp:603
+#, kde-format
+msgctxt "@label"
+msgid "An administrator signed this session out."
+msgstr "Administratorius atjungė šį seansą nuo kompiuterio paskyros."
+
+#: rdp/rdpview.cpp:606
+#, kde-format
+msgctxt "@label"
+msgid "The session was disconnected from the remote computer."
+msgstr "Seansas buvo atjungtas nuo nuotolinio kompiuterio."
+
+#: rdp/rdpview.cpp:613
+#, kde-format
+msgctxt "@label"
+msgid "Disconnected because someone else connected to this session."
+msgstr "Atsijungta, nes kažkas kitas prisijungė prie šio seanso."
+
+#: rdp/rdpview.cpp:614
+#, kde-format
+msgctxt "@info"
+msgid "Reconnect to take the session back. This disconnects the other user."
+msgstr ""
+"Prisijunkite iš naujo, kad susigrąžintumėte seansą. Tai atjungs kitą "
+"naudotoją."
+
+#: rdp/rdpview.cpp:617
+#, kde-format
+msgctxt "@label"
+msgid "The session was closed after being idle for too long."
+msgstr "Seansas buvo užbaigtas po to, kai pernelyg ilgą laiką buvo neveiklus."
+
+#: rdp/rdpview.cpp:618
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Reconnect to continue. The idle time limit is set by the administrator of "
+"the server."
+msgstr ""
+"Prisijunkite iš naujo norėdami tęsti. Neveiklumo laiko ribą nustato serverio "
+"administratorius."
+
+#: rdp/rdpview.cpp:632
+#, kde-format
+msgctxt "@label"
+msgid "The remote computer reported a problem while logging in."
+msgstr ""
+"Nuotolinis kompiuteris pranešė apie problemą prisijungiant prie paskyros."
+
+#: rdp/rdpview.cpp:633
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Check that this user may log in to the remote computer, and that the session "
+"is not busy."
+msgstr ""
+"Patikrinkite, ar šis naudotojas gali prisijungti prie nuotolinio "
+"kompiuterio, ir ar seansas nėra užimtas."
+
+#: rdp/rdpview.cpp:1007
+#, kde-format
+msgctxt "@title:window"
+msgid "KRDC – Screen %1"
+msgstr "KRDC – Ekranas %1"
+
+#: rdp/rdpviewfactory.cpp:112
 #, kde-format
 msgid "Connect to a Windows Remote Desktop (RDP)"
 msgstr "Prisijungti prie nuotolinio „Windows“ darbalaukio (RDP)"
 
-#: rdp/rdpviewfactory.cpp:109
+#: rdp/rdpviewfactory.cpp:193
+#, kde-format
+msgctxt "@info %1 is a server address"
+msgid "This file requires a gateway, but its address “%1” is not valid."
+msgstr ""
+"Šis failas reikalauja tinklų sietuvo, bet jo adresas „%1“ nėra tinkamas."
+
+#: rdp/rdpviewfactory.cpp:194
+#, kde-format
+msgctxt "@title:window"
+msgid "Invalid Gateway"
+msgstr "Netinkamas tinklų sietuvas"
+
+#: rdp/rdpviewfactory.cpp:203
+#, kde-format
+msgctxt "@info %1 is a server address"
+msgid ""
+"This file connects through the gateway “%1”, which could capture your login "
+"details. Continue only if you trust this file."
+msgstr ""
+"Šis failas prisijungia per tinklų sietuvą „%1“, kuris gali užvaldyti jūsų "
+"prisijungimo prie paskyros duomenis. Tęskite tik tuo atveju, jei pasitikite "
+"šiuo failu."
+
+#: rdp/rdpviewfactory.cpp:206
+#, kde-format
+msgctxt "@title:window"
+msgid "Use Gateway from File?"
+msgstr "Naudoti tinklų sietuvą iš failo?"
+
+#: rdp/rdpviewfactory.cpp:280
 #, kde-format
 msgid "New RDP Connection…"
 msgstr "Naujas RDP ryšys…"
 
-#: rdp/rdpviewfactory.cpp:120
+#: rdp/rdpviewfactory.cpp:291
 #, kde-format
 msgid ""
 "<html>Enter the address here. Port is optional.<br /><i>Example: "
@@ -1656,6 +2845,86 @@ msgid ""
 msgstr ""
 "<html>Įrašykite adresą. Prievadas nebūtinas.<br /><i>Pavyzdys: "
 "rdpserveris:3389 (mazgas:prievadas)</i></html>"
+
+#: rdp/sharedfolderfield.cpp:18
+#, kde-format
+msgctxt "@item:inlistbox shared folder"
+msgid "Not shared"
+msgstr "Nebendrinamas"
+
+#: rdp/sharedfolderfield.cpp:20
+#, kde-format
+msgctxt "@item:inlistbox shared folder"
+msgid "Removable drives"
+msgstr "Keičiamieji diskai"
+
+#: rdp/sharedfolderfield.cpp:22
+#, kde-format
+msgctxt "@info:tooltip"
+msgid ""
+"USB drives and memory cards, including ones plugged in during the session. "
+"Network shares are not included."
+msgstr ""
+"USB atmintukai ir atminties kortelės, įskaitant tuos, kurie prijungti seanso "
+"metu. Tinklo viešiniai nėra įtraukti."
+
+#: rdp/sharedfolderfield.cpp:33
+#, kde-format
+msgctxt "@item:inlistbox shared folder"
+msgid "Downloads"
+msgstr "Atsiuntimai"
+
+#: rdp/sharedfolderfield.cpp:34
+#, kde-format
+msgctxt "@item:inlistbox shared folder"
+msgid "Documents"
+msgstr "Dokumentai"
+
+#: rdp/sharedfolderfield.cpp:36
+#, kde-format
+msgctxt "@item:inlistbox shared folder"
+msgid "Other Folder…"
+msgstr "Kitas aplankas…"
+
+#: rdp/sharedfolderfield.cpp:65
+#, kde-format
+msgctxt "@item:inlistbox shared folder, %1 a stored value"
+msgid "%1 (not supported)"
+msgstr "%1 (nepalaikomas)"
+
+#: rdp/sharedfolderfield.cpp:69
+#, kde-format
+msgctxt "@item:inlistbox shared folder, %1 its name, %2 its path"
+msgid "%1 (%2)"
+msgstr "%1 (%2)"
+
+#: rdp/sharedfolderfield.cpp:102
+#, kde-format
+msgctxt "@title:window"
+msgid "Choose Shared Folder"
+msgstr "Pasirinkite bendrinamą aplanką"
+
+#: rdp/smartcardreaderfield.cpp:33
+#, fuzzy, kde-format
+#| msgctxt "@item:inlistbox shared folder, %1 a stored value"
+#| msgid "%1 (not supported)"
+msgctxt "@item:inlistbox smartcard reader, %1 is its saved name"
+msgid "%1 (not detected)"
+msgstr "%1 (nepalaikomas)"
+
+#: rdp/smartcardreaderfield.cpp:50
+#, fuzzy, kde-format
+#| msgctxt "@item:inlistbox shared folder"
+#| msgid "Not shared"
+msgctxt "@item:inlistbox smartcard reader"
+msgid "Not shared"
+msgstr "Nebendrinamas"
+
+#: rdp/smartcardreaderfield.cpp:51
+#, kde-format
+msgctxt "@item:inlistbox smartcard reader"
+msgid "All readers"
+msgstr ""
 
 #: remotedesktopsmodel.cpp:112
 #, kde-format
@@ -1714,105 +2983,182 @@ msgctxt "Header of the connections list, where this entry comes from"
 msgid "Source"
 msgstr "Šaltinis"
 
-#: vnc/vncclientthread.cpp:315
+#. i18n: ectx: property (whatsThis), widget (KComboBox, kcfg_Resolution)
+#: spice/spicepreferences.ui:86
 #, kde-format
-msgid "VNC authentication type is not supported."
-msgstr "VNC tapatybės nustatymo tipas yra nepalaikomas."
-
-#: vnc/vncclientthread.cpp:332
-#, kde-format
-msgid "Server not found."
-msgstr "Serveris nerastas."
-
-#: vnc/vncclientthread.cpp:349 vnc/vncclientthread.cpp:423
-#, kde-format
-msgid "VNC authentication failed."
-msgstr "VNC tapatybės nustatymas patyrė nesėkmę."
-
-#: vnc/vncclientthread.cpp:354
-#, kde-format
-msgid "VNC authentication failed because of too many authentication tries."
+msgid ""
+"The resolution requested from the remote desktop. The guest must have spice-"
+"vdagent running for dynamic resize to work."
 msgstr ""
-"VNC tapatybės patvirtinimas patyrė nesėkmę dėl per daug bandymų nustatyti "
-"tapatybę."
+"Skiriamoji geba, kurios prašoma iš nuotolinio darbalaukio. Tam, kad veiktų "
+"dinaminis dydžio keitimas, svečias privalo būti paleidęs spice-vdagent."
 
-#: vnc/vncclientthread.cpp:358
+#. i18n: ectx: property (whatsThis), widget (QSpinBox, kcfg_Width)
+#: spice/spicepreferences.ui:160
 #, kde-format
-msgid "VNC server closed connection."
-msgstr "VNC serveris nutraukė ryšį."
+msgid ""
+"Custom desktop width. Only editable when Custom Resolution is selected above."
+msgstr ""
+"Tinkintas darbalaukio plotis. Prieinamas taisyti tik tada, kai aukščiau "
+"pasirinkta tinkinta skiriamoji geba."
 
-#: vnc/vncclientthread.cpp:365
+#. i18n: ectx: property (whatsThis), widget (QSpinBox, kcfg_Height)
+#: spice/spicepreferences.ui:192
+#, kde-format
+msgid ""
+"Custom desktop height. Only editable when Custom Resolution is selected "
+"above."
+msgstr ""
+"Tinkintas darbalaukio aukštis. Prieinamas taisyti tik tada, kai aukščiau "
+"pasirinkta tinkinta skiriamoji geba."
+
+#. i18n: ectx: property (text), widget (QCheckBox, kcfg_EnableAudio)
+#: spice/spicepreferences.ui:249
+#, kde-format
+msgid "Enable &audio playback"
+msgstr "Įjungti g&arso atkūrimą"
+
+#. i18n: ectx: property (toolTip), widget (QCheckBox, kcfg_EnableAudio)
+#: spice/spicepreferences.ui:252
+#, kde-format
+msgid "Play audio from the remote host on this machine."
+msgstr "Atkurti šiame kompiuteryje garsą iš nuotolinio mazgo."
+
+#. i18n: ectx: property (text), widget (QLabel, networkHeading)
+#: spice/spicepreferences.ui:295 vnc/vncpreferences.ui:275
+#, kde-format
+msgid "Network"
+msgstr "Tinklas"
+
+#: spice/spiceview.cpp:90
+#, kde-format
+msgctxt "@label"
+msgid "This connection needs its connection file."
+msgstr "Šiam ryšiui reikia jo ryšio failo."
+
+#: spice/spiceview.cpp:91
+#, kde-format
+msgctxt "@info"
+msgid "Open a new .vv file for this virtual machine."
+msgstr "Atverti šiai virtualiai mašinai naują .vv failą."
+
+#: spice/spiceview.cpp:883
+#, kde-format
+msgctxt "@info"
+msgid ""
+"The server rejected the password in the connection file, which may have "
+"expired. Open a new file, or enter the password."
+msgstr ""
+"Serveris atmetė ryšio faile esantį slaptažodį, kuris, galimai, nebegalioja. "
+"Atverkite naują failą arba įveskite slaptažodį."
+
+#: spice/spiceview.cpp:885
+#, kde-format
+msgid "Authentication is required to connect to <b>%1</b>."
+msgstr "Norint prisijungti prie <b>%1</b>, reikia nustatyti tapatybę."
+
+#: spice/spiceview.cpp:955
+#, kde-format
+msgctxt "@label"
+msgid "The TLS handshake failed."
+msgstr "TLS išankstinis suderinimas patyrė nesėkmę."
+
+#: spice/spiceview.cpp:956
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Check whether the server accepts TLS only on a separate port, and that its "
+"certificate is trusted."
+msgstr ""
+"Patikrinkite, ar serveris atskirame prievade priima tik TLS ir, ar jo "
+"liudijimas yra patikimas."
+
+#: spice/spiceview.cpp:959
+#, kde-format
+msgctxt "@label"
+msgid "The server rejected the SPICE connection."
+msgstr "Serveris atmetė SPICE ryšį."
+
+#: spice/spiceview.cpp:960
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Check that this port belongs to a SPICE server with a compatible protocol "
+"version."
+msgstr ""
+"Patikrinkite, ar šis prievadas priklauso SPICE serveriui, naudojančiam "
+"suderinamą protokolo versiją."
+
+#: spice/spiceview.cpp:970
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Make sure the virtual machine is running, and its SPICE display listens on "
+"this address."
+msgstr ""
+"Įsitikinkite, kad virtuali mašina veikia ir jos SPICE ekranas klausosi šiuo "
+"adresu."
+
+#: spice/spiceviewfactory.cpp:174
+#, kde-format
+msgctxt "@info %1 is a server address"
+msgid ""
+"This file connects through the proxy “%1”, which could intercept the "
+"session. Continue only if you trust this file."
+msgstr ""
+"Šis failas prisijungia per įgaliotąjį serverį „%1“, kuris gali perimti "
+"seansą. Tęskite tik tuo atveju, jei pasitikite šiuo failu."
+
+#: spice/spiceviewfactory.cpp:176
+#, kde-format
+msgctxt "@title:window"
+msgid "Use Proxy from File?"
+msgstr "Naudoti įgaliotąjį serverį iš failo?"
+
+#: spice/spiceviewfactory.cpp:203
+#, kde-format
+msgid "New SPICE Connection…"
+msgstr "Naujas SPICE ryšys…"
+
+#: spice/spiceviewfactory.cpp:208
+#, kde-format
+msgid "Connect to a SPICE Remote Desktop"
+msgstr "Prisijungti prie SPICE nuotolinio darbalaukio"
+
+#: spice/spiceviewfactory.cpp:214
+#, kde-format
+msgid ""
+"<html>Enter the address here.<br /><i>Example: spice://myhost:5900</i></html>"
+msgstr ""
+"<html>Įrašykite adresą.<br /><i>Pavyzdys: spice://manomazgas:5900</i></html>"
+
+#: vnc/vncclientthread.cpp:357
 #, kde-format
 msgid "Disconnected: %1."
 msgstr "Atsijungta: %1."
 
-#: vnc/vncclientthread.cpp:570
+#: vnc/vncclientthread.cpp:578
 #, kde-format
 msgid "Reconnecting."
 msgstr "Jungiamasi iš naujo."
 
-#: vnc/vncclientthread.cpp:638
+#: vnc/vncclientthread.cpp:678
 #, kde-format
 msgid "Reconnected."
 msgstr "Prisijungta iš naujo."
 
-#: vnc/vncclientthread.cpp:640
+#: vnc/vncclientthread.cpp:680
 #, kde-format
 msgid "Connected."
 msgstr "Prisijungta."
 
-#. i18n: ectx: property (title), widget (QGroupBox, vncGroupBox)
-#: vnc/vncpreferences.ui:17
+#: vnc/vncclientthread.cpp:785
 #, kde-format
-msgid "Connection"
-msgstr "Prisijungimas"
-
-#. i18n: ectx: property (text), widget (QLabel, connectionLabel)
-#: vnc/vncpreferences.ui:23
-#, kde-format
-msgid "Connection &type:"
-msgstr "Ryšio &tipas:"
-
-#. i18n: ectx: property (whatsThis), widget (KComboBox, kcfg_Quality)
-#: vnc/vncpreferences.ui:39
-#, kde-format
-msgid ""
-"Use this to specify the performance of your connection. Note that you should "
-"select the speed of the weakest link - even if you have a high speed "
-"connection, it will not help you if the remote computer uses a slow modem. "
-"Choosing a level of quality that is too high on a slow link will cause "
-"slower response times. Choosing a lower quality will increase latencies in "
-"high speed connections and results in lower image quality, especially in "
-"'Low Quality' mode."
-msgstr ""
-"Parinkite ryšio spartos kokybę. Atkreipkite dėmesį, kad reikia nurodyti "
-"silpniausios grandies ryšio spartą. Net jei jūsų ryšys labai spartus, tačiau "
-"kitas kompiuteris ryšiui naudoja lėtą modemą, reikia nurodyti lėto ryšio "
-"kokybę. Parinkus pernelyg aukštą ryšio kokybės lygį esant prastam ryšiui, "
-"dirbant bus jaučiamos didelės pauzės. Parinkus pernelyg žemą kokybės lygį "
-"bus pastebimas duomenų perdavimo vėlavimas ir vaizdas bus prastos kokybės, "
-"ypač jei parinkote „Žemos kokybės“ lygį."
-
-#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Quality)
-#: vnc/vncpreferences.ui:43
-#, kde-format
-msgid "High Quality (LAN, direct connection)"
-msgstr "Aukšta kokybė (vietinis tinklas, tiesioginis ryšys)"
-
-#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Quality)
-#: vnc/vncpreferences.ui:48
-#, kde-format
-msgid "Medium Quality (DSL, Cable, fast Internet)"
-msgstr "Vidutinė kokybė (DSL, kabelis, greitas internetas)"
-
-#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Quality)
-#: vnc/vncpreferences.ui:53
-#, kde-format
-msgid "Low Quality (Modem, ISDN, slow Internet)"
-msgstr "Žema kokybė (modemas, ISDN, lėtas internetas)"
+msgid "Server not found."
+msgstr "Serveris nerastas."
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_Scaling)
-#: vnc/vncpreferences.ui:63
+#: vnc/vncpreferences.ui:55
 #, kde-format
 msgid "Scale to Size:"
 msgstr "Keisti į dydį:"
@@ -1848,7 +3194,7 @@ msgid "Very Large (1600x1200)"
 msgstr "Labai didelis (1600x1200)"
 
 #. i18n: ectx: property (text), widget (QCheckBox, dont_copy_passwords)
-#: vnc/vncpreferences.ui:211
+#: vnc/vncpreferences.ui:244
 #, kde-format
 msgid "Don't copy passwords from supported password managers to remote hosts"
 msgstr ""
@@ -1856,7 +3202,7 @@ msgstr ""
 "tvarkytuvių"
 
 #. i18n: ectx: property (toolTip), widget (QCheckBox, dont_copy_passwords)
-#: vnc/vncpreferences.ui:214
+#: vnc/vncpreferences.ui:247
 #, kde-format
 msgid ""
 "Supported password managers (like KeePassXC) mark copied passwords with an "
@@ -1867,20 +3213,99 @@ msgstr ""
 "nukopijuotus slaptažodžius papildomu MIME tipu „x-kde-passwordManagerHint“, "
 "kuris yra naudojamas filtravimui."
 
-#: vnc/vncview.cpp:240
+#. i18n: ectx: property (text), widget (QLabel, connectionLabel)
+#: vnc/vncpreferences.ui:282
+#, kde-format
+msgid "Connection &type:"
+msgstr "Ryšio &tipas:"
+
+#. i18n: ectx: property (whatsThis), widget (KComboBox, kcfg_Quality)
+#: vnc/vncpreferences.ui:298
+#, kde-format
+msgid ""
+"Use this to specify the performance of your connection. Note that you should "
+"select the speed of the weakest link - even if you have a high speed "
+"connection, it will not help you if the remote computer uses a slow modem. "
+"Choosing a level of quality that is too high on a slow link will cause "
+"slower response times. Choosing a lower quality will increase latencies in "
+"high speed connections and results in lower image quality, especially in "
+"'Low Quality' mode."
+msgstr ""
+"Parinkite ryšio spartos kokybę. Atkreipkite dėmesį, kad reikia nurodyti "
+"silpniausios grandies ryšio spartą. Net jei jūsų ryšys labai spartus, tačiau "
+"kitas kompiuteris ryšiui naudoja lėtą modemą, reikia nurodyti lėto ryšio "
+"kokybę. Parinkus pernelyg aukštą ryšio kokybės lygį esant prastam ryšiui, "
+"dirbant bus jaučiamos didelės pauzės. Parinkus pernelyg žemą kokybės lygį "
+"bus pastebimas duomenų perdavimo vėlavimas ir vaizdas bus prastos kokybės, "
+"ypač jei parinkote „Žemos kokybės“ lygį."
+
+#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Quality)
+#: vnc/vncpreferences.ui:302
+#, kde-format
+msgid "High Quality (LAN, direct connection)"
+msgstr "Aukšta kokybė (vietinis tinklas, tiesioginis ryšys)"
+
+#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Quality)
+#: vnc/vncpreferences.ui:307
+#, kde-format
+msgid "Medium Quality (DSL, Cable, fast Internet)"
+msgstr "Vidutinė kokybė (DSL, kabelis, greitas internetas)"
+
+#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Quality)
+#: vnc/vncpreferences.ui:312
+#, kde-format
+msgid "Low Quality (Modem, ISDN, slow Internet)"
+msgstr "Žema kokybė (modemas, ISDN, lėtas internetas)"
+
+#: vnc/vncview.cpp:265
 #, kde-format
 msgid "Access to the system requires a password."
-msgstr "Prieigai prie kompiuterio reikia nurodyti slaptažodį."
+msgstr "Norint gauti prieigą prie kompiuterio, reikia nurodyti slaptažodį."
 
-#: vnc/vncview.cpp:240
+#: vnc/vncview.cpp:265
 #, kde-format
 msgid "Authentication failed. Please try again."
 msgstr "Tapatybės nustatymas patyrė nesėkmę. Bandykite dar kartą."
 
-#: vnc/vncview.cpp:266
+#: vnc/vncview.cpp:317
 #, kde-format
-msgid "VNC failure"
-msgstr "VNC nesėkmė"
+msgid "VNC authentication failed because of too many authentication tries."
+msgstr ""
+"VNC tapatybės patvirtinimas patyrė nesėkmę dėl per daug bandymų nustatyti "
+"tapatybę."
+
+#: vnc/vncview.cpp:320
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Wait a few minutes. The server blocks logins for a while after several "
+"failed attempts."
+msgstr ""
+"Palaukite kelias minutes. Serveris po keleto nesėkmingų bandymų tam tikrą "
+"laiką blokuoja prisijungimus prie kompiuterio paskyros."
+
+#: vnc/vncview.cpp:321
+#, kde-format
+msgctxt "@info"
+msgid "Then connect again and enter the password carefully."
+msgstr "Tada prisijunkite dar kartą ir atidžiai įveskite slaptažodį."
+
+#: vnc/vncview.cpp:327
+#, kde-format
+msgctxt "@label"
+msgid ""
+"The server requires an authentication method that KRDC does not support."
+msgstr "Serveris reikalauja tapatybės nustatymo metodo, kurio KRDC nepalaiko."
+
+#: vnc/vncview.cpp:329
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Configure the VNC server to use standard VNC password authentication, or "
+"connect through an SSH tunnel."
+msgstr ""
+"Sukonfigūruokite VNC serverį, kad naudotų standartinį VNC tapatybės "
+"nustatymą slaptažodžiu arba prisijunkite per SSH tunelį."
 
 #: vnc/vncviewfactory.cpp:47
 #, kde-format
@@ -1900,6 +3325,129 @@ msgid ""
 msgstr ""
 "<html>Įrašykite adresą.<br /><i>Pavyzdys: vncserveris:1 (mazgas:prievadas / "
 "ekranas)</i></html>"
+
+#, fuzzy
+#~| msgid "&Keyboard layout:"
+#~ msgid "Keyboard"
+#~ msgstr "&Klaviatūros išdėstymas:"
+
+#, fuzzy
+#~| msgid "Switch to Full Screen Mode"
+#~ msgid "Only in full screen mode"
+#~ msgstr "Perjungti į viso ekrano veikseną"
+
+#, fuzzy
+#~| msgid "Right"
+#~ msgid "Right Ctrl"
+#~ msgstr "Dešinėje"
+
+#, fuzzy
+#~| msgid "Right"
+#~ msgid "Right Alt"
+#~ msgstr "Dešinėje"
+
+#, fuzzy
+#~| msgid "Right"
+#~ msgid "Right Meta"
+#~ msgstr "Dešinėje"
+
+#, fuzzy
+#~| msgctxt "Where each displayed link comes from"
+#~| msgid "None"
+#~ msgctxt "@item:inlistbox no host key"
+#~ msgid "None"
+#~ msgstr "Jokio"
+
+#~ msgid "Remember password"
+#~ msgstr "Prisiminti slaptažodį"
+
+#~ msgid "SSH tunnel options"
+#~ msgstr "SSH tunelio parinktys"
+
+#~ msgid "General"
+#~ msgstr "Bendra"
+
+#~ msgid "Resolution"
+#~ msgstr "Skiriamoji geba"
+
+#~ msgid "Alternate Session Type:"
+#~ msgstr "Alternatyvus seanso tipas:"
+
+#~ msgid "Session lock:"
+#~ msgstr "Seanso užraktas:"
+
+#~ msgid "Security:"
+#~ msgstr "Saugumas:"
+
+#~ msgid "Proxy"
+#~ msgstr "Įgaliotasis serveris"
+
+#~ msgid "Unable to load connection data from the provided file."
+#~ msgstr "Nepavyko iš pateikto failo įkelti ryšio duomenų."
+
+#~ msgid ""
+#~ "The entered address does not have the required form.\n"
+#~ " Syntax: [username@]host[:port]"
+#~ msgstr ""
+#~ "Įvestas adresas nėra reikalaujamos formos.\n"
+#~ "Sintaksė:  [naudotojovardas@]mazgas[:prievadas]"
+
+#~ msgid "The entered address cannot be handled."
+#~ msgstr "Įvestas adresas negali būti apdorotas."
+
+#~ msgctxt "@title:dialog"
+#~ msgid "Login Failure"
+#~ msgstr "Prisijungimo nesėkmė"
+
+#~ msgctxt "@label"
+#~ msgid ""
+#~ "Unable to login with the provided credentials. Please double check the "
+#~ "user and password."
+#~ msgstr ""
+#~ "Nepavyko prisijungti naudojant pateiktus prisijungimo duomenis. Dar kartą "
+#~ "patikrinkite naudotoją ir slaptažodį."
+
+#~ msgctxt "@title:dialog"
+#~ msgid "Account Problems"
+#~ msgstr "Problemos su paskyra"
+
+#~ msgctxt "@label"
+#~ msgid ""
+#~ "The provided account is not allowed to log in to this machine. Please "
+#~ "contact your system administrator."
+#~ msgstr ""
+#~ "Pateiktai paskyrai neleidžiama prisijungti prie šio kompiuterio. "
+#~ "Susisiekite su sistemos administratoriumi."
+
+#~ msgctxt "@label"
+#~ msgid ""
+#~ "Unable to login with the provided password. Please contact your system "
+#~ "administrator to change it."
+#~ msgstr ""
+#~ "Nepavyko prisijungti naudojant pateiktą slaptažodį. Susisiekite su "
+#~ "sistemos administratoriumi, kad jį pakeistų."
+
+#~ msgctxt "@title:dialog"
+#~ msgid "Connection Lost"
+#~ msgstr "Ryšys nutrūko"
+
+#~ msgctxt "@title:dialog"
+#~ msgid "Connection Closed"
+#~ msgstr "Ryšys nutrauktas"
+
+#~ msgctxt "@label"
+#~ msgid "An unknown error occurred"
+#~ msgstr "Įvyko nežinoma klaida"
+
+#~ msgctxt "@title:dialog"
+#~ msgid "Logon Error"
+#~ msgstr "Prisijungimo klaida"
+
+#~ msgid "VNC authentication type is not supported."
+#~ msgstr "VNC tapatybės nustatymo tipas yra nepalaikomas."
+
+#~ msgid "VNC failure"
+#~ msgstr "VNC nesėkmė"
 
 #~ msgctxt "@label"
 #~ msgid "The connection to the server was closed."
@@ -1922,12 +3470,6 @@ msgstr ""
 #~ msgctxt "@label"
 #~ msgid "Access to this system requires a password."
 #~ msgstr "Prieigai prie šios sistemos reikia nurodyti slaptažodį."
-
-#, fuzzy
-#~| msgctxt "Where each displayed link comes from"
-#~| msgid "None"
-#~ msgid "None"
-#~ msgstr "Jokio"
 
 #~ msgid "Expert Options"
 #~ msgstr "Sudėtingos parinktys"
@@ -2085,17 +3627,11 @@ msgstr ""
 #~ msgid "Available NX Sessions"
 #~ msgstr "Prieinami NX seansai"
 
-#~ msgid "Display"
-#~ msgstr "Rodyti"
-
 #~ msgid "Type"
 #~ msgstr "Tipas"
 
 #~ msgid "Colour Depth"
 #~ msgstr "Spalvų gylis"
-
-#~ msgid "Session Name"
-#~ msgstr "Sesijos pavadinimas"
 
 #~ msgid "&New"
 #~ msgstr "&Naujas"
@@ -2132,14 +3668,6 @@ msgstr ""
 
 #~ msgid "New NX Connection..."
 #~ msgstr "Naujas NX seansas..."
-
-#~ msgid "Connect to a NX Remote Desktop"
-#~ msgstr "Prisijungti prie nutolusio NX darbastalio"
-
-#~ msgid ""
-#~ "<html>Enter the address here.<br /><i>Example: nxserver (host)</i></html>"
-#~ msgstr ""
-#~ "<html>Įrašykite adresą.<br /><i>Pavyzdžiui: nxserver (mazgas)</i></html>"
 
 #~ msgid ""
 #~ "<h1>KDE Remote Desktop Client</h1><br />Enter or select the address of "

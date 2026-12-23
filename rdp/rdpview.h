@@ -17,11 +17,15 @@
 #include "rdphostpreferences.h"
 
 #include <QCursor>
+#include <QHash>
+#include <QPointer>
 #include <QUrl>
 
 #define TCP_PORT_RDP 3389
 
 class QMimeData;
+class QResizeEvent;
+class RdpMonitorView;
 
 class RdpView : public RemoteView
 {
@@ -53,16 +57,17 @@ public:
     void showLocalCursor(LocalCursorState state) override;
     bool scaling() const override;
     void enableScaling(bool scale) override;
+    void switchFullscreen(bool on) override;
+    void setFullscreenMinimized(bool minimized) override;
 
     QPixmap takeScreenshot() override;
-
-    void savePassword(const QString &password);
 
 public Q_SLOTS:
     void scaleResize(int w, int h) override;
     void onAuthRequested();
-    void onVerifyCertificate(RdpSession::CertificateResult *ret, const QString &certificate);
-    void onVerifyChangedCertificate(RdpSession::CertificateResult *ret, const QString &oldCertificate, const QString &newCertificate);
+    void onGatewayAuthRequested();
+    void onVerifyCertificate(RdpSession::CertificateResult *ret, const QString &certificate, bool gateway);
+    void onVerifyChangedCertificate(RdpSession::CertificateResult *ret, const QString &oldCertificate, const QString &newCertificate, bool gateway);
     void onLogonError(const QString &error);
     void setRemoteCursor(const QCursor cursor);
 
@@ -73,30 +78,48 @@ protected:
     QSize initialSize();
 
     void paintEvent(QPaintEvent *event) override;
+    void resizeEvent(QResizeEvent *event) override;
     void handleKeyEvent(QKeyEvent *event) override;
     void handleWheelEvent(QWheelEvent *event) override;
     void handleMouseEvent(QMouseEvent *event) override;
     void handleLocalClipboardChanged(const QMimeData *data) override;
     void focusInEvent(QFocusEvent *event) override;
+    bool eventFilter(QObject *watched, QEvent *event) override;
 
 private:
     void onRectangleUpdated(const QRect &remoteRect, const QSize &remoteSize);
     void handleError(unsigned int error);
+    void updateRemoteCursor();
 
     QString m_name;
     QString m_user;
     QString m_domain;
     QString m_password;
+    bool m_savePassword = false;
+    QString m_enteredGatewayPassword;
+    bool m_saveGatewayPassword = false;
+    QString gatewayPasswordKey() const;
     //
     bool m_quitting = false;
 
     std::unique_ptr<RdpHostPreferences> m_hostPreferences;
-    std::unique_ptr<RdpSession> m_session;
+    std::shared_ptr<RdpSession> m_session;
 
     QCursor m_remoteCursor;
     QElapsedTimer m_renderStatistics;
     quint64 m_paintedFrames = 0;
     qint64 m_paintNanoseconds = 0;
+
+    void createMonitorWindows();
+    void destroyMonitorWindows();
+    void restoreMonitorWindowsIfNeeded();
+    void showMonitorWindowFullScreen(QWidget *window);
+    QRect primaryMonitorRect() const;
+    QVector<QWidget *> m_monitorWindows;
+    QHash<QWidget *, QPointer<QScreen>> m_monitorScreens;
+    QPointer<QScreen> m_primaryScreen;
+    QRect m_fullscreenMonitorRect;
+    bool m_monitorWindowsMinimized = false;
 };
 
 #endif

@@ -8,9 +8,97 @@
 #include "krdc_debug.h"
 #include "mainwindow.h"
 
+#include <KBookmarkAction>
+#include <KBookmarkActionMenu>
 #include <KLocalizedString>
 
 #include <QStandardPaths>
+
+BookmarkContextMenu::BookmarkContextMenu(const KBookmark &bookmark, KBookmarkManager *manager, KBookmarkOwner *owner, QWidget *parent)
+    : KBookmarkContextMenu(bookmark, manager, owner, parent)
+{
+}
+
+void BookmarkContextMenu::addActions()
+{
+    if (bookmark().isGroup()) {
+        KBookmarkContextMenu::addActions();
+        return;
+    }
+
+    addAction(KBookmarkContextMenu::tr("Copy Link Address", "@action:inmenu"), this, &KBookmarkContextMenu::slotCopyLocation);
+    addAction(KBookmarkContextMenu::tr("Properties", "@action:inmenu"), this, [this]() {
+        Q_EMIT editBookmark(bookmark().address(), bookmark().fullText(), bookmark().url());
+    });
+
+    addSeparator();
+    addAction(QIcon::fromTheme(QStringLiteral("edit-delete")),
+              KBookmarkContextMenu::tr("Delete Bookmark", "@action:inmenu"),
+              this,
+              &KBookmarkContextMenu::slotRemove);
+}
+
+BookmarkMenu::BookmarkMenu(KBookmarkManager *manager, KBookmarkOwner *owner, QMenu *parentMenu, BookmarkManager *bookmarkManager)
+    : KBookmarkMenu(manager, owner, parentMenu)
+    , m_bookmarkManager(bookmarkManager)
+{
+    removeAddBookmarkAction();
+}
+
+BookmarkMenu::BookmarkMenu(KBookmarkManager *manager, KBookmarkOwner *owner, QMenu *parentMenu, const QString &parentAddress, BookmarkManager *bookmarkManager)
+    : KBookmarkMenu(manager, owner, parentMenu, parentAddress)
+    , m_bookmarkManager(bookmarkManager)
+{
+}
+
+QMenu *BookmarkMenu::contextMenu(QAction *action)
+{
+    auto *bookmarkAction = dynamic_cast<KBookmarkActionInterface *>(action);
+    if (!bookmarkAction) {
+        return nullptr;
+    }
+
+    auto *menu = new BookmarkContextMenu(bookmarkAction->bookmark(), manager(), owner());
+    connect(menu, &BookmarkContextMenu::editBookmark, m_bookmarkManager, &BookmarkManager::editBookmark);
+
+    return menu;
+}
+
+void BookmarkMenu::refill()
+{
+    KBookmarkMenu::refill();
+    removeAddBookmarkAction();
+}
+
+QAction *BookmarkMenu::actionForBookmark(const KBookmark &bookmark)
+{
+    if (bookmark.isGroup()) {
+        auto *actionMenu = new KBookmarkActionMenu(bookmark, this);
+        m_actions.append(actionMenu);
+
+        auto *subMenu = new BookmarkMenu(manager(), owner(), actionMenu->menu(), bookmark.address(), m_bookmarkManager);
+        m_lstSubMenus.append(subMenu);
+        return actionMenu;
+    }
+
+    if (bookmark.isSeparator()) {
+        auto *separator = new QAction(this);
+        separator->setSeparator(true);
+        m_actions.append(separator);
+        return separator;
+    }
+
+    auto *action = new KBookmarkAction(bookmark, owner(), this);
+    m_actions.append(action);
+    return action;
+}
+
+void BookmarkMenu::removeAddBookmarkAction()
+{
+    if (QAction *action = addBookmarkAction()) {
+        parentMenu()->removeAction(action);
+    }
+}
 
 BookmarkManager::BookmarkManager(KActionCollection *collection, QMenu *menu, MainWindow *parent)
     : QObject(parent)
@@ -21,7 +109,7 @@ BookmarkManager::BookmarkManager(KActionCollection *collection, QMenu *menu, Mai
     const QString file = dir + QLatin1String("krdc/bookmarks.xml");
 
     m_manager = new KBookmarkManager(file, this);
-    m_bookmarkMenu = new KBookmarkMenu(m_manager, this, menu);
+    m_bookmarkMenu = new BookmarkMenu(m_manager, this, menu, this);
     collection->addActions(menu->actions());
 
     KBookmarkGroup root = m_manager->root();
@@ -47,7 +135,7 @@ BookmarkManager::~BookmarkManager()
     delete m_bookmarkMenu;
 }
 
-void BookmarkManager::addHistoryBookmark(RemoteView *view)
+void BookmarkManager::addHistoryBookmark(RemoteView *view, const QString &title)
 {
     KBookmark bm = m_historyGroup.first();
     const QString urlString = urlForView(view);
@@ -65,23 +153,36 @@ void BookmarkManager::addHistoryBookmark(RemoteView *view)
 
     if (bm.isNull()) {
         qCDebug(KRDC) << "Add new history bookmark.";
-        bm = m_historyGroup.addBookmark(titleForUrl(url), url, QString());
+        bm = m_historyGroup.addBookmark(title.isEmpty() ? titleForUrl(url) : title, url, QString());
         bm.updateAccessMetadata();
         m_historyGroup.moveBookmark(bm, KBookmark());
         m_manager->emitChanged(m_historyGroup);
     }
 }
 
+void BookmarkManager::renameHistoryBookmark(const QUrl &url, const QString &title)
+{
+    // History entries hold the address as addHistoryBookmark() stores it.
+    const QUrl historyUrl = QUrl::fromUserInput(titleForUrl(url));
+    for (KBookmark bm = m_historyGroup.first(); !bm.isNull(); bm = m_historyGroup.next(bm)) {
+        if (bm.url() == historyUrl) {
+            bm.setFullText(title.isEmpty() ? titleForUrl(url) : title);
+            m_manager->emitChanged(m_historyGroup);
+            return;
+        }
+    }
+}
+
 void BookmarkManager::openBookmark(const KBookmark &bm, Qt::MouseButtons, Qt::KeyboardModifiers)
 {
-    Q_EMIT openUrl(bm.url());
+    Q_EMIT openUrl(bm.url(), false, bm.text());
 }
 
 void BookmarkManager::openFolderinTabs(const KBookmarkGroup &bookmarkGroup)
 {
     KBookmark bm = bookmarkGroup.first();
     while (!bm.isNull()) {
-        Q_EMIT openUrl(bm.url());
+        Q_EMIT openUrl(bm.url(), false, bm.text());
         bm = bookmarkGroup.next(bm);
     }
 }
@@ -110,17 +211,6 @@ QString BookmarkManager::titleForUrl(const QUrl &url) const
     return url.toDisplayString(QUrl::UrlFormattingOption::StripTrailingSlash);
 }
 
-bool BookmarkManager::enableOption(KBookmarkOwner::BookmarkOption option) const
-{
-    switch (option) {
-    case KBookmarkOwner::ShowAddBookmark:
-    case KBookmarkOwner::ShowEditBookmark:
-        return false;
-    default:
-        return false;
-    }
-}
-
 bool BookmarkManager::supportsTabs() const
 {
     return true;
@@ -147,6 +237,18 @@ void BookmarkManager::addManualBookmark(const QUrl &url, const QString &text)
 {
     m_manager->root().addBookmark(text, url, QString());
     m_manager->emitChanged();
+}
+
+void BookmarkManager::updateBookmark(const QString &address, const QString &name, const QUrl &url)
+{
+    KBookmark bookmark = m_manager->findByAddress(address);
+    if (bookmark.isNull() || bookmark.isGroup()) {
+        return;
+    }
+
+    bookmark.setFullText(name);
+    bookmark.setUrl(url);
+    m_manager->emitChanged(bookmark.parentGroup());
 }
 
 KBookmarkManager *BookmarkManager::getManager()

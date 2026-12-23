@@ -12,9 +12,12 @@
 
 #include "rdpframebuffer.h"
 
+#include <QHash>
 #include <QImage>
 #include <QObject>
+#include <QRect>
 #include <QSize>
+#include <QVector>
 
 #include <freerdp/client/cliprdr.h>
 #include <freerdp/client/disp.h>
@@ -24,6 +27,7 @@
 class RdpClipboard;
 class RdpDisplay;
 class RdpGraphics;
+class RdpRemovableDrives;
 class RdpSession;
 class RdpView;
 class RdpHostPreferences;
@@ -54,6 +58,12 @@ class RdpSession : public QObject
     Q_OBJECT
 
 public:
+    struct MonitorGeometry {
+        int id;
+        QRect virtualRect;
+        bool primary;
+    };
+
     /**
      * Session state.
      */
@@ -92,6 +102,28 @@ public:
     QString password() const;
     void setPassword(const QString &newPassword);
 
+    QString gatewayUser() const
+    {
+        return m_gatewayUser;
+    }
+    QString gatewayDomain() const
+    {
+        return m_gatewayDomain;
+    }
+    /** Credential resolved on the GUI thread, before starting the session. */
+    void setSavedGatewayPassword(const QString &password)
+    {
+        m_savedGatewayPassword = password;
+    }
+
+    /** Ask for the gateway password even if one is saved. */
+    void setIgnoreSavedGatewayPassword(bool ignore)
+    {
+        m_ignoreSavedGatewayPassword = ignore;
+    }
+    /** Answers onGatewayAuthRequested(). Without a call, the gateway login is canceled. */
+    void setGatewayLogin(const QString &user, const QString &domain, const QString &password);
+
     RdpHostPreferences *preferences() const;
     void setHostPreferences(RdpHostPreferences *preferences);
 
@@ -99,13 +131,23 @@ public:
     void setSize(QSize size);
     Q_SIGNAL void sizeChanged();
 
+    qreal outputScale() const;
+
     int port() const;
     void setPort(int port);
 
     bool start();
     void stop();
+    /**
+     * Stops a session that is still connecting without waiting for it: libraries such as Kerberos
+     * can block it for minutes, and cannot be interrupted. Disconnects future signals to the view;
+     * already queued slots must check whether the view is quitting. The shared pointer's deleter
+     * must use deleteLater(), since the last reference may be released by the background task.
+     */
+    static void stopInBackground(std::shared_ptr<RdpSession> session);
 
     bool sendEvent(QEvent *event, QWidget *source);
+    bool sendEvent(QEvent *event, QWidget *source, const QRect &remoteRect);
     bool syncKeyState();
 
     void initializeClipboard(RdpContext *krdp, CliprdrClientContext *cliprdr);
@@ -122,8 +164,9 @@ public:
 
     Q_SIGNAL void errorMessage(unsigned int error);
     Q_SIGNAL void onAuthRequested();
-    Q_SIGNAL void onVerifyCertificate(RdpSession::CertificateResult *ret, const QString &certificate);
-    Q_SIGNAL void onVerifyChangedCertificate(RdpSession::CertificateResult *ret, const QString &oldCertificate, const QString &newCertificate);
+    Q_SIGNAL void onGatewayAuthRequested();
+    Q_SIGNAL void onVerifyCertificate(RdpSession::CertificateResult *ret, const QString &certificate, bool gateway);
+    Q_SIGNAL void onVerifyChangedCertificate(RdpSession::CertificateResult *ret, const QString &oldCertificate, const QString &newCertificate, bool gateway);
     Q_SIGNAL void onLogonError(const QString &error);
 
     Q_SIGNAL void cursorChanged(const QCursor cursor);
@@ -132,6 +175,11 @@ public:
     {
         return m_view;
     };
+
+    const QVector<MonitorGeometry> &monitors() const
+    {
+        return m_monitors;
+    }
 
     static BOOL preConnect(freerdp *);
     static BOOL postConnect(freerdp *);
@@ -155,6 +203,7 @@ public:
     static BOOL resizeDisplay(rdpContext *);
     static BOOL playSound(rdpContext *, const PLAY_SOUND_UPDATE *);
 
+    static void channelInitialized(void *context, const ChannelInitializedEventArgs *e);
     static void channelConnected(void *context, const ChannelConnectedEventArgs *e);
     static void channelDisconnected(void *context, const ChannelDisconnectedEventArgs *e);
 
@@ -172,12 +221,16 @@ public:
     static int clientContextStart(rdpContext *context);
     static int clientContextStop(rdpContext *context);
 
+    static int initializeSingleMonitor(rdpSettings *settings, RdpSession *session);
+    static int initializeMultiMonitor(rdpSettings *settings, RdpSession *session);
+
     static RDP_CLIENT_ENTRY_POINTS RdpClientEntry();
 
 private:
     void setState(State newState);
 
     bool onAuthenticate(char **username, char **password, char **domain);
+    bool onAuthenticateGateway(char **username, char **password, char **domain);
 
     void run();
 
@@ -195,6 +248,9 @@ private:
     std::unique_ptr<RdpClipboard> m_clipboard;
     std::unique_ptr<RdpDisplay> m_display;
     std::unique_ptr<RdpGraphics> m_graphics;
+#ifdef HAVE_RDPDR_HOTPLUG
+    std::unique_ptr<RdpRemovableDrives> m_removableDrives;
+#endif
 
     State m_state = State::Initial;
 
@@ -205,6 +261,13 @@ private:
     int m_port = -1;
     QSize m_size;
     bool m_firstPasswordTry;
+
+    QString m_gatewayUser;
+    QString m_gatewayDomain;
+    QString m_gatewayPassword;
+    bool m_gatewayLoginEntered = false;
+    bool m_ignoreSavedGatewayPassword = false;
+    QString m_savedGatewayPassword;
     bool m_needKeyStateSync = true;
 
     std::thread m_thread;
@@ -214,6 +277,9 @@ private:
     RdpFrameBuffer m_completedFrames;
     mutable std::mutex m_sizeMutex;
     std::mutex m_displayMutex;
+    std::atomic_bool m_errorEmitted = false;
 
-    RdpHostPreferences *m_preferences;
+    RdpHostPreferences *m_preferences = nullptr;
+    QVector<MonitorGeometry> m_monitors;
+    QHash<QString, qreal> m_outputScaleFactors;
 };

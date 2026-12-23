@@ -6,14 +6,15 @@
     SPDX-License-Identifier: GPL-2.0-or-later
 */
 
+#include "mainwindow.h"
 #include "bookmarkmanager.h"
 #include "config/preferencesdialog.h"
 #include "connectiondelegate.h"
+#include "connectionstatuswidget.h"
 #include "factorwidget.h"
 #include "floatingtoolbar.h"
 #include "hostpreferences.h"
 #include "krdc_debug.h"
-#include "mainwindow.h"
 #include "remotedesktopsmodel.h"
 #include "settings.h"
 #include "systemtrayicon.h"
@@ -31,6 +32,7 @@
 #include <KToggleFullScreenAction>
 #include <KToolBar>
 
+#include <QAbstractItemView>
 #include <QClipboard>
 #include <QDockWidget>
 #include <QFontMetrics>
@@ -44,13 +46,16 @@
 #include <QLayout>
 #include <QMenu>
 #include <QMenuBar>
+#include <QPointer>
 #include <QPushButton>
 #include <QRegularExpression>
+#include <QScopedValueRollback>
 #include <QScrollBar>
 #include <QSortFilterProxyModel>
 #include <QStatusBar>
 #include <QTabWidget>
 #include <QTableView>
+#include <QTextDocument>
 #include <QTimer>
 #include <QToolBar>
 #include <QVBoxLayout>
@@ -83,15 +88,15 @@ MainWindow::MainWindow(QWidget *parent)
 
     m_tabWidget->setTabsClosable(Settings::tabCloseButton());
 
-    connect(m_tabWidget, SIGNAL(tabCloseRequested(int)), SLOT(closeTab(int)));
+    connect(m_tabWidget, &QTabWidget::tabCloseRequested, this, &MainWindow::closeTab);
 
     if (Settings::tabMiddleClick())
-        connect(m_tabWidget, SIGNAL(mouseMiddleClick(int)), SLOT(closeTab(int)));
+        connect(m_tabWidget, &TabbedViewWidget::mouseMiddleClick, this, &MainWindow::closeTab);
 
-    connect(m_tabWidget, SIGNAL(tabBarDoubleClicked(int)), SLOT(openTabSettings(int)));
+    connect(m_tabWidget, &QTabWidget::tabBarDoubleClicked, this, &MainWindow::openTabSettings);
 
     m_tabWidget->tabBar()->setContextMenuPolicy(Qt::CustomContextMenu);
-    connect(m_tabWidget->tabBar(), SIGNAL(customContextMenuRequested(QPoint)), SLOT(tabContextMenu(QPoint)));
+    connect(m_tabWidget->tabBar(), &QWidget::customContextMenuRequested, this, &MainWindow::tabContextMenu);
 
     m_tabWidget->setMinimumSize(600, 400);
     setCentralWidget(m_tabWidget);
@@ -100,7 +105,7 @@ MainWindow::MainWindow(QWidget *parent)
 
     setupGUI(ToolBar | Keys | Save | Create);
 
-    connect(m_tabWidget, SIGNAL(currentChanged(int)), SLOT(tabChanged(int)));
+    connect(m_tabWidget, &QTabWidget::currentChanged, this, &MainWindow::tabChanged);
 
     if (Settings::showStatusBar())
         statusBar()->showMessage(i18n("KDE Remote Desktop Client started"));
@@ -111,7 +116,7 @@ MainWindow::MainWindow(QWidget *parent)
         m_tabWidget->addTab(newConnectionWidget(), i18n("New Connection"));
 
     if (Settings::rememberSessions()) // give some time to create and show the window first
-        QTimer::singleShot(100, this, SLOT(restoreOpenSessions()));
+        QTimer::singleShot(100, this, &MainWindow::restoreOpenSessions);
 
     if (Settings::systemTrayIcon()) {
         m_systemTrayIcon = new SystemTrayIcon(this);
@@ -128,13 +133,15 @@ void MainWindow::setupActions()
     connectionAction->setText(i18n("New Connection"));
     connectionAction->setIcon(QIcon::fromTheme(QStringLiteral("network-connect")));
     actionCollection()->setDefaultShortcuts(connectionAction, KStandardShortcut::openNew());
-    connect(connectionAction, SIGNAL(triggered()), SLOT(newConnectionPage()));
+    connect(connectionAction, &QAction::triggered, this, [this]() {
+        newConnectionPage();
+    });
 
     QAction *screenshotAction = actionCollection()->addAction(QStringLiteral("take_screenshot"));
     screenshotAction->setText(i18n("Copy Screenshot to Clipboard"));
     screenshotAction->setIconText(i18n("Screenshot"));
     screenshotAction->setIcon(QIcon::fromTheme(QStringLiteral("ksnapshot")));
-    connect(screenshotAction, SIGNAL(triggered()), SLOT(takeScreenshot()));
+    connect(screenshotAction, &QAction::triggered, this, &MainWindow::takeScreenshot);
 
     QAction *fullscreenAction = actionCollection()->addAction(
         QStringLiteral("switch_fullscreen")); // note: please do not switch to KStandardShortcut unless you know what you are doing (see history of this file)
@@ -142,62 +149,65 @@ void MainWindow::setupActions()
     fullscreenAction->setIconText(i18n("Full Screen"));
     fullscreenAction->setIcon(QIcon::fromTheme(QStringLiteral("view-fullscreen")));
     actionCollection()->setDefaultShortcuts(fullscreenAction, KStandardShortcut::fullScreen());
-    connect(fullscreenAction, SIGNAL(triggered()), SLOT(switchFullscreen()));
+    connect(fullscreenAction, &QAction::triggered, this, &MainWindow::switchFullscreen);
 
     QAction *viewOnlyAction = actionCollection()->addAction(QStringLiteral("view_only"));
     viewOnlyAction->setCheckable(true);
     viewOnlyAction->setText(i18n("View Only"));
     viewOnlyAction->setIcon(QIcon::fromTheme(QStringLiteral("document-preview")));
-    connect(viewOnlyAction, SIGNAL(triggered(bool)), SLOT(viewOnly(bool)));
+    connect(viewOnlyAction, &QAction::triggered, this, &MainWindow::viewOnly);
 
     QAction *clipboardSharingAction = actionCollection()->addAction(QStringLiteral("clipboard_sharing"));
     clipboardSharingAction->setCheckable(true);
     clipboardSharingAction->setText(i18n("Clipboard Sharing"));
     clipboardSharingAction->setIcon(QIcon::fromTheme(QStringLiteral("edit-copy")));
-    connect(clipboardSharingAction, SIGNAL(triggered(bool)), SLOT(clipboardSharing(bool)));
+    connect(clipboardSharingAction, &QAction::triggered, this, &MainWindow::clipboardSharing);
 
     QAction *disconnectAction = actionCollection()->addAction(QStringLiteral("disconnect"));
     disconnectAction->setText(i18n("Disconnect"));
     disconnectAction->setIcon(QIcon::fromTheme(QStringLiteral("network-disconnect")));
     actionCollection()->setDefaultShortcuts(disconnectAction, KStandardShortcut::close());
-    connect(disconnectAction, SIGNAL(triggered()), SLOT(disconnectHost()));
+    connect(disconnectAction, &QAction::triggered, this, &MainWindow::disconnectHost);
 
     QAction *showLocalCursorAction = actionCollection()->addAction(QStringLiteral("show_local_cursor"));
     showLocalCursorAction->setCheckable(true);
     showLocalCursorAction->setIcon(QIcon::fromTheme(QStringLiteral("input-mouse")));
     showLocalCursorAction->setText(i18n("Show Local Cursor"));
     showLocalCursorAction->setIconText(i18n("Local Cursor"));
-    connect(showLocalCursorAction, SIGNAL(triggered(bool)), SLOT(showLocalCursor(bool)));
+    connect(showLocalCursorAction, &QAction::triggered, this, &MainWindow::showLocalCursor);
 
     QAction *grabAllKeysAction = actionCollection()->addAction(QStringLiteral("grab_all_keys"));
     grabAllKeysAction->setCheckable(true);
     grabAllKeysAction->setIcon(QIcon::fromTheme(QStringLiteral("configure-shortcuts")));
     grabAllKeysAction->setText(i18n("Grab All Possible Keys"));
     grabAllKeysAction->setIconText(i18n("Grab Keys"));
-    connect(grabAllKeysAction, SIGNAL(triggered(bool)), SLOT(grabAllKeys(bool)));
+    connect(grabAllKeysAction, &QAction::triggered, this, &MainWindow::grabAllKeys);
 
     QAction *scaleAction = actionCollection()->addAction(QStringLiteral("scale"));
     scaleAction->setCheckable(true);
     scaleAction->setIcon(QIcon::fromTheme(QStringLiteral("zoom-fit-best")));
     scaleAction->setText(i18n("Scale Remote Screen to Fit Window Size"));
     scaleAction->setIconText(i18n("Scale"));
-    connect(scaleAction, SIGNAL(triggered(bool)), SLOT(scale(bool)));
+    connect(scaleAction, &QAction::triggered, this, &MainWindow::scale);
 
     FactorWidget *m_scaleSlider = new FactorWidget(i18n("Scaling Factor"), this, actionCollection());
     QAction *scaleFactorAction = actionCollection()->addAction(QStringLiteral("scale_factor"), m_scaleSlider);
     scaleFactorAction->setIcon(QIcon::fromTheme(QStringLiteral("configure")));
 
-    KStandardAction::quit(this, SLOT(quit()), actionCollection());
-    KStandardAction::preferences(this, SLOT(preferences()), actionCollection());
-    QAction *configNotifyAction = KStandardAction::configureNotifications(this, SLOT(configureNotifications()), actionCollection());
+    KStandardAction::quit(this, &MainWindow::quit, actionCollection());
+    KStandardAction::preferences(this, &MainWindow::preferences, actionCollection());
+    QAction *configNotifyAction = KStandardAction::configureNotifications(this, &MainWindow::configureNotifications, actionCollection());
     configNotifyAction->setVisible(false);
-    m_menubarAction = KStandardAction::showMenubar(this, SLOT(showMenubar()), actionCollection());
+    m_menubarAction = KStandardAction::showMenubar(this, &MainWindow::showMenubar, actionCollection());
     m_menubarAction->setChecked(!menuBar()->isHidden());
 
     KActionMenu *bookmarkMenu = new KActionMenu(i18n("Bookmarks"), actionCollection());
     m_bookmarkManager = new BookmarkManager(actionCollection(), bookmarkMenu->menu(), this);
     actionCollection()->addAction(QStringLiteral("bookmark"), bookmarkMenu);
-    connect(m_bookmarkManager, SIGNAL(openUrl(QUrl)), SLOT(newConnection(QUrl)));
+    connect(m_bookmarkManager, &BookmarkManager::openUrl, this, &MainWindow::newConnection);
+    connect(m_bookmarkManager, &BookmarkManager::editBookmark, this, [this](const QString &address, const QString &name, const QUrl &url) {
+        showSettingsDialog(url.toString(), address, name);
+    });
 }
 
 void MainWindow::loadAllPlugins()
@@ -233,11 +243,13 @@ QUrl MainWindow::getInputUrl()
 {
     QString userInput = m_addressInput->text();
     qCDebug(KRDC) << "input url " << userInput;
-    // percent encode usernames so QUrl can parse it
+    // percent encode usernames so QUrl can parse it, decode existing %XX escapes first
     static QRegularExpression reg(QStringLiteral("@[^@]+$"));
     int lastAtIndex = userInput.indexOf(reg);
     if (lastAtIndex > 0) {
-        userInput = QString::fromLatin1(QUrl::toPercentEncoding(userInput.left(lastAtIndex))) + userInput.mid(lastAtIndex);
+        QUrl userUrl;
+        userUrl.setUserName(userInput.left(lastAtIndex), QUrl::TolerantMode);
+        userInput = QString::fromLatin1(QUrl::toPercentEncoding(userUrl.userName(QUrl::FullyDecoded))) + userInput.mid(lastAtIndex);
         qCDebug(KRDC) << "input url " << userInput;
     }
 
@@ -246,58 +258,103 @@ QUrl MainWindow::getInputUrl()
 
 void MainWindow::newConnection(const QUrl &newUrl, bool switchFullscreenWhenConnected, const QString &tabName)
 {
+    openConnection(newUrl, switchFullscreenWhenConnected, tabName, {});
+}
+
+void MainWindow::openConnection(const QUrl &newUrl,
+                                bool switchFullscreenWhenConnected,
+                                const QString &tabName,
+                                RemoteViewFactory::ConnectionFile connectionFile,
+                                bool promptForSettings)
+{
     m_switchFullscreenWhenConnected = switchFullscreenWhenConnected;
+
+    // Bring the main window to the front when a connection is initiated from
+    // outside it (e.g. the system tray bookmark menu) so the user can see the
+    // connection progress and interact with any credential dialogs.
+    if (!isVisible() || isMinimized()) {
+        setWindowState((windowState() & ~Qt::WindowMinimized) | Qt::WindowActive);
+        show();
+        raise();
+        activateWindow();
+    }
 
     QUrl url = newUrl.isEmpty() ? getInputUrl() : newUrl;
 
     if (url.isLocalFile()) {
-        QUrl loadedUrl;
         for (RemoteViewFactory *factory : std::as_const(m_remoteViewFactories)) {
-            loadedUrl = factory->loadUrlFromFile(url);
-            if (loadedUrl.isValid()) {
-                qCDebug(KRDC) << "Loaded file (" << url.path() << ") resulted in url (" << loadedUrl << ") using " << factory->metaObject()->className();
+            connectionFile = factory->loadConnectionFile(url);
+            if (connectionFile.url.isValid()) {
+                qCDebug(KRDC) << "Loaded file (" << url.path() << ") resulted in url (" << connectionFile.url << ") using " << factory->metaObject()->className();
                 break;
             }
         }
-        if (loadedUrl.isValid()) {
-            url = loadedUrl;
+        if (connectionFile.url.isValid()) {
+            url = connectionFile.url;
         } else {
-            KMessageBox::error(this, i18n("Unable to load connection data from the provided file."), i18n("Load failed"));
+            KMessageBox::error(
+                this,
+                i18n("Unable to load connection data from “%1”.\nThe file may be damaged, or it is in a format KRDC does not support.", url.toLocalFile()),
+                i18n("Load failed"));
             return;
         }
     }
 
     if (!url.isValid() || (url.host().isEmpty() && url.port() < 0) || (!url.path().isEmpty() && url.path() != QStringLiteral("/"))) {
-        KMessageBox::error(this, i18n("The entered address does not have the required form.\n Syntax: [username@]host[:port]"), i18n("Malformed URL"));
+        KMessageBox::error(this,
+                           i18n("“%1” is not a valid address.\n\nUse the form [username@]host[:port], for example: user@192.168.1.10:5900",
+                                newUrl.isEmpty() ? m_addressInput->text() : url.toDisplayString()),
+                           i18n("Malformed URL"));
+        if (m_addressInput) {
+            m_addressInput->setFocus();
+            m_addressInput->selectAll();
+        }
         return;
     }
 
-    if (m_protocolInput && m_addressInput) {
-        m_protocolInput->setCurrentText(url.scheme());
-        m_addressInput->setText(url.toString(QUrl::RemoveScheme).remove(QRegularExpression(QStringLiteral("^/+"))));
-    }
+    setAddressInput(url);
 
     RemoteView *view = nullptr;
     KConfigGroup configGroup = Settings::self()->config()->group(QStringLiteral("hostpreferences")).group(url.toDisplayString(QUrl::StripTrailingSlash));
 
-    for (RemoteViewFactory *factory : std::as_const(m_remoteViewFactories)) {
-        if (factory->supportsUrl(url)) {
-            view = factory->createView(this, url, configGroup);
-            qCDebug(KRDC) << "Found plugin to handle url (" << url.url() << "): " << view->metaObject()->className();
-            break;
+    const bool fromFile = connectionFile.url.isValid();
+    const bool newHostFromFile = fromFile && !configGroup.exists();
+
+    if (RemoteViewFactory *factory = factoryFor(url)) {
+        if (fromFile && !factory->importFileSettings(connectionFile.settings, configGroup, this)) {
+            return;
         }
+        view = factory->createView(this, url, configGroup);
+        qCDebug(KRDC) << "Found plugin to handle url (" << url.toDisplayString() << "): " << view->metaObject()->className();
     }
 
     if (!view) {
-        KMessageBox::error(this, i18n("The entered address cannot be handled."), i18n("Unusable URL"));
+        QStringList schemes;
+        for (RemoteViewFactory *factory : std::as_const(m_remoteViewFactories)) {
+            schemes << factory->scheme();
+        }
+        KMessageBox::error(this,
+                           i18n("No installed plugin can handle the “%1” protocol.\nSupported protocols: %2", url.scheme(), schemes.join(QStringLiteral(", "))),
+                           i18n("Unusable URL"));
         return;
     }
 
     // Configure the view
     HostPreferences *prefs = view->hostPreferences();
-    // if the user press cancel
-    if (!prefs->showDialogIfNeeded(this))
+    prefs->setConnectionName(tabName);
+    if (promptForSettings && !prefs->showDialogIfNeeded(this)) {
+        if (newHostFromFile) {
+            configGroup.deleteGroup();
+        }
         return;
+    }
+
+    // The settings dialog may have named the connection; only its history entry follows, the
+    // user's own bookmarks keep their names.
+    const QString name = prefs->connectionName();
+    if (name != tabName) {
+        m_bookmarkManager->renameHistoryBookmark(url, name);
+    }
 
     view->showLocalCursor(prefs->showLocalCursor() ? RemoteView::CursorOn : RemoteView::CursorOff);
     view->setViewOnly(prefs->viewOnly());
@@ -309,19 +366,90 @@ void MainWindow::newConnection(const QUrl &newUrl, bool switchFullscreenWhenConn
 
     view->enableScaling(scale_state);
 
-    connect(view, SIGNAL(framebufferSizeChanged(int, int)), this, SLOT(resizeTabWidget(int, int)));
-    connect(view, SIGNAL(statusChanged(RemoteView::RemoteStatus)), this, SLOT(statusChanged(RemoteView::RemoteStatus)));
-    connect(view, SIGNAL(disconnected()), this, SLOT(disconnectHost()));
-    connect(view, SIGNAL(errorMessage(const QString &, const QString &)), this, SLOT(handleViewError(const QString &, const QString &)));
+    connect(view, &RemoteView::framebufferSizeChanged, this, &MainWindow::resizeTabWidget);
+    connect(view, &RemoteView::statusChanged, this, &MainWindow::statusChanged);
+    connect(view, &RemoteView::disconnected, this, &MainWindow::disconnectHost);
+    connect(view, &RemoteView::connectionError, this, [this, view](const ConnectionError &error) {
+        handleConnectionError(view, error);
+    });
+    connect(view, &RemoteView::reconnectingChanged, this, [this, view](bool reconnecting, const QString &details) {
+        ConnectionStatusWidget *statusWidget = statusWidgetFor(view);
+        if (!statusWidget) {
+            return;
+        }
+        if (reconnecting) {
+            statusWidget->show();
+            statusWidget->raise();
+        }
+        statusWidget->setReconnecting(reconnecting, details);
+        if (!reconnecting) {
+            statusWidget->hide();
+        }
+        m_tabWidget->setTabIcon(m_tabWidget->indexOf(m_remoteViewMap.key(view)),
+                                QIcon::fromTheme(reconnecting ? QStringLiteral("network-connect") : QStringLiteral("krdc")));
+    });
+    connect(view, &RemoteView::fullScreenRequested, this, [this, view](QScreen *screen) {
+        if (view != currentRemoteView()) {
+            return;
+        }
 
-    QScrollArea *scrollArea = createScrollArea(m_tabWidget, view);
+        if (screen) {
+            setScreen(screen);
+            move(screen->geometry().topLeft());
+        }
+
+        if (isMinimized() || isFullScreen()) {
+            showFullScreen();
+        } else {
+            switchFullscreen();
+        }
+    });
+
+    auto *scrollArea = static_cast<RemoteViewScrollArea *>(createScrollArea(m_tabWidget, view));
+
+    bool sshTunnel = false;
+#ifdef USE_SSH_TUNNEL
+    sshTunnel = prefs->useSshTunnel();
+#endif
+    auto *statusWidget = new ConnectionStatusWidget(url, sshTunnel, scrollArea);
+    scrollArea->setStatusWidget(statusWidget);
+    connect(statusWidget, &ConnectionStatusWidget::cancelRequested, this, [this, scrollArea, view = QPointer<RemoteView>(view)]() {
+        if (view && m_remoteViewMap.key(view)) {
+            closeRemoteView(view);
+        } else {
+            // The view failed already, and the page is still checking why.
+            closeTab(m_tabWidget->indexOf(scrollArea));
+        }
+    });
+    // The file's details stay with the tab, so that only reconnecting in it can use them again.
+    connect(statusWidget, &ConnectionStatusWidget::retryRequested, this, [this, scrollArea, statusWidget, url, connectionFile]() {
+        const bool promptForSettings = !statusWidget->sessionDisconnected();
+        reconnectInTab(scrollArea, url, connectionFile, promptForSettings);
+    });
+    connect(statusWidget, &ConnectionStatusWidget::editAddressRequested, this, [this, scrollArea, url]() {
+        closeTab(m_tabWidget->indexOf(scrollArea));
+        setAddressInput(url);
+        newConnectionPage(false);
+    });
+    connect(statusWidget, &ConnectionStatusWidget::editSettingsRequested, this, [this, scrollArea, url, connectionFile]() {
+        if (editHostSettings(url)) {
+            reconnectInTab(scrollArea, url, connectionFile);
+        }
+    });
+    connect(statusWidget, &ConnectionStatusWidget::closeRequested, this, [this, scrollArea]() {
+        closeTab(m_tabWidget->indexOf(scrollArea));
+    });
 
     const int indexOfNewConnectionWidget = m_tabWidget->indexOf(m_newConnectionWidget);
     if (indexOfNewConnectionWidget >= 0)
         m_tabWidget->removeTab(indexOfNewConnectionWidget);
 
+    const QString tabTitle = name.isEmpty() ? url.toDisplayString(QUrl::StripTrailingSlash) : name;
+    const QIcon tabIcon = QIcon::fromTheme(QStringLiteral("krdc"));
+    const int insertIndex = std::exchange(m_insertTabIndex, -1);
     const int newIndex =
-        m_tabWidget->addTab(scrollArea, QIcon::fromTheme(QStringLiteral("krdc")), tabName.isEmpty() ? url.toDisplayString(QUrl::StripTrailingSlash) : tabName);
+        insertIndex >= 0 ? m_tabWidget->insertTab(insertIndex, scrollArea, tabIcon, tabTitle) : m_tabWidget->addTab(scrollArea, tabIcon, tabTitle);
+    m_tabWidget->setTabToolTip(newIndex, Qt::convertFromPlainText(tabTitle));
     m_tabWidget->setCurrentIndex(newIndex);
     m_remoteViewMap.insert(m_tabWidget->widget(newIndex), view);
     tabChanged(newIndex); // force to update m_currentRemoteView (tabChanged is not emitted when start page has been disabled)
@@ -369,8 +497,8 @@ void MainWindow::selectFromRemoteDesktopsModel(const QModelIndex &index)
 void MainWindow::resizeTabWidget(int w, int h)
 {
     qCDebug(KRDC) << "tabwidget resize, view size: w: " << w << ", h: " << h;
-    if (isFullScreen()) {
-        qCDebug(KRDC) << "in fullscreen mode, refusing to resize";
+    if (isFullScreen() || m_updatingFullscreen) {
+        qCDebug(KRDC) << "in fullscreen mode or changing state, refusing to resize";
         return;
     }
 
@@ -416,7 +544,14 @@ void MainWindow::statusChanged(RemoteView::RemoteStatus status)
         return;
 
     RemoteView *view = qobject_cast<RemoteView *>(QObject::sender());
-    const QString host = view->host();
+    const QString host = view->url().host();
+    if (ConnectionStatusWidget *statusWidget = statusWidgetFor(view)) {
+        statusWidget->setStatus(status);
+        if (status == RemoteView::Connected) {
+            // Even after a non-fatal error: the session continued.
+            statusWidget->hide();
+        }
+    }
 
     QString iconName = QStringLiteral("krdc");
     QString message;
@@ -453,11 +588,13 @@ void MainWindow::statusChanged(RemoteView::RemoteStatus status)
         // when started with command line fullscreen argument
         if (m_switchFullscreenWhenConnected) {
             m_switchFullscreenWhenConnected = false;
-            switchFullscreen();
+            if (!isFullScreen()) {
+                switchFullscreen();
+            }
         }
 
         if (Settings::rememberHistory()) {
-            m_bookmarkManager->addHistoryBookmark(view);
+            m_bookmarkManager->addHistoryBookmark(view, connectionName(m_remoteViewMap.key(view), view->url()));
         }
 
         break;
@@ -465,7 +602,7 @@ void MainWindow::statusChanged(RemoteView::RemoteStatus status)
         break;
     }
 
-    m_tabWidget->setTabIcon(m_tabWidget->indexOf(view), QIcon::fromTheme(iconName));
+    m_tabWidget->setTabIcon(m_tabWidget->indexOf(m_remoteViewMap.key(view)), QIcon::fromTheme(iconName));
     if (Settings::showStatusBar())
         statusBar()->showMessage(message);
 }
@@ -481,12 +618,35 @@ void MainWindow::switchFullscreen()
 {
     qCDebug(KRDC);
 
+    // WindowStateChange applies the same transition for our action and the window manager.
+    KToggleFullScreenAction::setFullScreen(this, !isFullScreen());
+}
+
+void MainWindow::applyMainWindowSettings(const KConfigGroup &group)
+{
+    // setAutoSaveSettings() also reloads the saved layout. During a fullscreen
+    // transition only change the autosave policy; we restore the live UI state ourselves.
+    if (!m_updatingFullscreen) {
+        KXmlGuiWindow::applyMainWindowSettings(group);
+    }
+}
+
+void MainWindow::applyFullscreenState(bool fullscreen)
+{
+    if (m_fullscreenActive == fullscreen) {
+        return;
+    }
+    m_fullscreenActive = fullscreen;
+    QScopedValueRollback<bool> updatingFullscreen(m_updatingFullscreen, true);
+
     RemoteView *view = currentRemoteView();
     bool scale_state = false;
-
-    if (isFullScreen()) {
+    if (!fullscreen) {
         // Leaving full screen mode
-        setAutoSaveSettings();
+        if (m_windowedAutoSaveGroup.isValid()) {
+            setAutoSaveSettings(m_windowedAutoSaveGroup);
+            m_windowedAutoSaveGroup = KConfigGroup();
+        }
 
         // Restore grab states that were saved when entering fullscreen
         for (auto it = m_savedGrabStatesBeforeFullscreen.constBegin(); it != m_savedGrabStatesBeforeFullscreen.constEnd(); ++it) {
@@ -502,12 +662,13 @@ void MainWindow::switchFullscreen()
         m_tabWidget->tabBar()->setHidden(m_tabWidget->count() <= 1 && !Settings::showTabBar());
         m_tabWidget->setDocumentMode(false);
 
-        KToggleFullScreenAction::setFullScreen(this, false);
-
         for (RemoteView *view : std::as_const(m_remoteViewMap)) {
             view->switchFullscreen(false);
             view->enableScaling(view->hostPreferences()->windowedScale());
         }
+
+        delete m_minimizePixel;
+        m_minimizePixel = nullptr;
 
         if (m_toolBar) {
             m_toolBar->hideAndDestroy();
@@ -523,13 +684,18 @@ void MainWindow::switchFullscreen()
 
     } else {
         // Entering full screen mode
-        setAutoSaveSettings(autoSaveConfigGroup(), false);
-        resetAutoSaveSettings();
+        m_guiItemsState = {.dockWidget = !m_remoteDesktopsDockWidget->isHidden(),
+                           .menuBar = !menuBar()->isHidden(),
+                           .statusBar = !statusBar()->isHidden(),
+                           .toolBar = !toolBars().first()->isHidden()};
 
-        m_guiItemsState = {.dockWidget = m_remoteDesktopsDockWidget->isVisible(),
-                           .menuBar = menuBar()->isVisible(),
-                           .statusBar = statusBar()->isVisible(),
-                           .toolBar = toolBars().first()->isVisible()};
+        // Keep the group while autosaving is disabled: autoSaveConfigGroup()
+        // returns an invalid group until autosaving is enabled again.
+        m_windowedAutoSaveGroup = autoSaveConfigGroup();
+        if (m_windowedAutoSaveGroup.isValid()) {
+            setAutoSaveSettings(m_windowedAutoSaveGroup, false);
+            resetAutoSaveSettings();
+        }
 
         m_remoteDesktopsDockWidget->setVisible(false);
         menuBar()->setVisible(false);
@@ -539,10 +705,8 @@ void MainWindow::switchFullscreen()
         m_tabWidget->tabBar()->hide();
         m_tabWidget->setDocumentMode(true);
 
-        KToggleFullScreenAction::setFullScreen(this, true);
-
-        MinimizePixel *minimizePixel = new MinimizePixel(this);
-        connect(minimizePixel, SIGNAL(rightClicked()), this, SLOT(showMinimized()));
+        m_minimizePixel = new MinimizePixel(this);
+        connect(m_minimizePixel, &MinimizePixel::rightClicked, this, &MainWindow::minimizeFullScreen);
 
         for (RemoteView *currentView : std::as_const(m_remoteViewMap)) {
             currentView->enableScaling(currentView->hostPreferences()->fullscreenScale());
@@ -579,19 +743,23 @@ void MainWindow::switchFullscreen()
     updateActionStatus();
 }
 
+void MainWindow::minimizeFullScreen()
+{
+    for (RemoteView *view : std::as_const(m_remoteViewMap)) {
+        view->setFullscreenMinimized(true);
+    }
+    showMinimized();
+}
+
 QScrollArea *MainWindow::createScrollArea(QWidget *parent, RemoteView *remoteView)
 {
     RemoteViewScrollArea *scrollArea = new RemoteViewScrollArea(parent);
     scrollArea->setAlignment(Qt::AlignHCenter | Qt::AlignVCenter);
 
-    connect(scrollArea, SIGNAL(resized(int, int)), remoteView, SLOT(scaleResize(int, int)));
-
-    QPalette palette = scrollArea->palette();
-    palette.setColor(QPalette::Window, Settings::backgroundColor());
-    scrollArea->setPalette(palette);
+    connect(scrollArea, &RemoteViewScrollArea::resized, remoteView, &RemoteView::scaleResize);
 
     scrollArea->setFrameStyle(QFrame::NoFrame);
-    scrollArea->setAutoFillBackground(true);
+    scrollArea->setBackgroundColor(Settings::backgroundColor());
     scrollArea->setWidget(remoteView);
 
     return scrollArea;
@@ -603,30 +771,76 @@ void MainWindow::disconnectHost()
 
     RemoteView *view = qobject_cast<RemoteView *>(QObject::sender());
 
-    QWidget *widgetToDelete;
-    if (view) {
-        widgetToDelete = (QWidget *)view->parent()->parent();
-        m_remoteViewMap.remove(m_remoteViewMap.key(view));
-    } else {
-        widgetToDelete = m_tabWidget->currentWidget();
+    // Keep the tab to show the error.
+    if (ConnectionStatusWidget *statusWidget = statusWidgetFor(view); statusWidget && statusWidget->hasFatalError()) {
+        detachRemoteView(view);
+        return;
+    }
+
+    // Explain an unrequested disconnect instead of closing the tab. The backend's
+    // reason may arrive just after, so wait one pass.
+    if (view && m_remoteViewMap.key(view)) {
+        QTimer::singleShot(0, this, [this, view = QPointer<RemoteView>(view)]() {
+            ConnectionStatusWidget *statusWidget = view ? statusWidgetFor(view) : nullptr;
+            if (!statusWidget || statusWidget->hasFatalError()) {
+                return;
+            }
+            if (view->canceledByUser()) {
+                closeRemoteView(view);
+                return;
+            }
+            // A non-fatal error shown during setup explains it, unless the session connected since.
+            if (statusWidget->hasError() && !statusWidget->wasConnected()) {
+                statusWidget->show();
+                detachRemoteView(view);
+                return;
+            }
+            handleConnectionError(view, unexplainedDisconnect(statusWidget));
+        });
+        return;
+    }
+
+    if (!view) {
         view = currentRemoteView();
-        m_remoteViewMap.remove(m_remoteViewMap.key(view));
     }
 
-    saveHostPrefs(view);
-    view->startQuitting(); // some deconstructors can't properly quit, so quit early
-    m_tabWidget->removePage(widgetToDelete);
-    widgetToDelete->deleteLater();
+    closeRemoteView(view);
+}
 
-    // if closing the last connection, create new connection tab
-    if (m_tabWidget->count() == 0) {
-        newConnectionPage(false);
+void MainWindow::detachRemoteView(RemoteView *view)
+{
+    QWidget *tab = m_remoteViewMap.key(view);
+    auto *scrollArea = qobject_cast<RemoteViewScrollArea *>(tab);
+    if (!view || !scrollArea) {
+        return;
     }
 
-    // if the newConnectionWidget is the only tab and we are fullscreen, switch to window mode
-    if (isFullScreen() && m_tabWidget->count() == 1 && m_tabWidget->currentWidget() == m_newConnectionWidget) {
+    m_remoteViewMap.remove(tab);
+    m_savedGrabStatesBeforeFullscreen.remove(view);
+    saveHostPrefs();
+    if (!view->isQuitting()) {
+        view->startQuitting();
+    }
+    // Fullscreen teardown can resize the scroll area before the detached view is deleted.
+    disconnect(scrollArea, &RemoteViewScrollArea::resized, view, &RemoteView::scaleResize);
+    scrollArea->takeWidget();
+    view->deleteLater();
+
+    if (isFullScreen() && m_tabWidget->currentWidget() == tab) {
         switchFullscreen();
     }
+    tabChanged(m_tabWidget->currentIndex());
+}
+
+void MainWindow::closeRemoteView(RemoteView *view)
+{
+    QWidget *tab = m_remoteViewMap.key(view);
+    if (!view || !tab) {
+        return; // The view is absent or its disconnection is already being handled.
+    }
+
+    saveHostPrefs();
+    closeTab(m_tabWidget->indexOf(tab));
 }
 
 void MainWindow::closeTab(int index)
@@ -639,7 +853,13 @@ void MainWindow::closeTab(int index)
 
     if (!isNewConnectionPage) {
         RemoteView *view = m_remoteViewMap.take(widget);
-        view->startQuitting();
+        if (view) {
+            m_savedGrabStatesBeforeFullscreen.remove(view);
+            view->startQuitting();
+        } else if (!qobject_cast<RemoteViewScrollArea *>(widget)) {
+            return;
+        }
+        // else: an error tab whose view is gone
         widget->deleteLater();
     }
 
@@ -676,24 +896,79 @@ void MainWindow::openTabSettings(int index)
     showSettingsDialog(url);
 }
 
-void MainWindow::showSettingsDialog(const QString &url)
+void MainWindow::showSettingsDialog(const QString &url, const QString &bookmarkAddress, const QString &bookmarkName)
 {
     HostPreferences *prefs = nullptr;
+    RemoteViewFactory *preferencesFactory = nullptr;
+    const QUrl originalUrl = QUrl::fromUserInput(url);
+    const QString originalUrlString = originalUrl.toDisplayString(QUrl::StripTrailingSlash);
+    QString selectedBookmarkAddress = bookmarkAddress;
+    QString selectedBookmarkName = bookmarkName;
+
+    if (selectedBookmarkAddress.isEmpty()) {
+        KBookmark fallbackBookmark;
+        const QStringList addresses = BookmarkManager::findBookmarkAddresses(m_bookmarkManager->getManager()->root(), originalUrlString);
+        for (const QString &address : addresses) {
+            const KBookmark bookmark = m_bookmarkManager->getManager()->findByAddress(address);
+            if (bookmark.isNull() || bookmark.isGroup()) {
+                continue;
+            }
+
+            if (fallbackBookmark.isNull()) {
+                fallbackBookmark = bookmark;
+            }
+            if (bookmark.parentGroup().metaDataItem(QStringLiteral("krdc-history")) != QLatin1String("historyfolder")) {
+                fallbackBookmark = bookmark;
+                break;
+            }
+        }
+
+        if (!fallbackBookmark.isNull()) {
+            selectedBookmarkAddress = fallbackBookmark.address();
+            selectedBookmarkName = fallbackBookmark.fullText();
+        }
+    }
 
     for (RemoteViewFactory *factory : std::as_const(m_remoteViewFactories)) {
-        if (factory->supportsUrl(QUrl(url))) {
-            prefs = factory->createHostPreferences(Settings::self()->config()->group(QStringLiteral("hostpreferences")).group(url), this);
+        if (factory->supportsUrl(originalUrl)) {
+            preferencesFactory = factory;
+            prefs = factory->createHostPreferences(Settings::self()->config()->group(QStringLiteral("hostpreferences")).group(originalUrlString), this);
             if (prefs) {
-                qCDebug(KRDC) << "Found plugin to handle url (" << url << "): " << prefs->metaObject()->className();
+                qCDebug(KRDC) << "Found plugin to handle url (" << originalUrlString << "): " << prefs->metaObject()->className();
             } else {
-                qCDebug(KRDC) << "Found plugin to handle url (" << url << "), but plugin does not provide preferences";
+                qCDebug(KRDC) << "Found plugin to handle url (" << originalUrlString << "), but plugin does not provide preferences";
             }
         }
     }
 
     if (prefs) {
-        prefs->setShownWhileConnected(true);
-        prefs->showDialog(this);
+        // Settings changed while a connection to this host is open may only apply after reconnecting.
+        const bool hostOpen = std::any_of(m_remoteViewMap.cbegin(), m_remoteViewMap.cend(), [&originalUrlString](RemoteView *view) {
+            return view->url().toDisplayString(QUrl::StripTrailingSlash) == originalUrlString;
+        });
+        prefs->setShownWhileConnected(hostOpen);
+        if (!selectedBookmarkAddress.isEmpty()) {
+            prefs->setConnectionDetails(selectedBookmarkName, originalUrl);
+        }
+
+        if (prefs->showDialog(this) && !selectedBookmarkAddress.isEmpty()) {
+            const QUrl newUrl = prefs->connectionUrl();
+            if (!preferencesFactory->supportsUrl(newUrl)) {
+                KMessageBox::error(this, i18n("The entered address cannot be handled by this connection type."), i18n("Unusable URL"));
+                return;
+            }
+
+            const QString newUrlString = newUrl.toDisplayString(QUrl::StripTrailingSlash);
+            if (newUrlString != originalUrlString) {
+                KConfigGroup oldGroup = prefs->configGroup();
+                KConfigGroup newGroup = Settings::self()->config()->group(QStringLiteral("hostpreferences")).group(newUrlString);
+                oldGroup.copyTo(&newGroup);
+                oldGroup.deleteGroup();
+                Settings::self()->config()->sync();
+            }
+
+            m_bookmarkManager->updateBookmark(selectedBookmarkAddress, prefs->connectionName(), newUrl);
+        }
     } else {
         KMessageBox::error(this, i18n("The selected host cannot be handled."), i18n("Unusable URL"));
     }
@@ -783,7 +1058,7 @@ void MainWindow::showLocalCursor(bool showLocalCursor)
     RemoteView *view = currentRemoteView();
     view->showLocalCursor(showLocalCursor ? RemoteView::CursorOn : RemoteView::CursorOff);
     view->hostPreferences()->setShowLocalCursor(showLocalCursor);
-    saveHostPrefs(view);
+    saveHostPrefs();
 }
 
 void MainWindow::viewOnly(bool viewOnly)
@@ -793,7 +1068,7 @@ void MainWindow::viewOnly(bool viewOnly)
     RemoteView *view = currentRemoteView();
     view->setViewOnly(viewOnly);
     view->hostPreferences()->setViewOnly(viewOnly);
-    saveHostPrefs(view);
+    saveHostPrefs();
 }
 
 void MainWindow::clipboardSharing(bool clipboardSharing)
@@ -802,7 +1077,7 @@ void MainWindow::clipboardSharing(bool clipboardSharing)
 
     RemoteView *view = currentRemoteView();
     view->hostPreferences()->setClipboardSharing(clipboardSharing);
-    saveHostPrefs(view);
+    saveHostPrefs();
 }
 
 void MainWindow::grabAllKeys(bool grabAllKeys)
@@ -818,7 +1093,7 @@ void MainWindow::grabAllKeys(bool grabAllKeys)
     m_savedGrabStatesBeforeFullscreen.remove(view);
 
     view->hostPreferences()->setGrabAllKeys(grabAllKeys);
-    saveHostPrefs(view);
+    saveHostPrefs();
 }
 
 void setActionStatus(QAction *action, bool enabled, bool visible, bool checked)
@@ -839,7 +1114,7 @@ void MainWindow::scale(bool scale)
     else
         view->hostPreferences()->setWindowedScale(scale);
 
-    saveHostPrefs(view);
+    saveHostPrefs();
 
     Q_EMIT scaleUpdated(scale);
 }
@@ -855,7 +1130,7 @@ void MainWindow::setFactor(int scale)
         view->enableScaling(view->scaling());
         view->hostPreferences()->setScaleFactor(scale);
 
-        saveHostPrefs(view);
+        saveHostPrefs();
     }
 }
 
@@ -872,40 +1147,51 @@ void MainWindow::showRemoteViewToolbar()
         sessionComboBox->setModel(m_tabWidget->getModel());
         sessionComboBox->setSizeAdjustPolicy(QComboBox::AdjustToContents);
         sessionComboBox->setCurrentIndex(m_tabWidget->currentIndex());
-        connect(sessionComboBox, SIGNAL(activated(int)), m_tabWidget, SLOT(setCurrentIndex(int)));
-        connect(m_tabWidget, SIGNAL(currentChanged(int)), sessionComboBox, SLOT(setCurrentIndex(int)));
+        connect(sessionComboBox, &QComboBox::activated, m_tabWidget, &QTabWidget::setCurrentIndex);
+        connect(m_tabWidget, &QTabWidget::currentChanged, sessionComboBox, &QComboBox::setCurrentIndex);
         m_toolBar->addWidget(sessionComboBox);
 
-        QToolBar *buttonBox = new QToolBar(m_toolBar);
-
-        buttonBox->addAction(actionCollection()->action(QStringLiteral("new_connection")));
-        buttonBox->addAction(actionCollection()->action(QStringLiteral("switch_fullscreen")));
+        m_toolBar->addAction(actionCollection()->action(QStringLiteral("new_connection")));
+        m_toolBar->addAction(actionCollection()->action(QStringLiteral("switch_fullscreen")));
 
         QAction *minimizeAction = new QAction(m_toolBar);
         minimizeAction->setIcon(QIcon::fromTheme(QStringLiteral("go-down")));
         minimizeAction->setText(i18n("Minimize Full Screen Window"));
-        connect(minimizeAction, SIGNAL(triggered()), this, SLOT(showMinimized()));
-        buttonBox->addAction(minimizeAction);
+        connect(minimizeAction, &QAction::triggered, this, &MainWindow::minimizeFullScreen);
+        m_toolBar->addAction(minimizeAction);
 
-        buttonBox->addAction(actionCollection()->action(QStringLiteral("take_screenshot")));
-        buttonBox->addAction(actionCollection()->action(QStringLiteral("view_only")));
-        buttonBox->addAction(actionCollection()->action(QStringLiteral("clipboard_sharing")));
-        buttonBox->addAction(actionCollection()->action(QStringLiteral("show_local_cursor")));
-        buttonBox->addAction(actionCollection()->action(QStringLiteral("grab_all_keys")));
-        buttonBox->addAction(actionCollection()->action(QStringLiteral("scale")));
-        buttonBox->addAction(actionCollection()->action(QStringLiteral("scale_factor")));
-        buttonBox->addAction(actionCollection()->action(QStringLiteral("disconnect")));
-        buttonBox->addAction(actionCollection()->action(QStringLiteral("file_quit")));
+        m_toolBar->addAction(actionCollection()->action(QStringLiteral("take_screenshot")));
+        m_toolBar->addAction(actionCollection()->action(QStringLiteral("view_only")));
+        m_toolBar->addAction(actionCollection()->action(QStringLiteral("clipboard_sharing")));
+        m_toolBar->addAction(actionCollection()->action(QStringLiteral("show_local_cursor")));
+        m_toolBar->addAction(actionCollection()->action(QStringLiteral("grab_all_keys")));
+        m_toolBar->addAction(actionCollection()->action(QStringLiteral("scale")));
+        m_toolBar->addAction(actionCollection()->action(QStringLiteral("scale_factor")));
+        m_toolBar->addAction(actionCollection()->action(QStringLiteral("disconnect")));
+        m_toolBar->addAction(actionCollection()->action(QStringLiteral("file_quit")));
 
         QAction *stickToolBarAction = new QAction(m_toolBar);
         stickToolBarAction->setCheckable(true);
         stickToolBarAction->setIcon(QIcon::fromTheme(QStringLiteral("object-locked")));
         stickToolBarAction->setText(i18n("Stick Toolbar"));
-        connect(stickToolBarAction, SIGNAL(triggered(bool)), m_toolBar, SLOT(setSticky(bool)));
-        buttonBox->addAction(stickToolBarAction);
+        connect(stickToolBarAction, &QAction::triggered, m_toolBar, &FloatingToolBar::setSticky);
+        m_toolBar->addAction(stickToolBarAction);
 
-        m_toolBar->addWidget(buttonBox);
+        // When docked left/right, shrink the session combobox to one toolbar button wide so
+        // the bar stays a slim column.
+        connect(m_toolBar, &QToolBar::orientationChanged, sessionComboBox, [this, sessionComboBox](Qt::Orientation orientation) {
+            const bool vertical = orientation == Qt::Vertical;
+            const QWidget *button = m_toolBar->widgetForAction(actionCollection()->action(QStringLiteral("switch_fullscreen")));
+            sessionComboBox->setSizeAdjustPolicy(vertical ? QComboBox::AdjustToMinimumContentsLengthWithIcon : QComboBox::AdjustToContents);
+            sessionComboBox->setMaximumWidth(vertical && button ? button->sizeHint().width() : QWIDGETSIZE_MAX);
+            // the dropdown list is only as wide as the combobox by default; keep the names readable
+            QAbstractItemView *list = sessionComboBox->view();
+            list->setMinimumWidth(vertical ? list->sizeHintForColumn(0) + 2 * list->frameWidth() : 0);
+        });
     }
+    // A window-manager transition may have resized the window before this
+    // toolbar existed, so do not rely on its resize event filter to show it.
+    m_toolBar->showAndAnimate();
 }
 
 void MainWindow::updateActionStatus()
@@ -958,7 +1244,7 @@ void MainWindow::preferences()
 
     // User edited the configuration - update your local copies of the
     // configuration data
-    connect(dialog, SIGNAL(settingsChanged(QString)), this, SLOT(updateConfiguration()));
+    connect(dialog, &KConfigDialog::settingsChanged, this, &MainWindow::updateConfiguration);
 
     dialog->show();
 }
@@ -974,9 +1260,9 @@ void MainWindow::updateConfiguration()
     m_tabWidget->setTabPosition((QTabWidget::TabPosition)Settings::tabPosition());
     m_tabWidget->setTabsClosable(Settings::tabCloseButton());
 
-    disconnect(m_tabWidget, SIGNAL(mouseMiddleClick(int)), this, SLOT(closeTab(int))); // just be sure it is not connected twice
+    disconnect(m_tabWidget, &TabbedViewWidget::mouseMiddleClick, this, &MainWindow::closeTab); // just be sure it is not connected twice
     if (Settings::tabMiddleClick())
-        connect(m_tabWidget, SIGNAL(mouseMiddleClick(int)), SLOT(closeTab(int)));
+        connect(m_tabWidget, &TabbedViewWidget::mouseMiddleClick, this, &MainWindow::closeTab);
 
     if (Settings::systemTrayIcon() && !m_systemTrayIcon) {
         m_systemTrayIcon = new SystemTrayIcon(this);
@@ -985,11 +1271,10 @@ void MainWindow::updateConfiguration()
         m_systemTrayIcon = nullptr;
     }
 
-    // update the scroll areas background color
     for (int i = 0; i < m_tabWidget->count(); ++i) {
-        QPalette palette = m_tabWidget->widget(i)->palette();
-        palette.setColor(QPalette::Dark, Settings::backgroundColor());
-        m_tabWidget->widget(i)->setPalette(palette);
+        if (auto *scrollArea = qobject_cast<RemoteViewScrollArea *>(m_tabWidget->widget(i))) {
+            scrollArea->setBackgroundColor(Settings::backgroundColor());
+        }
     }
 
     if (m_protocolInput) {
@@ -1023,17 +1308,17 @@ void MainWindow::quit(bool systemEvent)
         }
 
         if (isFullScreen()) {
-            // restore widget status and save settings
-            m_remoteDesktopsDockWidget->setVisible(m_guiItemsState.dockWidget);
-            menuBar()->setVisible(m_guiItemsState.menuBar);
-            statusBar()->setVisible(m_guiItemsState.statusBar);
-            toolBars().first()->setVisible(m_guiItemsState.toolBar);
-            saveAutoSaveSettings();
+            // Use the normal exit path before saving the windowed settings.
+            switchFullscreen();
+            if (autoSaveSettings()) {
+                saveAutoSaveSettings();
+            }
         }
 
         saveHostPrefs();
 
-        const QMap<QWidget *, RemoteView *> currentViews = m_remoteViewMap;
+        // Detach first, so quitting is not reported as unexpected.
+        const QMap<QWidget *, RemoteView *> currentViews = std::exchange(m_remoteViewMap, {});
         for (RemoteView *view : currentViews) {
             view->startQuitting();
         }
@@ -1061,28 +1346,39 @@ void MainWindow::changeEvent(QEvent *event)
 {
     if (event->type() == QEvent::WindowStateChange) {
         auto *stateEvent = static_cast<QWindowStateChangeEvent *>(event);
-        bool wasFullScreen = stateEvent->oldState() & Qt::WindowFullScreen;
-        bool nowFullScreen = windowState() & Qt::WindowFullScreen;
+        const bool wasFullScreen = stateEvent->oldState() & Qt::WindowFullScreen;
+        const bool nowFullScreen = windowState() & Qt::WindowFullScreen;
+        const bool wasMinimized = stateEvent->oldState() & Qt::WindowMinimized;
+        const bool nowMinimized = windowState() & Qt::WindowMinimized;
 
-        if (!wasFullScreen && nowFullScreen) {
-            // Entered fullscreen (possibly via window manager)
-            if (Settings::grabAllKeysOnFullscreen()) {
-                for (RemoteView *view : std::as_const(m_remoteViewMap)) {
-                    if (!view->grabAllKeys()) {
-                        m_savedGrabStatesBeforeFullscreen.insert(view, false);
-                        view->setGrabAllKeys(true);
-                    }
-                }
+        if (!wasMinimized && nowMinimized && (wasFullScreen || nowFullScreen)) {
+            for (RemoteView *view : std::as_const(m_remoteViewMap)) {
+                view->setFullscreenMinimized(true);
             }
-            updateActionStatus();
-        } else if (wasFullScreen && !nowFullScreen) {
-            // Left fullscreen (possibly via window manager)
-            for (auto it = m_savedGrabStatesBeforeFullscreen.constBegin(); it != m_savedGrabStatesBeforeFullscreen.constEnd(); ++it) {
-                it.key()->setGrabAllKeys(it.value());
-            }
-            m_savedGrabStatesBeforeFullscreen.clear();
-            updateActionStatus();
         }
+
+        if (wasMinimized && !nowMinimized) {
+            for (RemoteView *view : std::as_const(m_remoteViewMap)) {
+                view->setFullscreenMinimized(false);
+            }
+        }
+
+        if (wasFullScreen != nowFullScreen) {
+            applyFullscreenState(nowFullScreen);
+        }
+    } else if (event->type() == QEvent::ActivationChange) {
+        // Some window managers restore a minimized full-screen window by
+        // activating it without exposing a useful WindowStateChange. Check
+        // on the next event-loop iteration, once the active state is final.
+        QTimer::singleShot(0, this, [this]() {
+            if (!isActiveWindow()) {
+                return;
+            }
+
+            for (RemoteView *view : std::as_const(m_remoteViewMap)) {
+                view->setFullscreenMinimized(false);
+            }
+        });
     }
     KXmlGuiWindow::changeEvent(event);
 }
@@ -1110,21 +1406,6 @@ void MainWindow::saveProperties(KConfigGroup &group)
 
 void MainWindow::saveHostPrefs()
 {
-    for (RemoteView *view : std::as_const(m_remoteViewMap)) {
-        saveHostPrefs(view);
-    }
-}
-
-void MainWindow::saveHostPrefs(RemoteView *view)
-{
-    // should saving this be a user option?
-    if (view && view->scaling()) {
-        QSize viewSize = m_tabWidget->currentWidget()->size();
-        qCDebug(KRDC) << "saving window size:" << viewSize;
-        view->hostPreferences()->setWidth(viewSize.width());
-        view->hostPreferences()->setHeight(viewSize.height());
-    }
-
     Settings::self()->config()->sync();
 }
 
@@ -1171,20 +1452,24 @@ QWidget *MainWindow::newConnectionWidget()
         m_addressInput = new KLineEdit(m_newConnectionWidget);
         m_addressInput->setClearButtonEnabled(true);
         m_addressInput->setPlaceholderText(i18n("Type here to connect to an address and filter the list."));
-        connect(m_addressInput, SIGNAL(textChanged(QString)), remoteDesktopsModelProxy, SLOT(setFilterFixedString(QString)));
+        connect(m_addressInput, &QLineEdit::textChanged, remoteDesktopsModelProxy, &QSortFilterProxyModel::setFilterFixedString);
 
         for (RemoteViewFactory *factory : std::as_const(m_remoteViewFactories)) {
             m_protocolInput->addItem(factory->scheme());
         }
         m_protocolInput->setCurrentText(Settings::defaultProtocol());
 
-        connect(m_addressInput, SIGNAL(returnPressed()), SLOT(newConnection()));
+        connect(m_addressInput, &QLineEdit::returnPressed, this, [this]() {
+            newConnection();
+        });
         m_addressInput->setToolTip(i18n("Type an IP or DNS Name here. Clear the line to get a list of connection methods."));
 
         QPushButton *connectButton = new QPushButton(m_newConnectionWidget);
         connectButton->setToolTip(i18n("Goto Address"));
         connectButton->setIcon(QIcon::fromTheme(QStringLiteral("go-jump-locationbar")));
-        connect(connectButton, SIGNAL(clicked()), SLOT(newConnection()));
+        connect(connectButton, &QPushButton::clicked, this, [this]() {
+            newConnection();
+        });
 
         connectLayout->addWidget(addressLabel);
         connectLayout->addWidget(m_protocolInput);
@@ -1210,14 +1495,12 @@ QWidget *MainWindow::newConnectionWidget()
         m_newConnectionTableView->setSortingEnabled(true);
         m_newConnectionTableView->sortByColumn(Settings::connectionListSortColumn(), Qt::SortOrder(Settings::connectionListSortOrder()));
         m_newConnectionTableView->resizeColumnsToContents();
-        connect(m_newConnectionTableView->horizontalHeader(),
-                SIGNAL(sortIndicatorChanged(int, Qt::SortOrder)),
-                SLOT(saveConnectionListSort(int, Qt::SortOrder)));
-        connect(m_newConnectionTableView, SIGNAL(doubleClicked(QModelIndex)), SLOT(openFromRemoteDesktopsModel(QModelIndex)));
+        connect(m_newConnectionTableView->horizontalHeader(), &QHeaderView::sortIndicatorChanged, this, &MainWindow::saveConnectionListSort);
+        connect(m_newConnectionTableView, &QAbstractItemView::doubleClicked, this, &MainWindow::openFromRemoteDesktopsModel);
         // useful to edit similar address
-        connect(m_newConnectionTableView, SIGNAL(clicked(QModelIndex)), SLOT(selectFromRemoteDesktopsModel(QModelIndex)));
+        connect(m_newConnectionTableView, &QAbstractItemView::clicked, this, &MainWindow::selectFromRemoteDesktopsModel);
         m_newConnectionTableView->setContextMenuPolicy(Qt::CustomContextMenu);
-        connect(m_newConnectionTableView, SIGNAL(customContextMenuRequested(QPoint)), SLOT(showConnectionContextMenu(QPoint)));
+        connect(m_newConnectionTableView, &QWidget::customContextMenuRequested, this, &MainWindow::showConnectionContextMenu);
 
         startLayout->addWidget(m_newConnectionTableView);
     }
@@ -1300,19 +1583,122 @@ void MainWindow::createDockWidget()
     m_dockWidgetTableView->showColumn(RemoteDesktopsModel::Title);
     m_dockWidgetTableView->sortByColumn(RemoteDesktopsModel::Title, Qt::AscendingOrder);
 
-    connect(m_dockWidgetTableView, SIGNAL(doubleClicked(QModelIndex)), SLOT(openFromRemoteDesktopsModel(QModelIndex)));
+    connect(m_dockWidgetTableView, &QAbstractItemView::doubleClicked, this, &MainWindow::openFromRemoteDesktopsModel);
 
     KLineEdit *filterLineEdit = new KLineEdit(remoteDesktopsDockLayoutWidget);
     filterLineEdit->setPlaceholderText(i18n("Filter"));
     filterLineEdit->setClearButtonEnabled(true);
-    connect(filterLineEdit, SIGNAL(textChanged(QString)), remoteDesktopsModelProxy, SLOT(setFilterFixedString(QString)));
+    connect(filterLineEdit, &QLineEdit::textChanged, remoteDesktopsModelProxy, &QSortFilterProxyModel::setFilterFixedString);
     remoteDesktopsDockLayout->addWidget(filterLineEdit);
     remoteDesktopsDockLayout->addWidget(m_dockWidgetTableView);
     m_remoteDesktopsDockWidget->setWidget(remoteDesktopsDockLayoutWidget);
     addDockWidget(Qt::LeftDockWidgetArea, m_remoteDesktopsDockWidget);
+    m_remoteDesktopsDockWidget->hide();
 }
 
-void MainWindow::handleViewError(const QString &title, const QString &message)
+void MainWindow::setAddressInput(const QUrl &url)
 {
-    KMessageBox::error(this, message, title);
+    if (m_protocolInput && m_addressInput) {
+        m_protocolInput->setCurrentText(url.scheme());
+        m_addressInput->setText(url.toString(QUrl::RemoveScheme | QUrl::RemovePassword).remove(QRegularExpression(QStringLiteral("^/+"))));
+    }
+}
+
+ConnectionStatusWidget *MainWindow::statusWidgetFor(RemoteView *view) const
+{
+    auto *scrollArea = qobject_cast<RemoteViewScrollArea *>(m_remoteViewMap.key(view));
+    return scrollArea ? scrollArea->statusWidget() : nullptr;
+}
+
+void MainWindow::handleConnectionError(RemoteView *view, const ConnectionError &error)
+{
+    ConnectionStatusWidget *statusWidget = view ? statusWidgetFor(view) : nullptr;
+    // Only the first fatal error is the cause; the rest come from tearing down.
+    if (!statusWidget || statusWidget->hasFatalError() || view->canceledByUser()) {
+        qCDebug(KRDC) << "Ignoring error" << error.title << error.message;
+        return;
+    }
+
+    statusWidget->show();
+    statusWidget->raise();
+    statusWidget->setError(error);
+    m_tabWidget->setTabIcon(m_tabWidget->indexOf(m_remoteViewMap.key(view)), QIcon::fromTheme(QStringLiteral("dialog-error")));
+
+    setAddressInput(view->url());
+
+    if (error.fatal) {
+        // Not inside the backend's signal emission.
+        QTimer::singleShot(0, this, [this, view = QPointer<RemoteView>(view)]() {
+            if (view) {
+                detachRemoteView(view);
+            }
+        });
+    }
+}
+
+ConnectionError MainWindow::unexplainedDisconnect(const ConnectionStatusWidget *statusWidget) const
+{
+    if (statusWidget->wasConnected()) {
+        return ConnectionError::create(ConnectionError::Stage::SessionEnded, i18nc("@label", "The remote computer may have shut down or restarted."));
+    }
+
+    ConnectionError error = ConnectionError::create(ConnectionError::Stage::Unknown);
+    error.title = i18nc("@title connection error", "Closed before the session started");
+    return error;
+}
+
+void MainWindow::reconnectInTab(QWidget *tab, const QUrl &url, const RemoteViewFactory::ConnectionFile &connectionFile, bool promptForSettings)
+{
+    const int index = m_tabWidget->indexOf(tab);
+    if (index < 0 || !url.isValid()) {
+        return;
+    }
+
+    const QString tabName = connectionName(tab, url);
+
+    if (RemoteView *view = m_remoteViewMap.take(tab)) {
+        m_savedGrabStatesBeforeFullscreen.remove(view);
+        view->startQuitting();
+    }
+
+    m_insertTabIndex = index;
+    openConnection(url, false, tabName, connectionFile, promptForSettings);
+    m_insertTabIndex = -1;
+
+    // Keep the error tab if the new connection was not opened, e.g. its settings dialog was canceled.
+    if (m_tabWidget->currentWidget() != tab) {
+        m_tabWidget->removePage(tab);
+        tab->deleteLater();
+    }
+}
+
+QString MainWindow::connectionName(QWidget *tab, const QUrl &url) const
+{
+    const QString name = m_tabWidget->tabText(m_tabWidget->indexOf(tab)).remove(QLatin1Char('&'));
+    return name == url.toDisplayString(QUrl::StripTrailingSlash) ? QString() : name;
+}
+
+RemoteViewFactory *MainWindow::factoryFor(const QUrl &url) const
+{
+    for (RemoteViewFactory *factory : std::as_const(m_remoteViewFactories)) {
+        if (factory->supportsUrl(url)) {
+            return factory;
+        }
+    }
+    return nullptr;
+}
+
+bool MainWindow::editHostSettings(const QUrl &url)
+{
+    RemoteViewFactory *factory = factoryFor(url);
+    if (!factory) {
+        return false;
+    }
+    const KConfigGroup group = Settings::self()->config()->group(QStringLiteral("hostpreferences")).group(url.toDisplayString(QUrl::StripTrailingSlash));
+    std::unique_ptr<HostPreferences> prefs(factory->createHostPreferences(group, this));
+    if (!prefs || !prefs->showDialog(this)) {
+        return false;
+    }
+    Settings::self()->config()->sync();
+    return true;
 }

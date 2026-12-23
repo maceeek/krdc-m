@@ -25,6 +25,7 @@ public:
         MatchWindow,
         MatchScreen,
         Custom,
+        AllScreens,
     };
 
     enum class Sound {
@@ -84,6 +85,27 @@ public:
     explicit RdpHostPreferences(KConfigGroup configGroup, QObject *parent = nullptr);
     ~RdpHostPreferences() override;
 
+    // Stored value of "Same as This Computer". The keyboard layout list shows it first, the stored values have it last.
+    static constexpr int AutoKeyboardLayout = 37;
+    // Stored value of US English, used in place of unknown stored values.
+    static constexpr int FallbackKeyboardLayout = 7;
+
+    static int keyboardLayoutRow(int keyboardLayout)
+    {
+        if (keyboardLayout == AutoKeyboardLayout) {
+            return 0;
+        }
+        if (keyboardLayout < 0 || keyboardLayout > AutoKeyboardLayout) {
+            keyboardLayout = FallbackKeyboardLayout;
+        }
+        return keyboardLayout + 1;
+    }
+
+    static int keyboardLayoutFromRow(int row)
+    {
+        return row > 0 ? row - 1 : AutoKeyboardLayout;
+    }
+
     bool scaleToSize() const;
     void setScaleToSize(bool scale);
 
@@ -116,6 +138,9 @@ public:
     void setTlsSecLevel(TlsSecLevel tlsSecLevel);
 
     // Proxy settings
+    bool useProxy() const;
+    void setUseProxy(bool useProxy);
+
     ProxyProtocol proxyProtocol() const;
     void setProxyProtocol(ProxyProtocol proxyProtocol);
 
@@ -129,6 +154,9 @@ public:
     void setProxyHost(const QString &proxyHost);
 
     // Gateway settings
+    bool useGateway() const;
+    void setUseGateway(bool useGateway);
+
     GatewayTransportType gatewayTransportType() const;
     void setGatewayTransportType(GatewayTransportType gatewayTransportType);
 
@@ -160,7 +188,16 @@ public:
     void setSecurityEXT(bool enabled);
 
     QString authPkgList() const;
-    void setAuthPkgList(const QString &authPkgList);
+
+    bool useDefaultKerberosRealm() const;
+    void setUseDefaultKerberosRealm(bool enabled);
+
+    bool authPkgKerberos() const;
+    void setAuthPkgKerberos(bool enabled);
+    bool authPkgNtlm() const;
+    void setAuthPkgNtlm(bool enabled);
+    bool authPkgU2u() const;
+    void setAuthPkgU2u(bool enabled);
 
     DesktopScaleFactor desktopScaleFactor() const;
     void setDesktopScaleFactor(DesktopScaleFactor desktopScaleFactor);
@@ -177,8 +214,6 @@ protected:
 
 private:
     void updateWidthHeight(Resolution resolution);
-    void updateColorDepth(Acceleration acceleration);
-    void updateDesktopScaleFactor(DesktopScaleFactor desktopScaleFactor);
 
     Ui::RdpPreferences rdpUi;
 };

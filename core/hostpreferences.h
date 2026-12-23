@@ -13,7 +13,10 @@
 
 #include <KConfigGroup>
 
+#include <QList>
+
 class QCheckBox;
+class QLineEdit;
 class QWidget;
 
 #ifdef USE_SSH_TUNNEL
@@ -29,7 +32,9 @@ public:
 
     KConfigGroup configGroup();
 
+    // Default for the remember checkbox; saved credentials can still be used.
     bool walletSupport();
+    void setWalletSupport(bool walletSupport);
 
     /** Whether scaling is enabled when session is full screen. Note: only windowedScale seems to be used. */
     bool fullscreenScale();
@@ -75,6 +80,13 @@ public:
     /** If @p connected is true, a message is shown that settings might only apply after a reconnect. */
     void setShownWhileConnected(bool connected);
 
+    /** Show editable connection identity fields in the configuration dialog. */
+    void setConnectionDetails(const QString &name, const QUrl &url);
+    /** The name of the connection, which all settings before connecting let the user change. */
+    void setConnectionName(const QString &name);
+    QString connectionName() const;
+    QUrl connectionUrl() const;
+
 #ifdef USE_SSH_TUNNEL
     bool useSshTunnel() const;
     bool useSshTunnelLoopback() const;
@@ -87,6 +99,14 @@ protected:
 
     virtual QWidget *createProtocolSpecificConfigPage(QWidget *sshTunnelWidget) = 0;
 
+    /**
+     * Show @p field, with its label, in the short dialog shown before connecting. Use it for the
+     * one or two settings that most often need a change for this protocol, the display first.
+     * @p field must be a field of a QFormLayout on the protocol specific page.
+     * Call this from createProtocolSpecificConfigPage().
+     */
+    void addQuickSetting(QWidget *field);
+
     /** Called when the user validates the config dialog. */
     virtual void acceptConfig();
 
@@ -96,8 +116,8 @@ protected:
     KConfigGroup m_configGroup;
 
 private:
+    bool execDialog(QWidget *parent, bool beforeConnecting);
     void setShowConfigAgain(bool show);
-    void setWalletSupport(bool walletSupport);
 
 #ifdef USE_SSH_TUNNEL
     void setUseSshTunnel(bool useSshTunnel);
@@ -110,9 +130,16 @@ private:
 
     bool m_hostConfigured;
     bool m_connected;
+    bool m_editConnectionDetails;
+
+    QString m_connectionName;
+    QUrl m_connectionUrl;
+
+    QList<QWidget *> m_quickSettings;
 
     QCheckBox *showAgainCheckBox;
-    QCheckBox *walletSupportCheckBox;
+    QLineEdit *connectionNameLineEdit;
+    QLineEdit *connectionUrlLineEdit;
 };
 
 #endif

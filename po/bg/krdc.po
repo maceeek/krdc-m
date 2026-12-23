@@ -3,13 +3,13 @@
 #
 # Zlatko Popov <zlatkopopov@fsa-bg.org>, 2006, 2007.
 # Yasen Pramatarov <yasen@lindeas.com>, 2011.
-# SPDX-FileCopyrightText: 2022, 2023, 2024, 2025, 2026 Mincho Kondarev <mkondarev@yahoo.de>
+# SPDX-FileCopyrightText: 2022-2026 Mincho Kondarev <mkondarev@yahoo.de>
 msgid ""
 msgstr ""
 "Project-Id-Version: krdc\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-03-04 00:45+0000\n"
-"PO-Revision-Date: 2026-04-02 22:52+0200\n"
+"POT-Creation-Date: 2026-11-26 03:14+0000\n"
+"PO-Revision-Date: 2026-11-20 12:09+0100\n"
 "Last-Translator: Mincho Kondarev <mkondarev@yahoo.de>\n"
 "Language-Team: Bulgarian <kde-i18n-doc@kde.org>\n"
 "Language: bg\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Lokalize 26.03.70\n"
+"X-Generator: Lokalize 26.08.3\n"
 
 #, kde-format
 msgctxt "NAME OF TRANSLATORS"
@@ -29,7 +29,7 @@ msgctxt "EMAIL OF TRANSLATORS"
 msgid "Your emails"
 msgstr "yasen@lindeas.com,zlatkopopov@fsa-bg.org,svetlisashkov@yahoo.com"
 
-#: bookmarkmanager.cpp:37
+#: bookmarkmanager.cpp:125
 #, kde-format
 msgid "History"
 msgstr "История"
@@ -212,12 +212,13 @@ msgstr "Конфигуриране…"
 msgid "Remove"
 msgstr "Премахване"
 
-#: config/hostpreferenceslist.cpp:99 mainwindow.cpp:292 mainwindow.cpp:698
+#: config/hostpreferenceslist.cpp:99 mainwindow.cpp:338 mainwindow.cpp:957
+#: mainwindow.cpp:973
 #, kde-format
 msgid "Unusable URL"
 msgstr "Неизползваем URL-адрес"
 
-#: config/hostpreferenceslist.cpp:99 mainwindow.cpp:698
+#: config/hostpreferenceslist.cpp:99 mainwindow.cpp:973
 #, kde-format
 msgid "The selected host cannot be handled."
 msgstr "Избраният хост не може да бъде обработен."
@@ -238,8 +239,7 @@ msgstr "Общи настройки"
 msgid "Hosts"
 msgstr "Хостове"
 
-#: config/preferencesdialog.cpp:28 core/hostpreferences.cpp:213
-#: core/hostpreferences.cpp:217
+#: config/preferencesdialog.cpp:28 core/hostpreferences.cpp:308
 #, kde-format
 msgid "Host Configuration"
 msgstr "Настройки на хостове"
@@ -294,7 +294,639 @@ msgid_plural "%1 years ago"
 msgstr[0] "Преди година"
 msgstr[1] "Преди %1 години"
 
-#: core/hostpreferences.cpp:220
+#: connectionstatuswidget.cpp:63
+#, kde-format
+msgctxt "@info:status connection step"
+msgid "Not started"
+msgstr "Не започнало"
+
+#: connectionstatuswidget.cpp:66
+#, kde-format
+msgctxt "@info:status connection step"
+msgid "Done"
+msgstr "Готово"
+
+#: connectionstatuswidget.cpp:69
+#, kde-format
+msgctxt "@info:status connection step"
+msgid "Failed"
+msgstr "Неуспешно"
+
+#: connectionstatuswidget.cpp:72
+#, kde-format
+msgctxt "@info:status connection step"
+msgid "Information"
+msgstr "Информация"
+
+#: connectionstatuswidget.cpp:244
+#, kde-format
+msgctxt "@info"
+msgid "Diagnostic information copied to the clipboard"
+msgstr "Диагностичната информация е копирана в клипборда"
+
+#: connectionstatuswidget.cpp:251
+#, kde-format
+msgctxt "@title"
+msgid "Connecting to %1"
+msgstr "Свързване с %1"
+
+#: connectionstatuswidget.cpp:252
+#, kde-format
+msgctxt "@info diagnostic timeline"
+msgid "Connecting to %1"
+msgstr "Свързване с %1"
+
+#: connectionstatuswidget.cpp:268
+#, kde-format
+msgctxt "@action:button"
+msgid "Cancel"
+msgstr "Отказ"
+
+#: connectionstatuswidget.cpp:329
+#, kde-format
+msgctxt "@info:status connection step"
+msgid "In progress"
+msgstr "В процес на изпълнение"
+
+#: connectionstatuswidget.cpp:405
+#, kde-format
+msgctxt "@info connection step"
+msgid "Looking up the server address"
+msgstr "Търсене на адреса на сървъра"
+
+#: connectionstatuswidget.cpp:407
+#, kde-format
+msgctxt "@info connection step"
+msgid "Opening the SSH tunnel"
+msgstr "Отваряне на SSH тунел"
+
+#: connectionstatuswidget.cpp:409
+#, kde-format
+msgctxt "@info connection step"
+msgid "Opening a network connection"
+msgstr "Отваряне на мрежова връзка"
+
+#: connectionstatuswidget.cpp:411
+#, kde-format
+msgctxt "@info connection step"
+msgid "Securing the connection"
+msgstr "Засигуряване на връзката"
+
+#: connectionstatuswidget.cpp:413
+#, kde-format
+msgctxt "@info connection step"
+msgid "Logging in"
+msgstr "Влизане в системата"
+
+#: connectionstatuswidget.cpp:415
+#, kde-format
+msgctxt "@info connection step"
+msgid "Starting the remote session"
+msgstr "Стартиране на отдалечената сесия"
+
+#: connectionstatuswidget.cpp:417
+#, kde-format
+msgctxt "@info connection step"
+msgid "Reconnecting"
+msgstr "Повторно свързване"
+
+#: connectionstatuswidget.cpp:427
+#, kde-format
+msgctxt "@info connection step"
+msgid "Server address resolved"
+msgstr "Разрешен адрес на сървъра"
+
+#: connectionstatuswidget.cpp:429
+#, kde-format
+msgctxt "@info connection step"
+msgid "SSH tunnel established"
+msgstr "SSH тунелът е установен"
+
+#: connectionstatuswidget.cpp:431
+#, kde-format
+msgctxt "@info connection step"
+msgid "Network connection established"
+msgstr "Установена мрежова връзка"
+
+#: connectionstatuswidget.cpp:433
+#, kde-format
+msgctxt "@info connection step"
+msgid "Connection secured"
+msgstr "Сигурна връзка"
+
+#: connectionstatuswidget.cpp:436
+#, kde-format
+msgctxt "@info connection step"
+msgid "Access granted"
+msgstr "Достъпът е разрешен"
+
+#: connectionstatuswidget.cpp:438
+#, kde-format
+msgctxt "@info connection step"
+msgid "Remote session started"
+msgstr "Дистанционната сесия е стартирана"
+
+#: connectionstatuswidget.cpp:448
+#, kde-format
+msgctxt "@info"
+msgid "Resolved to %1."
+msgstr "Разрешено до %1."
+
+#: connectionstatuswidget.cpp:460
+#, kde-format
+msgctxt "@info diagnostic timeline"
+msgid "Local address lookup failed: %1"
+msgstr "Грешка при търсене на локален адрес: %1"
+
+#: connectionstatuswidget.cpp:468
+#, kde-format
+msgctxt "@info diagnostic timeline"
+msgid "%1 resolved to %2"
+msgstr "%1 е разрешен до %2"
+
+#: connectionstatuswidget.cpp:500
+#, kde-format
+msgctxt "@info diagnostic timeline"
+msgid "Connecting to the remote desktop service"
+msgstr "Свързване с услугата за отдалечен работен плот"
+
+#: connectionstatuswidget.cpp:507
+#, kde-format
+msgctxt "@info diagnostic timeline"
+msgid "Authenticating"
+msgstr "Удостоверяване"
+
+#: connectionstatuswidget.cpp:511
+#, kde-format
+msgctxt "@info diagnostic timeline"
+msgid "Preparing the session"
+msgstr "Подготовка на сесията"
+
+#: connectionstatuswidget.cpp:515
+#, kde-format
+msgctxt "@info diagnostic timeline"
+msgid "Connected"
+msgstr "Свързан"
+
+#: connectionstatuswidget.cpp:548
+#, kde-format
+msgctxt "@info diagnostic timeline"
+msgid "Connection dropped, reconnecting: %1"
+msgstr "Връзката е прекъсната, повторно свързване: %1"
+
+#: connectionstatuswidget.cpp:548
+#, kde-format
+msgctxt "@info diagnostic timeline"
+msgid "Reconnected"
+msgstr "Повторна връзка"
+
+#: connectionstatuswidget.cpp:561
+#, kde-format
+msgctxt "@info"
+msgid "KRDC keeps trying until the connection is back."
+msgstr "KRDC продължава опитите, докато връзката бъде възстановена."
+
+#: connectionstatuswidget.cpp:565
+#, kde-format
+msgctxt "@title"
+msgid "Connection to %1 interrupted"
+msgstr "Прекъсната връзка с %1"
+
+#: connectionstatuswidget.cpp:567
+#, kde-format
+msgctxt "@action:button"
+msgid "Disconnect"
+msgstr "Прекъсване на връзката"
+
+#: connectionstatuswidget.cpp:577
+#, kde-format
+msgctxt "@info diagnostic timeline"
+msgid "Failed while: %1"
+msgstr "Грешка при: %1"
+
+#: connectionstatuswidget.cpp:658
+#, kde-format
+msgctxt "@title"
+msgid "Session with %1 ended"
+msgstr "Сесията с %1 е приключена"
+
+#: connectionstatuswidget.cpp:660
+#, kde-format
+msgctxt "@title"
+msgid "Connection to %1 lost"
+msgstr "Връзката с %1 е прекъсната"
+
+#: connectionstatuswidget.cpp:662
+#, kde-format
+msgctxt "@title"
+msgid "Could not connect to %1"
+msgstr "Неуспешна връзка с %1"
+
+#: connectionstatuswidget.cpp:668
+#, kde-format
+msgctxt "@action:button"
+msgid "Reconnect"
+msgstr "Повторно свързване"
+
+#: connectionstatuswidget.cpp:668
+#, kde-format
+msgctxt "@action:button"
+msgid "Connect Again"
+msgstr "Повторно свързване"
+
+#: connectionstatuswidget.cpp:673
+#, kde-format
+msgctxt "@action:button"
+msgid "Edit Address"
+msgstr "Редактиране на адреса"
+
+#: connectionstatuswidget.cpp:676
+#, kde-format
+msgctxt "@action:button"
+msgid "Edit Host Settings…"
+msgstr "Редактиране на настройките на хоста…"
+
+#: connectionstatuswidget.cpp:678
+#, kde-format
+msgctxt "@action:button"
+msgid "Close Tab"
+msgstr "Затваряне на раздела"
+
+#: connectionstatuswidget.cpp:716
+#, kde-format
+msgctxt "@action:button"
+msgid "Copy diagnostic information"
+msgstr "Копиране на диагностична информация"
+
+#: connectionstatuswidget.cpp:721
+#, kde-format
+msgctxt "@action:button"
+msgid "Hide details"
+msgstr "Скриване на подробностите"
+
+#: connectionstatuswidget.cpp:721
+#, kde-format
+msgctxt "@action:button"
+msgid "Show details"
+msgstr "Показване на подробности"
+
+#: core/connectionerror.cpp:15
+#, kde-format
+msgctxt "@info connection stage"
+msgid "Setting up the SSH tunnel"
+msgstr "Настройка на SSH тунела"
+
+#: core/connectionerror.cpp:17
+#, kde-format
+msgctxt "@info connection stage"
+msgid "Looking up the host name"
+msgstr "Търсене на името на хоста"
+
+#: core/connectionerror.cpp:19
+#, kde-format
+msgctxt "@info connection stage"
+msgid "Connecting to the server"
+msgstr "Свързване със сървъра"
+
+#: core/connectionerror.cpp:21
+#, kde-format
+msgctxt "@info connection stage"
+msgid "Securing the connection"
+msgstr "Засигуряване на връзката"
+
+#: core/connectionerror.cpp:23
+#, kde-format
+msgctxt "@info connection stage"
+msgid "Logging in"
+msgstr "Влизане в профила"
+
+#: core/connectionerror.cpp:25
+#, kde-format
+msgctxt "@info connection stage"
+msgid "Starting the remote session"
+msgstr "Стартиране на отдалечената сесия"
+
+#: core/connectionerror.cpp:27
+#, kde-format
+msgctxt "@info connection stage"
+msgid "Connection interrupted"
+msgstr "Прекъсната връзка"
+
+#: core/connectionerror.cpp:29
+#, kde-format
+msgctxt "@info connection stage"
+msgid "Session ended remotely"
+msgstr "Сесията е прекратена отдалечено"
+
+#: core/connectionerror.cpp:33
+#, kde-format
+msgctxt "@info connection stage"
+msgid "Unknown"
+msgstr "Неизвестно"
+
+#: core/connectionerror.cpp:45
+#, kde-format
+msgctxt "@title connection error"
+msgid "SSH tunnel failed"
+msgstr "Грешка при създаване на SSH тунел"
+
+#: core/connectionerror.cpp:47
+#, kde-format
+msgctxt "@info"
+msgid "Check the SSH tunnel user name and port in the host settings."
+msgstr ""
+"Проверете потребителското име и порта на SSH тунела в настройките на хоста."
+
+#: core/connectionerror.cpp:48
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Log in with an SSH client in a terminal to confirm that the server is "
+"reachable and your credentials work."
+msgstr ""
+"Влезте с SSH клиент в терминал, за да потвърдите, че сървърът е достъпен и "
+"вашите данни за достъп са правилни."
+
+#: core/connectionerror.cpp:49
+#, kde-format
+msgctxt "@info"
+msgid ""
+"If you use key authentication, add the key to your SSH agent with ssh-add."
+msgstr ""
+"Ако използвате удостоверяване с ключ, добавете ключа към вашия SSH агент с "
+"ssh-add."
+
+#: core/connectionerror.cpp:50
+#, kde-format
+msgctxt "@info"
+msgid "Make sure the SSH server allows port forwarding."
+msgstr "Уверете се, че SSH сървърът позволява пренасочване на портове."
+
+#: core/connectionerror.cpp:54
+#, kde-format
+msgctxt "@title connection error"
+msgid "Server not found"
+msgstr "Сървърът не е намерен"
+
+#: core/connectionerror.cpp:56
+#, kde-format
+msgctxt "@info"
+msgid "Check the spelling of the address."
+msgstr "Проверка на изписването на адреса."
+
+#: core/connectionerror.cpp:57
+#, kde-format
+msgctxt "@info"
+msgid "Connect to the network or VPN the computer is on."
+msgstr "Свързване с мрежата или VPN, в които се намира компютърът."
+
+#: core/connectionerror.cpp:58
+#, kde-format
+msgctxt "@info"
+msgid "Try the IP address of the computer instead of its name."
+msgstr "Опитайте с IP адреса на компютъра вместо името му."
+
+#: core/connectionerror.cpp:63
+#, kde-format
+msgctxt "@title connection error"
+msgid "Server not reachable"
+msgstr "Сървърът е недостъпен"
+
+#: core/connectionerror.cpp:65 core/connectionerror.cpp:145
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Make sure the remote computer is turned on, awake and connected to the "
+"network."
+msgstr ""
+"Уверете се, че отдалеченият компютър е включен, активен и свързан към "
+"мрежата."
+
+#: core/connectionerror.cpp:66 core/connectionerror.cpp:135
+#, kde-format
+msgctxt "@info"
+msgid "Check that remote desktop sharing is enabled on the remote computer."
+msgstr ""
+"Проверете дали споделянето на отдалечен работен плот е активирано на "
+"отдалечения компютър."
+
+#: core/connectionerror.cpp:67 core/connectionerror.cpp:136
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Check the port in the address. The defaults are 3389 for RDP and 5900 for "
+"VNC and SPICE."
+msgstr ""
+"Проверете порта в адреса. Стойностите по подразбиране са 3389 за RDP и 5900 "
+"за VNC и SPICE."
+
+#: core/connectionerror.cpp:68 core/connectionerror.cpp:146
+#, kde-format
+msgctxt "@info"
+msgid "Check that no firewall blocks the connection."
+msgstr "Проверка дали защитна стена блокира връзката."
+
+#: core/connectionerror.cpp:73
+#, kde-format
+msgctxt "@title connection error"
+msgid "Secure connection failed"
+msgstr "Грешка при сигурна връзка"
+
+#: core/connectionerror.cpp:75
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Review the security settings for this host, or reset them to their defaults."
+msgstr ""
+"Преглед на настройките за сигурност за този хост или възстановяване на "
+"настройките по подразбиране."
+
+#: core/connectionerror.cpp:76
+#, kde-format
+msgctxt "@info"
+msgid ""
+"If the server certificate changed unexpectedly, confirm the change with the "
+"server administrator before accepting it."
+msgstr ""
+"Ако сертификатът на сървъра се е променил неочаквано, потвърдете промяната "
+"със системния администратор преди приемането ѝ."
+
+#: core/connectionerror.cpp:80
+#, kde-format
+msgctxt "@title connection error"
+msgid "Authentication failed"
+msgstr "Грешка при удостоверяването"
+
+#: core/connectionerror.cpp:82
+#, kde-format
+msgctxt "@info"
+msgid "Check the user name, password and domain, and that Caps Lock is off."
+msgstr ""
+"Проверете потребителското име, паролата и домейна, както и дали Caps Lock е "
+"изключен."
+
+#: core/connectionerror.cpp:83
+#, kde-format
+msgctxt "@info"
+msgid "If you use a saved password, enter it again. It may be out of date."
+msgstr ""
+"Ако използвате запазена парола, въведете я отново. Тя може да е остаряла."
+
+#: core/connectionerror.cpp:84
+#, kde-format
+msgctxt "@info"
+msgid ""
+"If the account is locked or expired, contact the administrator of the remote "
+"computer."
+msgstr ""
+"Ако акаунтът е заключен или изтекъл, се свържете с администратора на "
+"отдалечения компютър."
+
+#: core/connectionerror.cpp:88
+#, kde-format
+msgctxt "@title connection error"
+msgid "Session setup failed"
+msgstr "Грешка при настройка на сесията"
+
+#: core/connectionerror.cpp:90
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Reset advanced options in the host settings, such as graphics acceleration "
+"or color depth, to their defaults."
+msgstr ""
+"Нулиране на разширените опции в настройките на хоста, като графично "
+"ускорение или дълбочина на цветовете, до техните стойности по подразбиране."
+
+#: core/connectionerror.cpp:91
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Ask the administrator of the remote computer whether new sessions are "
+"allowed. The number of users may be limited."
+msgstr ""
+"Попитайте администратора на отдалечения компютър дали са разрешени нови "
+"сесии. Броят на потребителите може да бъде ограничен."
+
+#: core/connectionerror.cpp:96
+#, kde-format
+msgctxt "@title connection error"
+msgid "Network connection interrupted"
+msgstr "Прекъсната мрежова връзка"
+
+#: core/connectionerror.cpp:98
+#, kde-format
+msgctxt "@info"
+msgid "Check your network connection, then reconnect."
+msgstr "Проверка на мрежовата връзка и повторно свързване."
+
+#: core/connectionerror.cpp:99
+#, kde-format
+msgctxt "@info"
+msgid ""
+"If the remote computer restarted or went to sleep, wait until it is back, "
+"then reconnect."
+msgstr ""
+"Ако отдалеченият компютър е рестартиран или е в режим на сън, изчакайте "
+"възстановяването му и след това се свържете отново."
+
+#: core/connectionerror.cpp:104
+#, kde-format
+msgctxt "@title connection error"
+msgid "Closed by the server"
+msgstr "Затворено от сървъра"
+
+#: core/connectionerror.cpp:109
+#, kde-format
+msgctxt "@title connection error"
+msgid "Unexpected error"
+msgstr "Непредвиден грешка"
+
+#: core/connectionerror.cpp:118
+#, kde-format
+msgctxt "@label"
+msgid "It accepted the connection, then closed it before the session started."
+msgstr ""
+"Връзката беше приета, но след това затворена преди началото на сесията."
+
+#: core/connectionerror.cpp:119
+#, kde-format
+msgctxt "@title connection error"
+msgid "Server closed the connection"
+msgstr "Сървърът затвори връзката"
+
+#: core/connectionerror.cpp:121
+#, kde-format
+msgctxt "@info"
+msgid ""
+"If another viewer is connected, close it. Some servers allow only one at a "
+"time."
+msgstr ""
+"Ако друг клиент е свързан, затворете го. Някои сървъри позволяват само една "
+"връзка едновременно."
+
+#: core/connectionerror.cpp:122
+#, kde-format
+msgctxt "@info"
+msgid "Check that this port belongs to the remote desktop service you expect."
+msgstr ""
+"Проверете дали този порт принадлежи на очакваната услуга за отдалечен "
+"работен плот."
+
+#: core/connectionerror.cpp:123
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Check the access and security settings of the server, or its log, for why it "
+"closed the connection."
+msgstr ""
+"Проверете настройките за достъп и сигурност на сървъра или неговия лог файл, "
+"за да разберете защо връзката е прекратена."
+
+#: core/connectionerror.cpp:133
+#, kde-format
+msgctxt "@title connection error"
+msgid "Connection refused"
+msgstr "Връзката е отказана"
+
+#: core/connectionerror.cpp:137
+#, kde-format
+msgctxt "@info"
+msgid "Check that no firewall on the remote computer rejects the connection."
+msgstr ""
+"Проверка дали защитна стена на отдалечения компютър не отхвърля връзката."
+
+#: core/connectionerror.cpp:143
+#, kde-format
+msgctxt "@title connection error"
+msgid "Server not responding"
+msgstr "Сървърът не отговаря"
+
+#: core/connectionerror.cpp:147 core/connectionerror.cpp:156
+#, kde-format
+msgctxt "@info"
+msgid "Check that the address is right."
+msgstr "Проверка за правилно въведен адрес."
+
+#: core/connectionerror.cpp:153
+#, kde-format
+msgctxt "@title connection error"
+msgid "No route to the server"
+msgstr "Няма маршрут до сървъра"
+
+#: core/connectionerror.cpp:155
+#, kde-format
+msgctxt "@info"
+msgid "Connect to the network or VPN the remote computer is on."
+msgstr "Свързване с мрежата или VPN, в която се намира отдалеченият компютър."
+
+#: core/hostpreferences.cpp:306
+#, kde-format
+msgctxt "@title:window %1 is a host name"
+msgid "Connect to %1"
+msgstr "Свързване с %1"
+
+#: core/hostpreferences.cpp:313
 #, kde-format
 msgid ""
 "Note that settings might only apply when you connect next time to this host."
@@ -302,15 +934,34 @@ msgstr ""
 "Имайте предвид, че настройките може да се прилагат само при следващо "
 "свързване с този хост."
 
-#: core/hostpreferences.cpp:249
+#: core/hostpreferences.cpp:336
+#, kde-format
+msgctxt "@action:button"
+msgid "Connect"
+msgstr "Свързване"
+
+#: core/hostpreferences.cpp:350
+#, kde-format
+msgctxt "@label:textbox Name of a remote connection"
+msgid "Name:"
+msgstr "Име:"
+
+#: core/hostpreferences.cpp:356
+#, kde-format
+msgctxt "@label:textbox URL of a remote connection"
+msgid "URL:"
+msgstr "URL:"
+
+#: core/hostpreferences.cpp:398
 #, kde-format
 msgid "Show this dialog again for this host"
 msgstr "Показване на този диалогов прозорец отново за този хост"
 
-#: core/hostpreferences.cpp:253
+#: core/hostpreferences.cpp:421
 #, kde-format
-msgid "Remember password"
-msgstr "Запомняне на паролата"
+msgctxt "@action:button"
+msgid "All Settings…"
+msgstr "Всички настройки…"
 
 #. i18n: ectx: label, entry (OpenSessions), group (General)
 #: core/krdc.kcfg:16
@@ -318,28 +969,121 @@ msgstr "Запомняне на паролата"
 msgid "Sessions"
 msgstr "Сесии"
 
-#: core/remoteview.cpp:568
+#: core/remoteview.cpp:726
 #, kde-format
 msgid "Please enter the SSH password."
 msgstr "Моля, въведете паролата за SSH."
 
-#: core/remoteview.cpp:586
+#: core/remoteview.cpp:747
 #, kde-format
-msgid "SSH Tunnel failure"
-msgstr "Неуспех на SSH-тунела"
+msgctxt "@label"
+msgid "The SSH tunnel on port %1 could not be set up."
+msgstr "SSH тунелът на порт %1 не можа да бъде настроен."
 
-#: core/sshtunnelthread.cpp:99
+#: core/remoteview.cpp:750
+#, kde-format
+msgctxt "@title connection error"
+msgid "SSH server not reachable"
+msgstr "SSH сървърът е недостъпен"
+
+#: core/remoteview.cpp:751
+#, kde-format
+msgctxt "@label"
+msgid "The SSH server did not accept a connection on port %1."
+msgstr "SSH сървърът не прие връзка на порт %1."
+
+#: core/remoteview.cpp:753
+#, kde-format
+msgctxt "@info"
+msgid "Make sure the SSH server is running and listens on port %1."
+msgstr "Уверете се, че SSH сървърът е активен и изслушва на порт %1."
+
+#: core/remoteview.cpp:754
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Check the host name, and that the computer is reachable from this network."
+msgstr "Проверете името на хоста и дали компютърът е достъпен от тази мрежа."
+
+#: core/remoteview.cpp:755
+#, kde-format
+msgctxt "@info"
+msgid "Check that no firewall blocks SSH connections."
+msgstr "Проверка дали защитна стена блокира SSH връзките."
+
+#: core/remoteview.cpp:759
+#, kde-format
+msgctxt "@title connection error"
+msgid "SSH login failed"
+msgstr "Грешка при SSH вход"
+
+#: core/remoteview.cpp:760
+#, kde-format
+msgctxt "@label"
+msgid "The SSH server did not accept the login."
+msgstr "SSH сървърът не прие влизането."
+
+#: core/remoteview.cpp:761
+#, kde-format
+msgctxt "@label"
+msgid "The SSH server did not accept the login for “%1”."
+msgstr "SSH сървърът не прие влизането за „%1“."
+
+#: core/remoteview.cpp:763
+#, kde-format
+msgctxt "@info"
+msgid "Check the SSH user name in the host settings, and the password."
+msgstr ""
+"Проверка на потребителското име за SSH в настройките на хоста и на паролата."
+
+#: core/remoteview.cpp:764
+#, kde-format
+msgctxt "@info"
+msgid ""
+"If you use key authentication, add the key to your SSH agent with ssh-add, "
+"and make sure it is authorized on the server."
+msgstr ""
+"Ако използвате удостоверяване с ключ, добавете ключа към вашия SSH агент с "
+"ssh-add и се уверете, че той е оторизиран на сървъра."
+
+#: core/remoteview.cpp:765
+#, kde-format
+msgctxt "@info"
+msgid ""
+"If the SSH server does not allow password logins, set up key authentication."
+msgstr ""
+"Ако SSH сървърът не позволява вход с парола, настройте удостоверяване с ключ."
+
+#: core/remoteview.cpp:769
+#, kde-format
+msgctxt "@label"
+msgid "No free local port could be opened for the tunnel on this computer."
+msgstr ""
+"Няма свободен локален порт, който да бъде отворен за тунела на този компютър."
+
+#: core/remoteview.cpp:771
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Close other applications that open many network connections, then connect "
+"again."
+msgstr ""
+"Затваряне на останалите приложения, които отварят много мрежови връзки, след "
+"което нов опит за свързване."
+
+#: core/sshtunnelthread.cpp:104
 #, kde-format
 msgid "Error connecting to %1: %2"
 msgstr "Грешка при свързване с %1: %2"
 
-#: core/sshtunnelthread.cpp:124
+#: core/sshtunnelthread.cpp:129
 #, kde-format
 msgid "Error authenticating with password: %1"
 msgstr "Грешка при удостоверяване с парола: %1"
 
-#: core/sshtunnelthread.cpp:130 core/sshtunnelthread.cpp:148
-#: core/sshtunnelthread.cpp:155 core/sshtunnelthread.cpp:163
+#: core/sshtunnelthread.cpp:135 core/sshtunnelthread.cpp:153
+#: core/sshtunnelthread.cpp:160 core/sshtunnelthread.cpp:168
+#: core/sshtunnelthread.cpp:181
 #, kde-format
 msgid "Error creating tunnel socket"
 msgstr "Грешка при създаване на гнездо за тунел"
@@ -351,34 +1095,28 @@ msgid "SSH tunnel"
 msgstr "SSH тунел"
 
 #. i18n: ectx: property (text), widget (QCheckBox, use_ssh_tunnel)
-#: core/sshtunnelwidget.ui:32
+#: core/sshtunnelwidget.ui:35
 #, kde-format
 msgid "Connect via SSH tunnel"
 msgstr "Свързване чрез SSH тунел"
 
-#. i18n: ectx: property (title), widget (QGroupBox, ssh_groupBox)
-#: core/sshtunnelwidget.ui:39
+#. i18n: ectx: property (text), widget (QLabel, label_2)
+#: core/sshtunnelwidget.ui:42
 #, kde-format
-msgid "SSH tunnel options"
-msgstr "Настройки за SSH тунел"
-
-#. i18n: ectx: property (text), widget (QCheckBox, use_loopback)
-#: core/sshtunnelwidget.ui:45
-#, kde-format
-msgid "Tunnel via loopback address"
-msgstr "Тунел чрез обратен адрес"
+msgid "User name:"
+msgstr "Потребителско име:"
 
 #. i18n: ectx: property (text), widget (QLabel, label)
-#: core/sshtunnelwidget.ui:52
+#: core/sshtunnelwidget.ui:55
 #, kde-format
 msgid "Port:"
 msgstr "Порт:"
 
-#. i18n: ectx: property (text), widget (QLabel, label_2)
-#: core/sshtunnelwidget.ui:75
+#. i18n: ectx: property (text), widget (QCheckBox, use_loopback)
+#: core/sshtunnelwidget.ui:78
 #, kde-format
-msgid "User name:"
-msgstr "Потребителско име:"
+msgid "Tunnel via loopback address"
+msgstr "Тунел чрез обратен адрес"
 
 #. i18n: ectx: Menu (session)
 #: krdcui.rc:8
@@ -496,245 +1234,261 @@ msgstr ""
 msgid "URLs to connect after startup"
 msgstr "URL адреси за свързване след стартиране"
 
-#: mainwindow.cpp:106
+#: mainwindow.cpp:111
 #, kde-format
 msgid "KDE Remote Desktop Client started"
 msgstr "Зареден е клиент за отдалечено работно място в KDE"
 
-#: mainwindow.cpp:111 mainwindow.cpp:128 mainwindow.cpp:1146
-#: mainwindow.cpp:1241
+#: mainwindow.cpp:116 mainwindow.cpp:133 mainwindow.cpp:1427
+#: mainwindow.cpp:1524
 #, kde-format
 msgid "New Connection"
 msgstr "Нова връзка"
 
-#: mainwindow.cpp:134
+#: mainwindow.cpp:141
 #, kde-format
 msgid "Copy Screenshot to Clipboard"
 msgstr "Копиране снимката на екрана в системния буфер"
 
-#: mainwindow.cpp:135
+#: mainwindow.cpp:142
 #, kde-format
 msgid "Screenshot"
 msgstr "Снимка на екрана"
 
-#: mainwindow.cpp:141 mainwindow.cpp:519
+#: mainwindow.cpp:148 mainwindow.cpp:680
 #, kde-format
 msgid "Switch to Full Screen Mode"
 msgstr "Превключване на пълен екран"
 
-#: mainwindow.cpp:142 mainwindow.cpp:520
+#: mainwindow.cpp:149 mainwindow.cpp:681
 #, kde-format
 msgid "Full Screen"
 msgstr "Пълен екран"
 
-#: mainwindow.cpp:149
+#: mainwindow.cpp:156
 #, kde-format
 msgid "View Only"
 msgstr "Само наблюдение"
 
-#: mainwindow.cpp:155
+#: mainwindow.cpp:162
 #, kde-format
 msgid "Clipboard Sharing"
 msgstr "Споделяне на клипборда"
 
-#: mainwindow.cpp:160
+#: mainwindow.cpp:167
 #, kde-format
 msgid "Disconnect"
 msgstr "Изключване"
 
-#: mainwindow.cpp:168
+#: mainwindow.cpp:175
 #, kde-format
 msgid "Show Local Cursor"
 msgstr "Показване на локалния показалец"
 
-#: mainwindow.cpp:169
+#: mainwindow.cpp:176
 #, kde-format
 msgid "Local Cursor"
 msgstr "Локален показалец"
 
-#: mainwindow.cpp:175
+#: mainwindow.cpp:182
 #, kde-format
 msgid "Grab All Possible Keys"
 msgstr "Прихващане на всички възможни ключове"
 
-#: mainwindow.cpp:176
+#: mainwindow.cpp:183
 #, kde-format
 msgid "Grab Keys"
 msgstr "Прихващане на ключове"
 
-#: mainwindow.cpp:182
+#: mainwindow.cpp:189
 #, kde-format
 msgid "Scale Remote Screen to Fit Window Size"
 msgstr "Мащабиране на отдалечения екран според размера на прозореца"
 
-#: mainwindow.cpp:183
+#: mainwindow.cpp:190
 #, kde-format
 msgid "Scale"
 msgstr "Мащабиране"
 
-#: mainwindow.cpp:186
+#: mainwindow.cpp:193
 #, kde-format
 msgid "Scaling Factor"
 msgstr "Фактор на мащабиране"
 
-#: mainwindow.cpp:197
+#: mainwindow.cpp:204
 #, kde-format
 msgid "Bookmarks"
 msgstr "Отметки"
 
-#: mainwindow.cpp:265
+#: mainwindow.cpp:297
 #, kde-format
-msgid "Unable to load connection data from the provided file."
-msgstr "Не може да се заредят данни за връзка от предоставения файл."
+msgid ""
+"Unable to load connection data from “%1”.\n"
+"The file may be damaged, or it is in a format KRDC does not support."
+msgstr ""
+"Неуспешно зареждане на данни за връзка от „%1“.\n"
+"Файлът може да е повреден или да е във формат, който KRDC не поддържа."
 
-#: mainwindow.cpp:265
+#: mainwindow.cpp:298
 #, kde-format
 msgid "Load failed"
 msgstr "Неуспешно зареждане"
 
-#: mainwindow.cpp:271
+#: mainwindow.cpp:305
 #, kde-format
 msgid ""
-"The entered address does not have the required form.\n"
-" Syntax: [username@]host[:port]"
+"“%1” is not a valid address.\n"
+"\n"
+"Use the form [username@]host[:port], for example: user@192.168.1.10:5900"
 msgstr ""
-"Въведеният адрес не отговаря на изискванията.\n"
-" Синтаксис: [потребител@]хост[:порт]"
+"„%1“ не е валиден адрес.\n"
+"\n"
+"Използвайте формата [потребител@]хост[:порт], например: "
+"user@192.168.1.10:5900"
 
-#: mainwindow.cpp:271
+#: mainwindow.cpp:307
 #, kde-format
 msgid "Malformed URL"
 msgstr "Неправилен URL-адрес"
 
-#: mainwindow.cpp:292
+#: mainwindow.cpp:337
 #, kde-format
-msgid "The entered address cannot be handled."
-msgstr "Въведеният адрес не може да бъде обработен."
+msgid ""
+"No installed plugin can handle the “%1” protocol.\n"
+"Supported protocols: %2"
+msgstr ""
+"Няма инсталиран плъгин за протокола „%1“.\n"
+"Поддържани протоколи: %2"
 
-#: mainwindow.cpp:427
+#: mainwindow.cpp:562
 #, kde-format
 msgid "Connecting to %1"
 msgstr "Свързване с %1"
 
-#: mainwindow.cpp:431
+#: mainwindow.cpp:566
 #, kde-format
 msgid "Authenticating at %1"
 msgstr "Удостоверяване в %1"
 
-#: mainwindow.cpp:435
+#: mainwindow.cpp:570
 #, kde-format
 msgid "Preparing connection to %1"
 msgstr "Подготовка на връзка с %1"
 
-#: mainwindow.cpp:439
+#: mainwindow.cpp:574
 #, kde-format
 msgid "Connected to %1"
 msgstr "Свързан с %1"
 
-#: mainwindow.cpp:563
+#: mainwindow.cpp:727
 #, kde-format
 msgid "Switch to Window Mode"
 msgstr "Превключване в прозоречен режим"
 
-#: mainwindow.cpp:564
+#: mainwindow.cpp:728
 #, kde-format
 msgid "Window Mode"
 msgstr "Прозоречен режим"
 
-#: mainwindow.cpp:717
+#: mainwindow.cpp:957
+#, kde-format
+msgid "The entered address cannot be handled by this connection type."
+msgstr "Въведеният адрес не се поддържа от този тип връзка."
+
+#: mainwindow.cpp:992
 #, kde-format
 msgid "Connect"
 msgstr "Свързване"
 
-#: mainwindow.cpp:718
+#: mainwindow.cpp:993
 #, kde-format
 msgid "Rename"
 msgstr "Преименуване"
 
-#: mainwindow.cpp:719
+#: mainwindow.cpp:994
 #, kde-format
 msgid "Settings"
 msgstr "Настройки"
 
-#: mainwindow.cpp:720
+#: mainwindow.cpp:995
 #, kde-format
 msgid "Delete"
 msgstr "Изтриване"
 
-#: mainwindow.cpp:723 remotedesktopsmodel.cpp:108
+#: mainwindow.cpp:998 remotedesktopsmodel.cpp:108
 #, kde-format
 msgctxt "Where each displayed link comes from"
 msgid "Bookmarks"
 msgstr "Отметки"
 
-#: mainwindow.cpp:723 remotedesktopsmodel.cpp:110
+#: mainwindow.cpp:998 remotedesktopsmodel.cpp:110
 #, kde-format
 msgctxt "Where each displayed link comes from"
 msgid "History"
 msgstr "История"
 
-#: mainwindow.cpp:735
+#: mainwindow.cpp:1010
 #, kde-format
 msgid "Rename %1"
 msgstr "Преименуване на %1"
 
-#: mainwindow.cpp:735
+#: mainwindow.cpp:1010
 #, kde-format
 msgid "Rename %1 to"
 msgstr "Преименуване на %1 в"
 
-#: mainwindow.cpp:742
+#: mainwindow.cpp:1017
 #, kde-format
 msgid "Are you sure you want to delete %1?"
 msgstr "Наистина ли искате да изтриете %1?"
 
-#: mainwindow.cpp:742
+#: mainwindow.cpp:1017
 #, kde-format
 msgid "Delete %1"
 msgstr "Изтриване на %1"
 
-#: mainwindow.cpp:766
+#: mainwindow.cpp:1041
 #, kde-format
 msgid "Add Bookmark"
 msgstr "Добавяне на отметка"
 
-#: mainwindow.cpp:767
+#: mainwindow.cpp:1042
 #, kde-format
 msgid "Close Tab"
-msgstr "Затваряне на подпрозорец"
+msgstr "Затваряне на раздела"
 
-#: mainwindow.cpp:886
+#: mainwindow.cpp:1159
 #, kde-format
 msgid "Minimize Full Screen Window"
 msgstr "Минимизиране на прозорец"
 
-#: mainwindow.cpp:903
+#: mainwindow.cpp:1176
 #, kde-format
 msgid "Stick Toolbar"
 msgstr "Стик лента с инструменти"
 
-#: mainwindow.cpp:1010
+#: mainwindow.cpp:1295
 #, kde-format
 msgid "Are you sure you want to quit the KDE Remote Desktop Client?"
 msgstr ""
 "Наистина ли искате да напуснете програмата за отдалечено работно място в KDE?"
 
-#: mainwindow.cpp:1011
+#: mainwindow.cpp:1296
 #, kde-format
 msgid "Confirm Quit"
 msgstr "Потвърждение на излизането"
 
-#: mainwindow.cpp:1169
+#: mainwindow.cpp:1450
 #, kde-format
 msgid "Connect to:"
 msgstr "Свързване с:"
 
-#: mainwindow.cpp:1173
+#: mainwindow.cpp:1454
 #, kde-format
 msgid "Type here to connect to an address and filter the list."
 msgstr "Въведете тук, за да се свържете с даден адрес и да филтрирате списъка."
 
-#: mainwindow.cpp:1182
+#: mainwindow.cpp:1465
 #, kde-format
 msgid ""
 "Type an IP or DNS Name here. Clear the line to get a list of connection "
@@ -743,36 +1497,50 @@ msgstr ""
 "Въведете IP адрес или DNS име. Изчистете реда, за да получите списък с "
 "методи за свързване."
 
-#: mainwindow.cpp:1185
+#: mainwindow.cpp:1468
 #, kde-format
 msgid "Goto Address"
 msgstr "Отиване на адрес"
 
-#: mainwindow.cpp:1277
+#: mainwindow.cpp:1560
 #, kde-format
 msgid "Remote Desktops"
 msgstr "Отдалечени работни места"
 
-#: mainwindow.cpp:1306
+#: mainwindow.cpp:1589
 #, kde-format
 msgid "Filter"
 msgstr "Филтриране"
 
-#. i18n: ectx: attribute (title), widget (QWidget, mainSettingsTab)
-#: rdp/rdppreferences.ui:21
+#: mainwindow.cpp:1642
 #, kde-format
-msgid "General"
-msgstr "Общи"
+msgctxt "@label"
+msgid "The remote computer may have shut down or restarted."
+msgstr "Отдалеченият компютър може да е изключен или рестартиран."
+
+#: mainwindow.cpp:1646
+#, kde-format
+msgctxt "@title connection error"
+msgid "Closed before the session started"
+msgstr "Затворено преди началото на сесията"
+
+#. i18n: ectx: attribute (title), widget (QWidget, displayTab)
+#. i18n: ectx: property (text), widget (QLabel, displayHeading)
+#: rdp/rdppreferences.ui:33 spice/spicepreferences.ui:48
+#: vnc/vncpreferences.ui:48
+#, kde-format
+msgid "Display"
+msgstr "Дисплей"
 
 #. i18n: ectx: property (text), widget (QLabel, resolutionLabel)
-#: rdp/rdppreferences.ui:27
+#: rdp/rdppreferences.ui:39 spice/spicepreferences.ui:55
 #, kde-format
-msgid "Resolution"
-msgstr "Резолюция"
+msgid "Resolution:"
+msgstr "Резолюция:"
 
 #. i18n: ectx: property (whatsThis), widget (KComboBox, kcfg_Resolution)
 #. i18n: ectx: property (whatsThis), widget (KComboBox, resolutionComboBox)
-#: rdp/rdppreferences.ui:49 vnc/vncpreferences.ui:86
+#: rdp/rdppreferences.ui:76 vnc/vncpreferences.ui:86
 #, kde-format
 msgid ""
 "Here you can specify the resolution of the remote desktop. This resolution "
@@ -780,52 +1548,61 @@ msgid ""
 msgstr "Разделителна способност на екрана на отдалеченото работно място."
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Resolution)
-#: rdp/rdppreferences.ui:56
+#: rdp/rdppreferences.ui:83 spice/spicepreferences.ui:93
 #, kde-format
 msgid "Small (1280x720)"
 msgstr "Ниска (1280x720)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Resolution)
-#: rdp/rdppreferences.ui:61
+#: rdp/rdppreferences.ui:88 spice/spicepreferences.ui:98
 #, kde-format
 msgid "Medium (1600x900)"
 msgstr "Средна (1600x900)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Resolution)
-#: rdp/rdppreferences.ui:66
+#: rdp/rdppreferences.ui:93 spice/spicepreferences.ui:103
 #, kde-format
 msgid "Large (1920x1080)"
 msgstr "Висока (1920x1080)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Resolution)
-#: rdp/rdppreferences.ui:71
+#: rdp/rdppreferences.ui:98 spice/spicepreferences.ui:108
 #, kde-format
 msgid "Current Window Size"
 msgstr "Текущ размер на прозореца"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Resolution)
 #. i18n: ectx: property (text), item, widget (KComboBox, resolutionComboBox)
-#: rdp/rdppreferences.ui:76 vnc/vncpreferences.ui:118
+#: rdp/rdppreferences.ui:103 spice/spicepreferences.ui:113
+#: vnc/vncpreferences.ui:118
 #, kde-format
 msgid "Current Screen Resolution"
 msgstr "Текуща разделителна способност"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Resolution)
 #. i18n: ectx: property (text), item, widget (KComboBox, resolutionComboBox)
-#: rdp/rdppreferences.ui:81 vnc/vncpreferences.ui:123
+#: rdp/rdppreferences.ui:108 spice/spicepreferences.ui:118
+#: vnc/vncpreferences.ui:123
 #, kde-format
 msgid "Custom Resolution (…)"
 msgstr "Потребителска разделителна способност (…)"
 
+#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Resolution)
+#: rdp/rdppreferences.ui:113
+#, kde-format
+msgid "Use All Screens Resolution"
+msgstr "Използване на резолюция на всички екрани"
+
 #. i18n: ectx: property (text), widget (QLabel, widthLabel)
-#: rdp/rdppreferences.ui:94 vnc/vncpreferences.ui:136
+#: rdp/rdppreferences.ui:139 spice/spicepreferences.ui:144
+#: vnc/vncpreferences.ui:149
 #, kde-format
 msgid "&Width:"
 msgstr "&Широчина:"
 
 #. i18n: ectx: property (whatsThis), widget (QSpinBox, kcfg_Width)
 #. i18n: ectx: property (whatsThis), widget (QSpinBox, kcfg_ScalingWidth)
-#: rdp/rdppreferences.ui:110 vnc/vncpreferences.ui:152
+#: rdp/rdppreferences.ui:155 vnc/vncpreferences.ui:165
 #, kde-format
 msgid ""
 "This is the width of the remote desktop. You can only change this value "
@@ -833,14 +1610,15 @@ msgid ""
 msgstr "Широчина на екрана на отдалеченото работно място."
 
 #. i18n: ectx: property (text), widget (QLabel, heightLabel)
-#: rdp/rdppreferences.ui:126 vnc/vncpreferences.ui:168
+#: rdp/rdppreferences.ui:171 spice/spicepreferences.ui:176
+#: vnc/vncpreferences.ui:181
 #, kde-format
 msgid "H&eight:"
 msgstr "&Височина:"
 
 #. i18n: ectx: property (whatsThis), widget (QSpinBox, kcfg_Height)
 #. i18n: ectx: property (whatsThis), widget (QSpinBox, kcfg_ScalingHeight)
-#: rdp/rdppreferences.ui:142 vnc/vncpreferences.ui:184
+#: rdp/rdppreferences.ui:187 vnc/vncpreferences.ui:197
 #, kde-format
 msgid ""
 "This is the height of the remote desktop. You can only change this value "
@@ -848,83 +1626,16 @@ msgid ""
 msgstr "Височина на екрана на отдалеченото работно място."
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_ScaleToSize)
-#: rdp/rdppreferences.ui:163
+#. i18n: ectx: property (text), widget (QCheckBox, kcfg_ScaleToWindow)
+#: rdp/rdppreferences.ui:212 spice/spicepreferences.ui:211
 #, kde-format
 msgid "Scale window contents to match resolution"
 msgstr ""
 "Оразмеряване на съдържанието на прозореца, така че да съответства на "
 "резолюцията"
 
-#. i18n: ectx: property (text), widget (QLabel, accelerationLabel)
-#: rdp/rdppreferences.ui:173
-#, kde-format
-msgid "Acceleration:"
-msgstr "Ускорение:"
-
-#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Acceleration)
-#: rdp/rdppreferences.ui:196
-#, kde-format
-msgctxt "Use best acceleration supported by both the server and krdc"
-msgid "Use Best Available"
-msgstr "Използване на най-добрата"
-
-#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Acceleration)
-#: rdp/rdppreferences.ui:201
-#, kde-format
-msgid "Force H.264"
-msgstr "Принуждаване H.264"
-
-#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Acceleration)
-#: rdp/rdppreferences.ui:206
-#, kde-format
-msgid "Force RemoteFX"
-msgstr "Принуждаване RemoteFX"
-
-#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Acceleration)
-#: rdp/rdppreferences.ui:211
-#, kde-format
-msgid "Disable All Acceleration"
-msgstr "Деактивиране на ускоренията"
-
-#. i18n: ectx: property (text), widget (QLabel, colorDepthLabel)
-#: rdp/rdppreferences.ui:219
-#, kde-format
-msgid "Color &depth:"
-msgstr "Дълбочина на &цветовете:"
-
-#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_ColorDepth)
-#: rdp/rdppreferences.ui:245
-#, kde-format
-msgctxt "Use best color depth supported by both the server and krdc"
-msgid "Use Best Available"
-msgstr "Използване на най-добрата"
-
-#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_ColorDepth)
-#: rdp/rdppreferences.ui:250
-#, kde-format
-msgid "True Color with Alpha (32 Bit)"
-msgstr "Истински цвят с прозрачност (32 бита)"
-
-#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_ColorDepth)
-#: rdp/rdppreferences.ui:255
-#, kde-format
-msgid "True Color (24 Bit)"
-msgstr "Реални цветове (24 бита)"
-
-#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_ColorDepth)
-#: rdp/rdppreferences.ui:260
-#, kde-format
-msgid "High Color (16 Bit)"
-msgstr "Високо качество (16 бита)"
-
-#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_ColorDepth)
-#: rdp/rdppreferences.ui:265
-#, kde-format
-msgid "Low Color (8 Bit)"
-msgstr "Ниско качество (8 бита)"
-
 #. i18n: ectx: property (text), widget (QLabel, desktopScaleFactorLabel)
-#: rdp/rdppreferences.ui:273
+#: rdp/rdppreferences.ui:222
 #, kde-format
 msgid "Desktop scale factor:"
 msgstr "Коефициент на мащабиране на работния плот:"
@@ -932,56 +1643,157 @@ msgstr "Коефициент на мащабиране на работния п�
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_DesktopScaleFactor)
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_DeviceScaleFactor)
 #. i18n: ectx: property (text), item, widget (QComboBox, kcfg_GatewayTransportType)
-#: rdp/rdppreferences.ui:295 rdp/rdppreferences.ui:363
-#: rdp/rdppreferences.ui:977
+#: rdp/rdppreferences.ui:256 rdp/rdppreferences.ui:324
+#: rdp/rdppreferences.ui:884
 #, kde-format
 msgid "Auto"
 msgstr "Автоматично"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_DesktopScaleFactor)
-#: rdp/rdppreferences.ui:300
+#: rdp/rdppreferences.ui:261
 #, kde-format
 msgid "Do not scale"
 msgstr "Без мащабиране"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_DesktopScaleFactor)
-#: rdp/rdppreferences.ui:305
+#: rdp/rdppreferences.ui:266
 #, kde-format
 msgid "Custom"
 msgstr "Потребителски"
 
 #. i18n: ectx: property (text), widget (QLabel, deviceScaleFactorLabel)
-#: rdp/rdppreferences.ui:337
+#: rdp/rdppreferences.ui:298
 #, kde-format
 msgid "Device scale factor:"
 msgstr "Коефициент на мащабиране на устройството:"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_DeviceScaleFactor)
-#: rdp/rdppreferences.ui:368
+#: rdp/rdppreferences.ui:329
 #, kde-format
 msgid "100"
 msgstr "100"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_DeviceScaleFactor)
-#: rdp/rdppreferences.ui:373
+#: rdp/rdppreferences.ui:334
 #, kde-format
 msgid "140"
 msgstr "140"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_DeviceScaleFactor)
-#: rdp/rdppreferences.ui:378
+#: rdp/rdppreferences.ui:339
 #, kde-format
 msgid "180"
 msgstr "180"
 
+#. i18n: ectx: property (text), widget (QLabel, accelerationLabel)
+#: rdp/rdppreferences.ui:347
+#, kde-format
+msgid "Acceleration:"
+msgstr "Ускорение:"
+
+#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Acceleration)
+#: rdp/rdppreferences.ui:370
+#, kde-format
+msgctxt "Use best acceleration supported by both the server and krdc"
+msgid "Use Best Available"
+msgstr "Използване на най-добрата"
+
+#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Acceleration)
+#: rdp/rdppreferences.ui:375
+#, kde-format
+msgid "Force H.264"
+msgstr "Принуждаване H.264"
+
+#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Acceleration)
+#: rdp/rdppreferences.ui:380
+#, kde-format
+msgid "Force RemoteFX"
+msgstr "Принуждаване RemoteFX"
+
+#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Acceleration)
+#: rdp/rdppreferences.ui:385
+#, kde-format
+msgid "Disable All Acceleration"
+msgstr "Деактивиране на ускоренията"
+
+#. i18n: ectx: property (text), widget (QLabel, colorDepthLabel)
+#: rdp/rdppreferences.ui:393
+#, kde-format
+msgid "Color &depth:"
+msgstr "Дълбочина на &цветовете:"
+
+#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_ColorDepth)
+#: rdp/rdppreferences.ui:419
+#, kde-format
+msgctxt "Use best color depth supported by both the server and krdc"
+msgid "Use Best Available"
+msgstr "Използване на най-добрата"
+
+#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_ColorDepth)
+#: rdp/rdppreferences.ui:424
+#, kde-format
+msgid "True Color with Alpha (32 Bit)"
+msgstr "Истински цвят с прозрачност (32 бита)"
+
+#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_ColorDepth)
+#: rdp/rdppreferences.ui:429
+#, kde-format
+msgid "True Color (24 Bit)"
+msgstr "Реални цветове (24 бита)"
+
+#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_ColorDepth)
+#: rdp/rdppreferences.ui:434
+#, kde-format
+msgid "High Color (16 Bit)"
+msgstr "Високо качество (16 бита)"
+
+#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_ColorDepth)
+#: rdp/rdppreferences.ui:439
+#, kde-format
+msgid "Low Color (8 Bit)"
+msgstr "Ниско качество (8 бита)"
+
+#. i18n: ectx: attribute (title), widget (QWidget, localResourcesTab)
+#. i18n: ectx: property (text), widget (QLabel, localResourcesHeading)
+#: rdp/rdppreferences.ui:448 spice/spicepreferences.ui:242
+#: vnc/vncpreferences.ui:237
+#, kde-format
+msgid "Local Resources"
+msgstr "Локални ресурси"
+
+#. i18n: ectx: property (text), widget (QLabel, soundLabel)
+#: rdp/rdppreferences.ui:454
+#, kde-format
+msgctxt "label for soundsettings in preferences dialog"
+msgid "Sound:"
+msgstr "Звук:"
+
+#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Sound)
+#: rdp/rdppreferences.ui:480
+#, kde-format
+msgid "On This Computer"
+msgstr "На този компютър"
+
+#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Sound)
+#: rdp/rdppreferences.ui:485
+#, kde-format
+msgid "On Remote Computer"
+msgstr "На отдалечения компютър"
+
+#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Sound)
+#: rdp/rdppreferences.ui:490
+#, kde-format
+msgid "Disable Sound"
+msgstr "Изключване на звука"
+
 #. i18n: ectx: property (text), widget (QLabel, layoutLabel)
-#: rdp/rdppreferences.ui:386
+#: rdp/rdppreferences.ui:498
 #, kde-format
 msgid "&Keyboard layout:"
 msgstr "К&лавиатурна подредба:"
 
 #. i18n: ectx: property (whatsThis), widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:411
+#: rdp/rdppreferences.ui:523
 #, kde-format
 msgid ""
 "Use this to specify your keyboard layout. This layout setting is used to "
@@ -991,450 +1803,558 @@ msgstr ""
 "кодове на отдалечения сървър."
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:418
+#: rdp/rdppreferences.ui:530
+#, kde-format
+msgid "Same as This Computer"
+msgstr "Същото като на този компютър"
+
+#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
+#: rdp/rdppreferences.ui:535
 #, kde-format
 msgid "Arabic (ar)"
 msgstr "Арабски (ar)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:423
+#: rdp/rdppreferences.ui:540
 #, kde-format
 msgid "Czech (cs)"
 msgstr "Чешки (cs)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:428
+#: rdp/rdppreferences.ui:545
 #, kde-format
 msgid "Danish (da)"
 msgstr "Датски (da)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:433
+#: rdp/rdppreferences.ui:550
 #, kde-format
 msgid "German (de)"
 msgstr "Немски (de)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:438
+#: rdp/rdppreferences.ui:555
 #, kde-format
 msgid "Swiss German (de-ch)"
 msgstr "Швейцарски немски (de-ch)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:443
+#: rdp/rdppreferences.ui:560
 #, kde-format
 msgid "American Dvorak (en-dv)"
 msgstr "Американски Дворак (en-dv)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:448
+#: rdp/rdppreferences.ui:565
 #, kde-format
 msgid "British English (en-gb)"
 msgstr "Британски английски (en-gb)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:453
+#: rdp/rdppreferences.ui:570
 #, kde-format
 msgid "US English (en-us)"
 msgstr "Американски английски (en-us)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:458
+#: rdp/rdppreferences.ui:575
 #, kde-format
 msgid "Spanish (es)"
 msgstr "Испански (es)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:463
+#: rdp/rdppreferences.ui:580
 #, kde-format
 msgid "Estonian (et)"
 msgstr "Естонски (et)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:468
+#: rdp/rdppreferences.ui:585
 #, kde-format
 msgid "Finnish (fi)"
 msgstr "Финландски (fi)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:473
+#: rdp/rdppreferences.ui:590
 #, kde-format
 msgid "Faroese (fo)"
 msgstr "Фарьорски (fo)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:478
+#: rdp/rdppreferences.ui:595
 #, kde-format
 msgid "French (fr)"
 msgstr "Френски (fr)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:483
+#: rdp/rdppreferences.ui:600
 #, kde-format
 msgid "Belgian (fr-be)"
 msgstr "Белгийски (fr-be)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:488
+#: rdp/rdppreferences.ui:605
 #, kde-format
 msgid "French Canadian (fr-ca)"
 msgstr "Канадски френски (fr-ca)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:493
+#: rdp/rdppreferences.ui:610
 #, kde-format
 msgid "Swiss French (fr-ch)"
 msgstr "Швейцарски френски (fr-ch)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:498
+#: rdp/rdppreferences.ui:615
 #, kde-format
 msgid "Hebrew (he)"
 msgstr "Иврит (he)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:503
+#: rdp/rdppreferences.ui:620
 #, kde-format
 msgid "Croatian (hr)"
 msgstr "Хърватски (hr)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:508
+#: rdp/rdppreferences.ui:625
 #, kde-format
 msgid "Hungarian (hu)"
 msgstr "Унгарски (hu)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:513
+#: rdp/rdppreferences.ui:630
 #, kde-format
 msgid "Icelandic (is)"
 msgstr "Исландски (is)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:518
+#: rdp/rdppreferences.ui:635
 #, kde-format
 msgid "Italian (it)"
 msgstr "Италиански (it)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:523
+#: rdp/rdppreferences.ui:640
 #, kde-format
 msgid "Japanese (ja)"
 msgstr "Японски (ja)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:528
+#: rdp/rdppreferences.ui:645
 #, kde-format
 msgid "Korean (ko)"
 msgstr "Корейски (ko)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:533
+#: rdp/rdppreferences.ui:650
 #, kde-format
 msgid "Lithuanian (lt)"
 msgstr "Литовски (lt)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:538
+#: rdp/rdppreferences.ui:655
 #, kde-format
 msgid "Latvian (lv)"
 msgstr "Латвийски (lv)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:543
+#: rdp/rdppreferences.ui:660
 #, kde-format
 msgid "Macedonian (mk)"
 msgstr "Македонски (mk)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:548
+#: rdp/rdppreferences.ui:665
 #, kde-format
 msgid "Dutch (nl)"
 msgstr "Холандски (nl)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:553
+#: rdp/rdppreferences.ui:670
 #, kde-format
 msgid "Belgian Dutch (nl-be)"
 msgstr "Белгийски холандски (nl-be)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:558
+#: rdp/rdppreferences.ui:675
 #, kde-format
 msgid "Norwegian (no)"
 msgstr "Норвежки (no)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:563
+#: rdp/rdppreferences.ui:680
 #, kde-format
 msgid "Polish (pl)"
 msgstr "Полски (pl)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:568
+#: rdp/rdppreferences.ui:685
 #, kde-format
 msgid "Portuguese (pt)"
 msgstr "Португалски (pt)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:573
+#: rdp/rdppreferences.ui:690
 #, kde-format
 msgid "Brazilian (pt-br)"
 msgstr "Бразилски (pt-br)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:578
+#: rdp/rdppreferences.ui:695
 #, kde-format
 msgid "Russian (ru)"
 msgstr "Руски (ru)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:583
+#: rdp/rdppreferences.ui:700
 #, kde-format
 msgid "Slovenian (sl)"
 msgstr "Словенски (sl)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:588
+#: rdp/rdppreferences.ui:705
 #, kde-format
 msgid "Swedish (sv)"
 msgstr "Шведски (sv)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:593
+#: rdp/rdppreferences.ui:710
 #, kde-format
 msgid "Thai (th)"
 msgstr "Тайландски (th)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:598
+#: rdp/rdppreferences.ui:715
 #, kde-format
 msgid "Turkish (tr)"
 msgstr "Турски (tr)"
 
-#. i18n: ectx: property (text), widget (QLabel, soundLabel)
-#: rdp/rdppreferences.ui:606
-#, kde-format
-msgctxt "label for soundsettings in preferences dialog"
-msgid "Sound:"
-msgstr "Звук:"
-
-#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Sound)
-#: rdp/rdppreferences.ui:632
-#, kde-format
-msgid "On This Computer"
-msgstr "На този компютър"
-
-#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Sound)
-#: rdp/rdppreferences.ui:637
-#, kde-format
-msgid "On Remote Computer"
-msgstr "На отдалечения компютър"
-
-#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Sound)
-#: rdp/rdppreferences.ui:642
-#, kde-format
-msgid "Disable Sound"
-msgstr "Изключване на звука"
-
 #. i18n: ectx: property (text), widget (QLabel, shareMediaLabel)
-#: rdp/rdppreferences.ui:650
+#: rdp/rdppreferences.ui:723
 #, kde-format
-msgid "Share Media:"
-msgstr "Споделяне на медия:"
+msgid "Shared folder:"
+msgstr "Споделена папка:"
+
+#. i18n: ectx: property (toolTip), widget (SharedFolderField, kcfg_ShareMedia)
+#: rdp/rdppreferences.ui:739
+#, kde-format
+msgid "A folder on this computer that the remote computer can read and write."
+msgstr ""
+"Папка в този компютър, до която отдалеченият компютър има достъп за четене и "
+"запис."
 
 #. i18n: ectx: property (text), widget (QLabel, shareSmartcardLabel)
-#: rdp/rdppreferences.ui:676
+#: rdp/rdppreferences.ui:746
 #, kde-format
-msgid "Share Smartcard:"
-msgstr "Споделяне на смарт карта:"
+msgctxt "@label:listbox"
+msgid "Shared smartcard:"
+msgstr "Споделена смарткарта:"
 
-#. i18n: ectx: property (text), widget (QLabel, consoleModeLabel)
-#: rdp/rdppreferences.ui:689
+#. i18n: ectx: attribute (title), widget (QWidget, connectionTab)
+#: rdp/rdppreferences.ui:767
 #, kde-format
-msgid "Alternate Session Type:"
-msgstr "Алтернативен тип сесия:"
+msgid "Connection"
+msgstr "Връзка"
+
+#. i18n: ectx: property (text), widget (QLabel, sessionLabel)
+#: rdp/rdppreferences.ui:773
+#, kde-format
+msgid "Session:"
+msgstr "Сесия:"
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_ConsoleMode)
-#: rdp/rdppreferences.ui:699
+#: rdp/rdppreferences.ui:780
 #, kde-format
-msgid "Admin (or console) session"
-msgstr "Администраторска (или конзолна) сесия"
+msgid "Connect to the console (admin) session"
+msgstr "Свързване с конзолната сесия (администратор)"
 
-#. i18n: ectx: property (text), widget (QLabel, preventSessionLockLabel)
-#: rdp/rdppreferences.ui:706
+#. i18n: ectx: property (toolTip), widget (QCheckBox, kcfg_ConsoleMode)
+#: rdp/rdppreferences.ui:783
 #, kde-format
-msgid "Session lock:"
-msgstr "Заключване на сесия:"
+msgid ""
+"Connect to the session an administrator uses to manage the remote computer, "
+"instead of a new user session."
+msgstr ""
+"Свързване към сесията на администратора за управление на отдалечения "
+"компютър, вместо създаване на нова потребителска сесия."
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_PreventSessionLock)
-#: rdp/rdppreferences.ui:716
+#: rdp/rdppreferences.ui:790
 #, kde-format
-msgid "Prevent remote session lock"
-msgstr "Предотвратяване на заключване на отдалечена сесия"
+msgid "Keep the remote session from locking"
+msgstr "Предотвратяване на заключване на отдалечената сесия"
 
-#. i18n: ectx: attribute (title), widget (QWidget, securitySettingsTab)
-#: rdp/rdppreferences.ui:724
+#. i18n: ectx: property (toolTip), widget (QCheckBox, kcfg_PreventSessionLock)
+#: rdp/rdppreferences.ui:793
 #, kde-format
-msgid "Security"
-msgstr "Сигурност"
+msgid ""
+"Move the remote mouse pointer every few minutes so that the remote computer "
+"does not lock the session while it is idle."
+msgstr ""
+"Периодично преместване на курсора на мишката на отдалечената машина, за да "
+"се предотврати заключване на сесията на дистанционния компютър при "
+"бездействие."
 
-#. i18n: ectx: property (text), widget (QLabel, gSecurityLabel)
-#: rdp/rdppreferences.ui:732
+#. i18n: ectx: property (text), widget (QCheckBox, kcfg_UseGateway)
+#: rdp/rdppreferences.ui:819
 #, kde-format
-msgid "Security:"
-msgstr "Сигурност:"
+msgid "Connect through a Remote Desktop Gateway"
+msgstr "Свързване през Remote Desktop Gateway"
 
-#. i18n: ectx: property (text), widget (QCheckBox, kcfg_SecurityNLA)
-#: rdp/rdppreferences.ui:744
-#, kde-format
-msgid "NLA"
-msgstr "NLA"
-
-#. i18n: ectx: property (text), widget (QCheckBox, kcfg_SecurityTLS)
-#: rdp/rdppreferences.ui:751
-#, kde-format
-msgid "TLS"
-msgstr "TLS"
-
-#. i18n: ectx: property (text), widget (QCheckBox, kcfg_SecurityRDP)
-#: rdp/rdppreferences.ui:758
-#, kde-format
-msgid "RDP"
-msgstr "RDP"
-
-#. i18n: ectx: property (text), widget (QCheckBox, kcfg_SecurityEXT)
-#: rdp/rdppreferences.ui:765
-#, kde-format
-msgid "Ext"
-msgstr "Ext"
-
-#. i18n: ectx: property (text), widget (QLabel, TlsSecLevelLabel)
-#: rdp/rdppreferences.ui:774
-#, kde-format
-msgid "TLS security level:"
-msgstr "Ниво на TLS сигурност:"
-
-#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_TlsSecLevel)
-#: rdp/rdppreferences.ui:800
-#, kde-format
-msgid "any"
-msgstr "всякакви"
-
-#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_TlsSecLevel)
-#: rdp/rdppreferences.ui:805
-#, kde-format
-msgid "80 bit"
-msgstr "80 bit"
-
-#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_TlsSecLevel)
-#: rdp/rdppreferences.ui:810
-#, kde-format
-msgid "112 bit"
-msgstr "112 bit"
-
-#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_TlsSecLevel)
-#: rdp/rdppreferences.ui:815
-#, kde-format
-msgid "128 bit"
-msgstr "128 bit"
-
-#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_TlsSecLevel)
-#: rdp/rdppreferences.ui:820
-#, kde-format
-msgid "192 bit"
-msgstr "192 bit"
-
-#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_TlsSecLevel)
-#: rdp/rdppreferences.ui:825
-#, kde-format
-msgid "256 bit"
-msgstr "256 bit"
-
-#. i18n: ectx: property (text), widget (QLabel, authPkgListLabel)
-#: rdp/rdppreferences.ui:833
-#, kde-format
-msgid "Authentication Package List:"
-msgstr "Списък на пакети за удостоверяване:"
-
-#. i18n: ectx: attribute (title), widget (QWidget, proxySettingsTab)
-#: rdp/rdppreferences.ui:849
-#, kde-format
-msgid "Proxy"
-msgstr "Прокси"
-
-#. i18n: ectx: property (text), widget (QLabel, protocolLabel)
-#: rdp/rdppreferences.ui:857
-#, kde-format
-msgid "Protocol:"
-msgstr "Протокол:"
-
-#. i18n: ectx: property (text), item, widget (QComboBox, kcfg_ProxyProtocol)
-#. i18n: ectx: property (text), item, widget (QComboBox, kcfg_GatewayTransportType)
-#: rdp/rdppreferences.ui:871 rdp/rdppreferences.ui:982
-#, kde-format
-msgid "HTTP"
-msgstr "HTTP"
-
-#. i18n: ectx: property (text), item, widget (QComboBox, kcfg_ProxyProtocol)
-#: rdp/rdppreferences.ui:876
-#, kde-format
-msgid "SOCKS"
-msgstr "SOCKS"
-
-#. i18n: ectx: property (text), widget (QLabel, pPasswordLabel)
-#. i18n: ectx: property (text), widget (QLabel, gPasswordLabel)
-#: rdp/rdppreferences.ui:887 rdp/rdppreferences.ui:943
-#, kde-format
-msgid "Password:"
-msgstr "Парола:"
-
-#. i18n: ectx: property (text), widget (QLabel, pUsernameLabel)
-#. i18n: ectx: property (text), widget (QLabel, gUsernameLabel)
-#: rdp/rdppreferences.ui:897 rdp/rdppreferences.ui:936
-#, kde-format
-msgid "Username:"
-msgstr "Потребителско име:"
-
-#. i18n: ectx: property (text), widget (QLabel, pHostLabel)
 #. i18n: ectx: property (text), widget (QLabel, gServerLabel)
-#: rdp/rdppreferences.ui:904 rdp/rdppreferences.ui:929
+#. i18n: ectx: property (text), widget (QLabel, pHostLabel)
+#: rdp/rdppreferences.ui:826 rdp/rdppreferences.ui:912
 #, kde-format
 msgid "Server:"
 msgstr "Сървър:"
 
-#. i18n: ectx: property (placeholderText), widget (KLineEdit, kcfg_ProxyHost)
 #. i18n: ectx: property (placeholderText), widget (KLineEdit, kcfg_GatewayServer)
-#: rdp/rdppreferences.ui:911 rdp/rdppreferences.ui:950
+#. i18n: ectx: property (placeholderText), widget (KLineEdit, kcfg_ProxyHost)
+#: rdp/rdppreferences.ui:833 rdp/rdppreferences.ui:919
 #, kde-format
 msgid "host:port"
 msgstr "host:port"
 
-#. i18n: ectx: attribute (title), widget (QWidget, gatewaySettingsTab)
-#: rdp/rdppreferences.ui:921
+#. i18n: ectx: property (text), widget (QLabel, gUsernameLabel)
+#. i18n: ectx: property (text), widget (QLabel, pUsernameLabel)
+#: rdp/rdppreferences.ui:840 rdp/rdppreferences.ui:926
 #, kde-format
-msgid "Gateway"
-msgstr "Шлюз"
+msgid "Username:"
+msgstr "Потребителско име:"
+
+#. i18n: ectx: property (text), widget (QLabel, gPasswordLabel)
+#. i18n: ectx: property (text), widget (QLabel, pPasswordLabel)
+#: rdp/rdppreferences.ui:850 rdp/rdppreferences.ui:936
+#, kde-format
+msgid "Password:"
+msgstr "Парола:"
+
+#. i18n: ectx: property (text), widget (QLabel, gDomainLabel)
+#: rdp/rdppreferences.ui:860
+#, kde-format
+msgid "Domain:"
+msgstr "Домейн:"
 
 #. i18n: ectx: property (text), widget (QLabel, gTransportTypeLabel)
-#: rdp/rdppreferences.ui:963
+#: rdp/rdppreferences.ui:870
 #, kde-format
 msgid "Transport type:"
 msgstr "Тип транспорт:"
 
 #. i18n: ectx: property (text), item, widget (QComboBox, kcfg_GatewayTransportType)
-#: rdp/rdppreferences.ui:987
+#. i18n: ectx: property (text), item, widget (QComboBox, kcfg_ProxyProtocol)
+#: rdp/rdppreferences.ui:889 rdp/rdppreferences.ui:960
+#, kde-format
+msgid "HTTP"
+msgstr "HTTP"
+
+#. i18n: ectx: property (text), item, widget (QComboBox, kcfg_GatewayTransportType)
+#: rdp/rdppreferences.ui:894
 #, kde-format
 msgid "RPC"
 msgstr "RPC"
 
-#. i18n: ectx: property (text), widget (QLabel, gDomainLabel)
-#: rdp/rdppreferences.ui:995
+#. i18n: ectx: property (text), widget (QCheckBox, kcfg_UseProxy)
+#: rdp/rdppreferences.ui:905
 #, kde-format
-msgid "Domain:"
-msgstr "Домейн:"
+msgid "Connect through a proxy server"
+msgstr "Свързване чрез прокси сървър"
 
-#: rdp/rdpsession.cpp:869
+#. i18n: ectx: property (text), widget (QLabel, protocolLabel)
+#: rdp/rdppreferences.ui:946
+#, kde-format
+msgid "Protocol:"
+msgstr "Протокол:"
+
+#. i18n: ectx: property (text), item, widget (QComboBox, kcfg_ProxyProtocol)
+#: rdp/rdppreferences.ui:965
+#, kde-format
+msgid "SOCKS"
+msgstr "SOCKS"
+
+#. i18n: ectx: attribute (title), widget (QWidget, securityTab)
+#: rdp/rdppreferences.ui:992
+#, kde-format
+msgid "Security"
+msgstr "Сигурност"
+
+#. i18n: ectx: property (text), widget (QLabel, protocolsLabel)
+#: rdp/rdppreferences.ui:998
+#, kde-format
+msgid "Protocols:"
+msgstr "Протоколи:"
+
+#. i18n: ectx: property (text), widget (QCheckBox, kcfg_SecurityNLA)
+#: rdp/rdppreferences.ui:1007
+#, kde-format
+msgid "NLA"
+msgstr "NLA"
+
+#. i18n: ectx: property (toolTip), widget (QCheckBox, kcfg_SecurityNLA)
+#: rdp/rdppreferences.ui:1010
+#, kde-format
+msgid "Network Level Authentication: sign in before the remote session starts."
+msgstr ""
+"Удостоверяването на мрежово ниво: вход преди началото на отдалечената сесия."
+
+#. i18n: ectx: property (text), widget (QCheckBox, kcfg_SecurityTLS)
+#: rdp/rdppreferences.ui:1017
+#, kde-format
+msgid "TLS"
+msgstr "TLS"
+
+#. i18n: ectx: property (toolTip), widget (QCheckBox, kcfg_SecurityTLS)
+#: rdp/rdppreferences.ui:1020
+#, kde-format
+msgid "TLS encryption, signing in on the login screen of the remote computer."
+msgstr ""
+"TLS криптиране и подписване при влизане от екрана за вход на отдалечения "
+"компютър."
+
+#. i18n: ectx: property (text), widget (QCheckBox, kcfg_SecurityRDP)
+#: rdp/rdppreferences.ui:1027
+#, kde-format
+msgid "RDP"
+msgstr "RDP"
+
+#. i18n: ectx: property (toolTip), widget (QCheckBox, kcfg_SecurityRDP)
+#: rdp/rdppreferences.ui:1030
+#, kde-format
+msgid "Standard RDP security, the older encryption built into the protocol."
+msgstr "Стандартна RDP сигурност, по-старото криптиране, вградено в протокола."
+
+#. i18n: ectx: property (text), widget (QCheckBox, kcfg_SecurityEXT)
+#: rdp/rdppreferences.ui:1037
+#, kde-format
+msgid "Ext"
+msgstr "Ext"
+
+#. i18n: ectx: property (toolTip), widget (QCheckBox, kcfg_SecurityEXT)
+#: rdp/rdppreferences.ui:1040
+#, kde-format
+msgid ""
+"Extended Network Level Authentication, which also checks that the account "
+"may sign in before the session starts."
+msgstr ""
+"Разширено удостоверяване на мрежово ниво, което проверява също дали акаунтът "
+"може да се регистира, преди започване на сесията."
+
+#. i18n: ectx: property (text), widget (QLabel, TlsSecLevelLabel)
+#: rdp/rdppreferences.ui:1062
+#, kde-format
+msgid "TLS security level:"
+msgstr "Ниво на TLS сигурност:"
+
+#. i18n: ectx: property (toolTip), widget (KComboBox, kcfg_TlsSecLevel)
+#: rdp/rdppreferences.ui:1072
+#, kde-format
+msgid ""
+"The weakest TLS encryption to accept. A higher level may refuse to connect "
+"to older servers."
+msgstr ""
+"Най-слабото допустимо TLS криптиране. По-високото ниво може да доведе до "
+"отказ за свързване с по-стари сървъри."
+
+#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_TlsSecLevel)
+#: rdp/rdppreferences.ui:1082
+#, kde-format
+msgid "Any"
+msgstr "Всяка"
+
+#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_TlsSecLevel)
+#: rdp/rdppreferences.ui:1087
+#, kde-format
+msgid "80 bit"
+msgstr "80 bit"
+
+#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_TlsSecLevel)
+#: rdp/rdppreferences.ui:1092
+#, kde-format
+msgid "112 bit"
+msgstr "112 bit"
+
+#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_TlsSecLevel)
+#: rdp/rdppreferences.ui:1097
+#, kde-format
+msgid "128 bit"
+msgstr "128 bit"
+
+#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_TlsSecLevel)
+#: rdp/rdppreferences.ui:1102
+#, kde-format
+msgid "192 bit"
+msgstr "192 bit"
+
+#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_TlsSecLevel)
+#: rdp/rdppreferences.ui:1107
+#, kde-format
+msgid "256 bit"
+msgstr "256 bit"
+
+#. i18n: ectx: property (text), widget (QLabel, authPkgListLabel)
+#: rdp/rdppreferences.ui:1115
+#, kde-format
+msgid "Authentication packages:"
+msgstr "Пакети за удостоверяване:"
+
+#. i18n: ectx: property (toolTip), widget (QLabel, authPkgListLabel)
+#. i18n: ectx: property (toolTip), widget (QCheckBox, kcfg_AuthPkgKerberos)
+#. i18n: ectx: property (toolTip), widget (QCheckBox, kcfg_AuthPkgNtlm)
+#. i18n: ectx: property (toolTip), widget (QCheckBox, kcfg_AuthPkgU2u)
+#: rdp/rdppreferences.ui:1118 rdp/rdppreferences.ui:1130
+#: rdp/rdppreferences.ui:1140 rdp/rdppreferences.ui:1150
+#, kde-format
+msgid ""
+"Checked packages may be used during CredSSP/NLA negotiation; unchecked "
+"packages are explicitly forbidden. For Kerberos-only authentication (e.g. "
+"Active Directory Protected Users accounts), uncheck NTLM."
+msgstr ""
+"Отбелязаните пакети могат да бъдат използвани по време на CredSSP/NLA "
+"преговорите; неотбелязаните пакети са изрично забранени. За удостоверяване "
+"само чрез Kerberos (напр. профили на защитени потребители в Active "
+"Directory), махнете отметката от NTLM."
+
+#. i18n: ectx: property (text), widget (QCheckBox, kcfg_AuthPkgKerberos)
+#: rdp/rdppreferences.ui:1127
+#, kde-format
+msgid "Kerberos"
+msgstr "Kerberos"
+
+#. i18n: ectx: property (text), widget (QCheckBox, kcfg_AuthPkgNtlm)
+#: rdp/rdppreferences.ui:1137
+#, kde-format
+msgid "NTLM"
+msgstr "NTLM"
+
+#. i18n: ectx: property (text), widget (QCheckBox, kcfg_AuthPkgU2u)
+#: rdp/rdppreferences.ui:1147
+#, kde-format
+msgid "U2U"
+msgstr "U2U"
+
+#. i18n: ectx: property (text), widget (QCheckBox, kcfg_UseDefaultKerberosRealm)
+#: rdp/rdppreferences.ui:1172
+#, kde-format
+msgid "Use the default Kerberos realm for unmapped domains"
+msgstr "Използване на realm на Kerberos по подразбиране за некартирани домейни"
+
+#. i18n: ectx: property (toolTip), widget (QCheckBox, kcfg_UseDefaultKerberosRealm)
+#: rdp/rdppreferences.ui:1175
+#, kde-format
+msgid ""
+"Enable this for an alternate sign-in suffix that uses the default realm in "
+"your Kerberos configuration. The desktop and gateway login names may be sent "
+"to that realm. Leave this unchecked if the default realm is unrelated to "
+"this connection."
+msgstr ""
+"Активирайте това за алтернативен суфикс за влизане, който използва областта "
+"по подразбиране (realm) във вашата конфигурация на Kerberos. Потребителските "
+"имена за вход в работния плот и шлюза могат да бъдат изпращани към тази "
+"област. Оставете това неотметнато, ако областта по подразбиране не е "
+"свързана с тази връзка."
+
+#: rdp/rdpsession.cpp:1407
 #, kde-format
 msgctxt "@label"
 msgid ""
@@ -1450,43 +2370,67 @@ msgstr ""
 "Издател: %5\n"
 "Пръстов отпечатък: %6\n"
 
-#: rdp/rdpview.cpp:202
+#: rdp/rdpview.cpp:295
+#, kde-format
+msgctxt "@label"
+msgid "Access to the gateway and this system requires a username and password."
+msgstr "Достъпът до шлюза и тази система изисква потребителско име и парола."
+
+#: rdp/rdpview.cpp:296
 #, kde-format
 msgctxt "@label"
 msgid "Access to this system requires a username and password."
 msgstr "Достъпът до системата изисква потребителско име и парола."
 
-#: rdp/rdpview.cpp:235
+#: rdp/rdpview.cpp:351
+#, kde-format
+msgctxt "@label %1 is a server address"
+msgid "Access to the gateway %1 requires a username and password."
+msgstr "Достъпът до шлюза %1 изисква потребителско име и парола."
+
+#: rdp/rdpview.cpp:372
+#, kde-format
+msgctxt "@label"
+msgid "The certificate for this gateway is unknown. Do you wish to continue?"
+msgstr "Сертификатът за този шлюз е неизвестен. Желаете ли да продължите?"
+
+#: rdp/rdpview.cpp:373
 #, kde-format
 msgctxt "@label"
 msgid "The certificate for this system is unknown. Do you wish to continue?"
 msgstr "Сертификатът за тази система е неизвестен. Да се продължи ли?"
 
-#: rdp/rdpview.cpp:236
+#: rdp/rdpview.cpp:374
 #, kde-format
 msgctxt "@title:dialog"
 msgid "Verify Certificate"
 msgstr "Проверка на сертификат"
 
-#: rdp/rdpview.cpp:241 rdp/rdpview.cpp:266
+#: rdp/rdpview.cpp:379 rdp/rdpview.cpp:411
 #, kde-format
 msgctxt "@label"
 msgid "Remember this certificate"
 msgstr "Запомняне на този сертификат"
 
-#: rdp/rdpview.cpp:260
+#: rdp/rdpview.cpp:404
+#, kde-format
+msgctxt "@label"
+msgid "The certificate for this gateway has changed. Do you wish to continue?"
+msgstr "Сертификатът за този шлюз е променен. Желаете ли да продължите?"
+
+#: rdp/rdpview.cpp:405
 #, kde-format
 msgctxt "@label"
 msgid "The certificate for this system has changed. Do you wish to continue?"
 msgstr "Сертификатът за тази система е променен Да се продължи ли?"
 
-#: rdp/rdpview.cpp:261
+#: rdp/rdpview.cpp:406
 #, kde-format
 msgctxt "@title:dialog"
 msgid "Certificate has Changed"
 msgstr "Сертификатът е променен"
 
-#: rdp/rdpview.cpp:264
+#: rdp/rdpview.cpp:409
 #, kde-format
 msgctxt "@label"
 msgid ""
@@ -1500,137 +2444,364 @@ msgstr ""
 "Нов сертификат:\n"
 "%2"
 
-#: rdp/rdpview.cpp:296
+#: rdp/rdpview.cpp:459
 #, kde-format
-msgctxt "@title:dialog"
-msgid "Login Failure"
-msgstr "Неуспешно влизане"
+msgctxt "@label"
+msgid "The credentials for “%1” were not accepted."
+msgstr "Данните за достъп за „%1“ не бяха приети."
 
-#: rdp/rdpview.cpp:297
+#: rdp/rdpview.cpp:462
+#, kde-format
+msgctxt "@info"
+msgid "Check the RD Gateway credentials in the host settings."
+msgstr "Проверка на данните за достъп до RD Gateway в настройките на хоста."
+
+#: rdp/rdpview.cpp:478
+#, kde-format
+msgctxt "@label"
+msgid "This account may not log in remotely."
+msgstr "Този акаунт може да няма разрешение за отдалечен вход."
+
+#: rdp/rdpview.cpp:479
+#, kde-format
+msgctxt "@label"
+msgid "“%1” may not log in remotely."
+msgstr "„%1“ може да няма разрешение за отдалечен вход."
+
+#: rdp/rdpview.cpp:481 rdp/rdpview.cpp:574 rdp/rdpview.cpp:582
+#, kde-format
+msgctxt "@title connection error"
+msgid "Access denied"
+msgstr "Отказан достъп"
+
+#: rdp/rdpview.cpp:484
+#, kde-format
+msgctxt "@label"
+msgid "The gateway or the remote computer refused this login."
+msgstr "Шлюзът или отдалеченият компютър отказа този вход."
+
+#: rdp/rdpview.cpp:490
+#, kde-format
+msgctxt "@info"
+msgid "Check whether the account is locked, disabled or expired."
+msgstr "Проверка дали акаунтът е заключен, деактивиран или изтекъл."
+
+#: rdp/rdpview.cpp:492
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Ask the administrator of the remote computer to add the account to the "
+"Remote Desktop Users group, or log in with a different account."
+msgstr ""
+"Помолете администратора на отдалечения компютър да добави профила в групата "
+"„Потребители на отдалечен работен плот“ или влезте с друг профил."
+
+#: rdp/rdpview.cpp:500
+#, kde-format
+msgctxt "@label"
+msgid "The password must be changed before it can be used to log in remotely."
+msgstr ""
+"Паролата трябва да бъде сменена, преди да може да бъде използвана за "
+"отдалечен вход."
+
+#: rdp/rdpview.cpp:501
+#, kde-format
+msgctxt "@title connection error"
+msgid "Password expired"
+msgstr "Изтекла парола"
+
+#: rdp/rdpview.cpp:503
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Change the password by logging in locally on the remote computer, or ask its "
+"administrator to reset it."
+msgstr ""
+"Промяна на паролата чрез локално влизане в отдалечения компютър или заявка "
+"към администратора за нейна нулиране."
+
+#: rdp/rdpview.cpp:508
+#, kde-format
+msgctxt "@label"
+msgid "The Kerberos domain controller could not be reached."
+msgstr "Контролерът на домейна на Kerberos не може да бъде достигнат."
+
+#: rdp/rdpview.cpp:510
+#, kde-format
+msgctxt "@info"
+msgid "Check the domain you entered when logging in."
+msgstr "Проверка на въведения домейн при вход."
+
+#: rdp/rdpview.cpp:511
+#, kde-format
+msgctxt "@info"
+msgid "Connect to the network or VPN of the domain."
+msgstr "Свързване с мрежата или VPN на домейна."
+
+#: rdp/rdpview.cpp:516 spice/spiceview.cpp:964 vnc/vncview.cpp:298
+#, kde-format
+msgctxt "@label"
+msgid "No IP address was found for this name."
+msgstr "Не е открит IP адрес за това име."
+
+#: rdp/rdpview.cpp:527
+#, kde-format
+msgctxt "@label"
+msgid "The server and KRDC could not agree on a security protocol."
+msgstr "Сървърът и KRDC не успяха да се договорят за протокол за сигурност."
+
+#: rdp/rdpview.cpp:530
 #, kde-format
 msgctxt "@label"
 msgid ""
-"Unable to login with the provided credentials. Please double check the user "
-"and password."
+"Logging in to the gateway failed, or the server and KRDC could not agree on "
+"a security protocol."
 msgstr ""
-"Неуспешна регистрация със зададените парола и потребителско име. Моля, "
-"проверете ги отново."
+"Влизането в шлюза не успя или сървърът и KRDC не успяха да се договорят за "
+"протокол за сигурност."
 
-#: rdp/rdpview.cpp:306
+#: rdp/rdpview.cpp:534
 #, kde-format
-msgctxt "@title:dialog"
-msgid "Account Problems"
-msgstr "Проблеми с акаунта"
-
-#: rdp/rdpview.cpp:307
-#, kde-format
-msgctxt "@label"
+msgctxt "@info"
 msgid ""
-"The provided account is not allowed to log in to this machine. Please "
-"contact your system administrator."
+"NTLM is turned off for this host. Turn it on in the host settings unless the "
+"domain controller can be reached."
 msgstr ""
-"Посоченият акаунт няма разрешение за достъп до тази машина. Моля, свържете "
-"се със системния си администратор."
+"NTLM е изключено за този хост. Включете го в настройките на хоста, освен ако "
+"контролерът на домейна не е достъпен."
 
-#: rdp/rdpview.cpp:312
+#: rdp/rdpview.cpp:537
 #, kde-format
-msgctxt "@title:dialog"
-msgid "Password Problems"
-msgstr "Проблеми с паролата"
-
-#: rdp/rdpview.cpp:313
-#, kde-format
-msgctxt "@label"
+msgctxt "@info"
 msgid ""
-"Unable to login with the provided password. Please contact your system "
-"administrator to change it."
+"Set the TLS security level in the host settings to “Any”. The server may not "
+"support the level selected."
 msgstr ""
-"Регистрацията със зададената парола е невъзможна. Моля, свържете се със "
-"системния администратор, за да я промените."
+"Задайте нивото на TLS сигурност в настройките на хоста на „Всяко“. Възможно "
+"е сървърът да не поддържа избраното ниво."
 
-#: rdp/rdpview.cpp:319
-#, kde-format
-msgctxt "@title:dialog"
-msgid "Connection Lost"
-msgstr "Връзката е прекъсната"
-
-#: rdp/rdpview.cpp:320
+#: rdp/rdpview.cpp:541
 #, kde-format
 msgctxt "@label"
-msgid "Lost connection to the server."
-msgstr "Връзката със сървъра е прекъсната."
+msgid "The server requires Network Level Authentication (NLA)."
+msgstr "Сървърът изисква удостоверяване на мрежово ниво (NLA)."
 
-#: rdp/rdpview.cpp:322
+#: rdp/rdpview.cpp:542
 #, kde-format
-msgctxt "@title:dialog"
-msgid "Could not Connect"
-msgstr "Неуспешна връзка"
+msgctxt "@info"
+msgid "Enable NLA in the security settings for this host."
+msgstr "Активиране на NLA в настройките за сигурност за този хост."
 
-#: rdp/rdpview.cpp:323
+#: rdp/rdpview.cpp:560
 #, kde-format
-msgctxt "@label"
-msgid "Could not connect to the server."
-msgstr "Неуспешно свързване със сървъра ."
+msgctxt "@info"
+msgid ""
+"Check the RD Gateway settings for this host. The gateway “%1” may be "
+"unreachable or reject the connection."
+msgstr ""
+"Проверете настройките на RD Gateway за този хост. Шлюзът „%1“ може да е "
+"недостъпен или да отхвърля връзката."
 
-#: rdp/rdpview.cpp:328
-#, kde-format
-msgctxt "@title:dialog"
-msgid "Server not Found"
-msgstr "Сървърът  не е открит."
-
-#: rdp/rdpview.cpp:329
+#: rdp/rdpview.cpp:567
 #, kde-format
 msgctxt "@label"
-msgid "Could not find the server."
-msgstr "Не може да се открие сървъра."
+msgid "The remote computer did not finish starting the session in time."
+msgstr "Отдалеченият компютър не успя да стартира сесията навреме."
 
-#: rdp/rdpview.cpp:332
+#: rdp/rdpview.cpp:568
 #, kde-format
-msgctxt "@title:dialog"
-msgid "Connection Refused"
-msgstr "Връзката е отказана"
+msgctxt "@info"
+msgid ""
+"The remote computer may still be starting up or be under heavy load. Wait a "
+"minute, then connect again."
+msgstr ""
+"Отдалеченият компютър може все още да стартира или да бъде под голямо "
+"натоварване. Изчакайте минута и опитайте свързването отново."
 
-#: rdp/rdpview.cpp:333
-#, kde-format
-msgctxt "@label"
-msgid "The server refused the connection request."
-msgstr "Сървърът отказа заявката за връзка."
-
-#: rdp/rdpview.cpp:343
-#, kde-format
-msgctxt "@title:dialog"
-msgid "Connection Closed"
-msgstr "Връзката е прекъсната"
-
-#: rdp/rdpview.cpp:348
-#, kde-format
-msgctxt "@title:dialog"
-msgid "Connection Failed"
-msgstr "Свързването е неуспешно"
-
-#: rdp/rdpview.cpp:349
+#: rdp/rdpview.cpp:573
 #, kde-format
 msgctxt "@label"
-msgid "An unknown error occurred"
-msgstr "Възникна неизвестна грешка"
+msgid "The gateway does not allow this account to connect to “%1”."
+msgstr "Шлюзът не позволява на този акаунт да се свърже с „%1“."
 
-#: rdp/rdpview.cpp:360
+#: rdp/rdpview.cpp:576
 #, kde-format
-msgctxt "@title:dialog"
-msgid "Logon Error"
-msgstr "Грешка при регистрацията"
+msgctxt "@info"
+msgid ""
+"Try the full name of the computer. The gateway may only know it by that name."
+msgstr ""
+"Опитайте с пълното име на компютъра. Шлюзът може да го разпознава само по "
+"това име."
 
-#: rdp/rdpviewfactory.cpp:26
+#: rdp/rdpview.cpp:577
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Ask the administrator of the gateway to allow this account and computer in "
+"its resource authorization policy."
+msgstr ""
+"Моля, потърсете администратора на шлюза за разрешаване на този акаунт и "
+"компютър в политиката за оторизация на ресурсите."
+
+#: rdp/rdpview.cpp:581
+#, kde-format
+msgctxt "@label"
+msgid "The gateway does not allow this device to connect."
+msgstr "Шлюзът не позволява свързване от това устройство."
+
+#: rdp/rdpview.cpp:583
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Ask the administrator of the gateway to check its connection authorization "
+"policy."
+msgstr ""
+"Моля, помолете администратора на шлюза да провери политиката за разрешение "
+"за връзка."
+
+#: rdp/rdpview.cpp:586
+#, kde-format
+msgctxt "@label"
+msgid "The gateway could not reach “%1”."
+msgstr "Шлюзът не можа да се свърже с „%1“."
+
+#: rdp/rdpview.cpp:588
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Make sure the remote computer is running, and that the gateway can reach it "
+"by this name."
+msgstr ""
+"Уверете се, че отдалеченият компютър е включен и че шлюзът има достъп до "
+"него чрез това име."
+
+#: rdp/rdpview.cpp:592
+#, kde-format
+msgctxt "@label"
+msgid "It accepted the connection, then refused to start a session."
+msgstr "Връзката беше приета, но стартирането на сесия беше отказано."
+
+#: rdp/rdpview.cpp:593
+#, kde-format
+msgctxt "@title connection error"
+msgid "Session refused"
+msgstr "Сесията е отказана"
+
+#: rdp/rdpview.cpp:597
+#, kde-format
+msgctxt "@label"
+msgid "The server did not accept the options selected for this host."
+msgstr "Сървърът не прие избраните опции за този хост."
+
+#: rdp/rdpview.cpp:600
+#, kde-format
+msgctxt "@label"
+msgid "An administrator or another program disconnected this session."
+msgstr "Сесията беше прекъсната от администратор или друга програма."
+
+#: rdp/rdpview.cpp:603
+#, kde-format
+msgctxt "@label"
+msgid "An administrator signed this session out."
+msgstr "Администратор прекрати тази сесия."
+
+#: rdp/rdpview.cpp:606
+#, kde-format
+msgctxt "@label"
+msgid "The session was disconnected from the remote computer."
+msgstr "Сесията беше прекъсната от отдалечения компютър."
+
+#: rdp/rdpview.cpp:613
+#, kde-format
+msgctxt "@label"
+msgid "Disconnected because someone else connected to this session."
+msgstr "Прекъсната връзка, тъй като друг потребител се свърза с тази сесия."
+
+#: rdp/rdpview.cpp:614
+#, kde-format
+msgctxt "@info"
+msgid "Reconnect to take the session back. This disconnects the other user."
+msgstr ""
+"Повторно свързване за възстановяване на сесията. Това ще прекъсне връзката "
+"на другия потребител."
+
+#: rdp/rdpview.cpp:617
+#, kde-format
+msgctxt "@label"
+msgid "The session was closed after being idle for too long."
+msgstr "Сесията беше затворена поради твърде дълго бездействие."
+
+#: rdp/rdpview.cpp:618
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Reconnect to continue. The idle time limit is set by the administrator of "
+"the server."
+msgstr ""
+"Препокажване на връзката за продължаване. Лимитът за време на неактивност е "
+"зададен от администратора на сървъра."
+
+#: rdp/rdpview.cpp:632
+#, kde-format
+msgctxt "@label"
+msgid "The remote computer reported a problem while logging in."
+msgstr "Отдалеченият компютър съобщи за проблем при влизането."
+
+#: rdp/rdpview.cpp:633
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Check that this user may log in to the remote computer, and that the session "
+"is not busy."
+msgstr ""
+"Проверете дали този потребител може да влезе в отдалечения компютър и дали "
+"сесията не е заета."
+
+#: rdp/rdpview.cpp:1007
+#, kde-format
+msgctxt "@title:window"
+msgid "KRDC – Screen %1"
+msgstr "KRDC – Екран %1"
+
+#: rdp/rdpviewfactory.cpp:112
 #, kde-format
 msgid "Connect to a Windows Remote Desktop (RDP)"
 msgstr "Свързване с отдалечено работно място (Windows RDP)"
 
-#: rdp/rdpviewfactory.cpp:109
+#: rdp/rdpviewfactory.cpp:193
+#, kde-format
+msgctxt "@info %1 is a server address"
+msgid "This file requires a gateway, but its address “%1” is not valid."
+msgstr "Този файл изисква шлюз, но адресът му „%1“ не е валиден."
+
+#: rdp/rdpviewfactory.cpp:194
+#, kde-format
+msgctxt "@title:window"
+msgid "Invalid Gateway"
+msgstr "Невалиден шлюз"
+
+#: rdp/rdpviewfactory.cpp:203
+#, kde-format
+msgctxt "@info %1 is a server address"
+msgid ""
+"This file connects through the gateway “%1”, which could capture your login "
+"details. Continue only if you trust this file."
+msgstr ""
+"Този файл се свързва чрез шлюза „%1“, който може да заснеме вашите данни за "
+"вход. Продължете само ако имате доверие в този файл."
+
+#: rdp/rdpviewfactory.cpp:206
+#, kde-format
+msgctxt "@title:window"
+msgid "Use Gateway from File?"
+msgstr "Използване на шлюз от файл?"
+
+#: rdp/rdpviewfactory.cpp:280
 #, kde-format
 msgid "New RDP Connection…"
 msgstr "Нова връзка с RDP…"
 
-#: rdp/rdpviewfactory.cpp:120
+#: rdp/rdpviewfactory.cpp:291
 #, kde-format
 msgid ""
 "<html>Enter the address here. Port is optional.<br /><i>Example: "
@@ -1638,6 +2809,82 @@ msgid ""
 msgstr ""
 "<html>Въведете адрес. Портът не е задължителен.<br /><i>Пример: "
 "rdpserver:3389 (хост:порт)</i></html>"
+
+#: rdp/sharedfolderfield.cpp:18
+#, kde-format
+msgctxt "@item:inlistbox shared folder"
+msgid "Not shared"
+msgstr "Несподелена"
+
+#: rdp/sharedfolderfield.cpp:20
+#, kde-format
+msgctxt "@item:inlistbox shared folder"
+msgid "Removable drives"
+msgstr "Преносими устройства"
+
+#: rdp/sharedfolderfield.cpp:22
+#, kde-format
+msgctxt "@info:tooltip"
+msgid ""
+"USB drives and memory cards, including ones plugged in during the session. "
+"Network shares are not included."
+msgstr ""
+"USB устройства и карти памет, включително такива, свързани по време на "
+"сесията. Мрежовите споделени папки не са включени."
+
+#: rdp/sharedfolderfield.cpp:33
+#, kde-format
+msgctxt "@item:inlistbox shared folder"
+msgid "Downloads"
+msgstr "Изтегляния"
+
+#: rdp/sharedfolderfield.cpp:34
+#, kde-format
+msgctxt "@item:inlistbox shared folder"
+msgid "Documents"
+msgstr "Документи"
+
+#: rdp/sharedfolderfield.cpp:36
+#, kde-format
+msgctxt "@item:inlistbox shared folder"
+msgid "Other Folder…"
+msgstr "Друга папка…"
+
+#: rdp/sharedfolderfield.cpp:65
+#, kde-format
+msgctxt "@item:inlistbox shared folder, %1 a stored value"
+msgid "%1 (not supported)"
+msgstr "%1 (не се поддържа)"
+
+#: rdp/sharedfolderfield.cpp:69
+#, kde-format
+msgctxt "@item:inlistbox shared folder, %1 its name, %2 its path"
+msgid "%1 (%2)"
+msgstr "%1 (%2)"
+
+#: rdp/sharedfolderfield.cpp:102
+#, kde-format
+msgctxt "@title:window"
+msgid "Choose Shared Folder"
+msgstr "Избор на споделена папка"
+
+#: rdp/smartcardreaderfield.cpp:33
+#, kde-format
+msgctxt "@item:inlistbox smartcard reader, %1 is its saved name"
+msgid "%1 (not detected)"
+msgstr "%1 (не е открит)"
+
+#: rdp/smartcardreaderfield.cpp:50
+#, kde-format
+msgctxt "@item:inlistbox smartcard reader"
+msgid "Not shared"
+msgstr "Несподелен"
+
+#: rdp/smartcardreaderfield.cpp:51
+#, kde-format
+msgctxt "@item:inlistbox smartcard reader"
+msgid "All readers"
+msgstr "Всички четци"
 
 #: remotedesktopsmodel.cpp:112
 #, kde-format
@@ -1696,99 +2943,182 @@ msgctxt "Header of the connections list, where this entry comes from"
 msgid "Source"
 msgstr "Източник"
 
-#: vnc/vncclientthread.cpp:315
+#. i18n: ectx: property (whatsThis), widget (KComboBox, kcfg_Resolution)
+#: spice/spicepreferences.ui:86
 #, kde-format
-msgid "VNC authentication type is not supported."
-msgstr "Типът удостоверяване VNC не се поддържа."
+msgid ""
+"The resolution requested from the remote desktop. The guest must have spice-"
+"vdagent running for dynamic resize to work."
+msgstr ""
+"Резолюцията, заявена от отдалечения работен плот. За работата на динамичното "
+"преоразмеряване при госта трябва да е стартиран spice-vdagent."
 
-#: vnc/vncclientthread.cpp:332
+#. i18n: ectx: property (whatsThis), widget (QSpinBox, kcfg_Width)
+#: spice/spicepreferences.ui:160
 #, kde-format
-msgid "Server not found."
-msgstr "Сървърът  не е открит."
+msgid ""
+"Custom desktop width. Only editable when Custom Resolution is selected above."
+msgstr ""
+"Персонализирана ширина на работния площ. Редактируема само когато е избрана "
+"„Персонализирана резолюция“ по-горе."
 
-#: vnc/vncclientthread.cpp:349 vnc/vncclientthread.cpp:423
+#. i18n: ectx: property (whatsThis), widget (QSpinBox, kcfg_Height)
+#: spice/spicepreferences.ui:192
 #, kde-format
-msgid "VNC authentication failed."
-msgstr "Грешка при удостоверяване на VNC."
+msgid ""
+"Custom desktop height. Only editable when Custom Resolution is selected "
+"above."
+msgstr ""
+"Персонализирана височина на работния площ. Редактируема само при избор на "
+"„Персонализирана резолюция“ по-горе."
 
-#: vnc/vncclientthread.cpp:354
+#. i18n: ectx: property (text), widget (QCheckBox, kcfg_EnableAudio)
+#: spice/spicepreferences.ui:249
 #, kde-format
-msgid "VNC authentication failed because of too many authentication tries."
-msgstr "Грешка при удостоверяване на VNC поради твърде много опити."
+msgid "Enable &audio playback"
+msgstr "Включване на възпроизвеждане на звук"
 
-#: vnc/vncclientthread.cpp:358
+#. i18n: ectx: property (toolTip), widget (QCheckBox, kcfg_EnableAudio)
+#: spice/spicepreferences.ui:252
 #, kde-format
-msgid "VNC server closed connection."
-msgstr "Сървърът VNC затвори връзката."
+msgid "Play audio from the remote host on this machine."
+msgstr "Възпроизвеждане на аудио от отдалечения хост на тази машина."
 
-#: vnc/vncclientthread.cpp:365
+#. i18n: ectx: property (text), widget (QLabel, networkHeading)
+#: spice/spicepreferences.ui:295 vnc/vncpreferences.ui:275
+#, kde-format
+msgid "Network"
+msgstr "Мрежа"
+
+#: spice/spiceview.cpp:90
+#, kde-format
+msgctxt "@label"
+msgid "This connection needs its connection file."
+msgstr "За тази връзка е необходим файл за връзка."
+
+#: spice/spiceview.cpp:91
+#, kde-format
+msgctxt "@info"
+msgid "Open a new .vv file for this virtual machine."
+msgstr "Отваряне на нов .vv файл за тази виртуална машина."
+
+#: spice/spiceview.cpp:883
+#, kde-format
+msgctxt "@info"
+msgid ""
+"The server rejected the password in the connection file, which may have "
+"expired. Open a new file, or enter the password."
+msgstr ""
+"Сървърът отхвърли паролата в файла за връзка, която може да е изтекла. "
+"Отваряне на нов файл или въвеждане на паролата."
+
+#: spice/spiceview.cpp:885
+#, kde-format
+msgid "Authentication is required to connect to <b>%1</b>."
+msgstr "Необходимо е удостоверяване за свързване с <b>%1</b>."
+
+#: spice/spiceview.cpp:955
+#, kde-format
+msgctxt "@label"
+msgid "The TLS handshake failed."
+msgstr "Грешка при TLS ръкостискането."
+
+#: spice/spiceview.cpp:956
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Check whether the server accepts TLS only on a separate port, and that its "
+"certificate is trusted."
+msgstr ""
+"Проверка дали сървърът приема TLS само на отделен порт и дали сертификатът "
+"му е доверен."
+
+#: spice/spiceview.cpp:959
+#, kde-format
+msgctxt "@label"
+msgid "The server rejected the SPICE connection."
+msgstr "Сървърът отхвърли SPICE връзката."
+
+#: spice/spiceview.cpp:960
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Check that this port belongs to a SPICE server with a compatible protocol "
+"version."
+msgstr ""
+"Проверете дали този порт принадлежи на SPICE сървър с съвместима версия на "
+"протокола."
+
+#: spice/spiceview.cpp:970
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Make sure the virtual machine is running, and its SPICE display listens on "
+"this address."
+msgstr ""
+"Уверете се, че виртуалната машина е стартирана и нейният SPICE дисплей "
+"приема връзки на този адрес."
+
+#: spice/spiceviewfactory.cpp:174
+#, kde-format
+msgctxt "@info %1 is a server address"
+msgid ""
+"This file connects through the proxy “%1”, which could intercept the "
+"session. Continue only if you trust this file."
+msgstr ""
+"Този файл се свързва чрез прокси сървъра „%1“, който може да прехване "
+"сесията. Продължаване само при доверие към този файл."
+
+#: spice/spiceviewfactory.cpp:176
+#, kde-format
+msgctxt "@title:window"
+msgid "Use Proxy from File?"
+msgstr "Използване на прокси от файл?"
+
+#: spice/spiceviewfactory.cpp:203
+#, kde-format
+msgid "New SPICE Connection…"
+msgstr "Нова SPICE връзка…"
+
+#: spice/spiceviewfactory.cpp:208
+#, kde-format
+msgid "Connect to a SPICE Remote Desktop"
+msgstr "Свързване с SPICE отдалечен работен плот"
+
+#: spice/spiceviewfactory.cpp:214
+#, kde-format
+msgid ""
+"<html>Enter the address here.<br /><i>Example: spice://myhost:5900</i></html>"
+msgstr ""
+"<html>Въведете адреса тук.<br /><i>Пример: spice://myhost:5900</i></html>"
+
+#: vnc/vncclientthread.cpp:357
 #, kde-format
 msgid "Disconnected: %1."
 msgstr "Прекъсната връзка: %1."
 
-#: vnc/vncclientthread.cpp:570
+#: vnc/vncclientthread.cpp:578
 #, kde-format
 msgid "Reconnecting."
 msgstr "Повторно свързване."
 
-#: vnc/vncclientthread.cpp:638
+#: vnc/vncclientthread.cpp:678
 #, kde-format
 msgid "Reconnected."
 msgstr "Връзката е възстановена."
 
-#: vnc/vncclientthread.cpp:640
+#: vnc/vncclientthread.cpp:680
 #, kde-format
 msgid "Connected."
 msgstr "Свързан."
 
-#. i18n: ectx: property (title), widget (QGroupBox, vncGroupBox)
-#: vnc/vncpreferences.ui:17
+#: vnc/vncclientthread.cpp:785
 #, kde-format
-msgid "Connection"
-msgstr "Връзка"
-
-#. i18n: ectx: property (text), widget (QLabel, connectionLabel)
-#: vnc/vncpreferences.ui:23
-#, kde-format
-msgid "Connection &type:"
-msgstr "Вид на &връзката:"
-
-#. i18n: ectx: property (whatsThis), widget (KComboBox, kcfg_Quality)
-#: vnc/vncpreferences.ui:39
-#, kde-format
-msgid ""
-"Use this to specify the performance of your connection. Note that you should "
-"select the speed of the weakest link - even if you have a high speed "
-"connection, it will not help you if the remote computer uses a slow modem. "
-"Choosing a level of quality that is too high on a slow link will cause "
-"slower response times. Choosing a lower quality will increase latencies in "
-"high speed connections and results in lower image quality, especially in "
-"'Low Quality' mode."
-msgstr ""
-"Скорост и качество на връзката. Имайте предвид, че трябва да зададете "
-"скоростта на по-слабата връзка. Ако вие имате добра връзка, а другата страна "
-"има слаба връзка, трябва да зададете слаба връзка."
-
-#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Quality)
-#: vnc/vncpreferences.ui:43
-#, kde-format
-msgid "High Quality (LAN, direct connection)"
-msgstr "Високо качество (директна връзка - локална мрежа)"
-
-#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Quality)
-#: vnc/vncpreferences.ui:48
-#, kde-format
-msgid "Medium Quality (DSL, Cable, fast Internet)"
-msgstr "Средно качество (бърза връзка - кабел)"
-
-#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Quality)
-#: vnc/vncpreferences.ui:53
-#, kde-format
-msgid "Low Quality (Modem, ISDN, slow Internet)"
-msgstr "Ниско качество (бавна връзка - модем)"
+msgid "Server not found."
+msgstr "Сървърът  не е открит."
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_Scaling)
-#: vnc/vncpreferences.ui:63
+#: vnc/vncpreferences.ui:55
 #, kde-format
 msgid "Scale to Size:"
 msgstr "Напасване към размера:"
@@ -1824,7 +3154,7 @@ msgid "Very Large (1600x1200)"
 msgstr "Много висока (1600x1200)"
 
 #. i18n: ectx: property (text), widget (QCheckBox, dont_copy_passwords)
-#: vnc/vncpreferences.ui:211
+#: vnc/vncpreferences.ui:244
 #, kde-format
 msgid "Don't copy passwords from supported password managers to remote hosts"
 msgstr ""
@@ -1832,7 +3162,7 @@ msgstr ""
 "хостове"
 
 #. i18n: ectx: property (toolTip), widget (QCheckBox, dont_copy_passwords)
-#: vnc/vncpreferences.ui:214
+#: vnc/vncpreferences.ui:247
 #, kde-format
 msgid ""
 "Supported password managers (like KeePassXC) mark copied passwords with an "
@@ -1843,20 +3173,93 @@ msgstr ""
 "с допълнителен MIME тип \"x-kde-passwordManagerHint\", който се използва за "
 "филтриране."
 
-#: vnc/vncview.cpp:240
+#. i18n: ectx: property (text), widget (QLabel, connectionLabel)
+#: vnc/vncpreferences.ui:282
+#, kde-format
+msgid "Connection &type:"
+msgstr "Вид на &връзката:"
+
+#. i18n: ectx: property (whatsThis), widget (KComboBox, kcfg_Quality)
+#: vnc/vncpreferences.ui:298
+#, kde-format
+msgid ""
+"Use this to specify the performance of your connection. Note that you should "
+"select the speed of the weakest link - even if you have a high speed "
+"connection, it will not help you if the remote computer uses a slow modem. "
+"Choosing a level of quality that is too high on a slow link will cause "
+"slower response times. Choosing a lower quality will increase latencies in "
+"high speed connections and results in lower image quality, especially in "
+"'Low Quality' mode."
+msgstr ""
+"Скорост и качество на връзката. Имайте предвид, че трябва да зададете "
+"скоростта на по-слабата връзка. Ако вие имате добра връзка, а другата страна "
+"има слаба връзка, трябва да зададете слаба връзка."
+
+#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Quality)
+#: vnc/vncpreferences.ui:302
+#, kde-format
+msgid "High Quality (LAN, direct connection)"
+msgstr "Високо качество (директна връзка - локална мрежа)"
+
+#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Quality)
+#: vnc/vncpreferences.ui:307
+#, kde-format
+msgid "Medium Quality (DSL, Cable, fast Internet)"
+msgstr "Средно качество (бърза връзка - кабел)"
+
+#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Quality)
+#: vnc/vncpreferences.ui:312
+#, kde-format
+msgid "Low Quality (Modem, ISDN, slow Internet)"
+msgstr "Ниско качество (бавна връзка - модем)"
+
+#: vnc/vncview.cpp:265
 #, kde-format
 msgid "Access to the system requires a password."
 msgstr "Достъпът до системата изисква парола."
 
-#: vnc/vncview.cpp:240
+#: vnc/vncview.cpp:265
 #, kde-format
 msgid "Authentication failed. Please try again."
 msgstr "Неуспешно удостоверяване. Опитайте отново."
 
-#: vnc/vncview.cpp:266
+#: vnc/vncview.cpp:317
 #, kde-format
-msgid "VNC failure"
-msgstr "Грешка във VNC"
+msgid "VNC authentication failed because of too many authentication tries."
+msgstr "Грешка при удостоверяване на VNC поради твърде много опити."
+
+#: vnc/vncview.cpp:320
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Wait a few minutes. The server blocks logins for a while after several "
+"failed attempts."
+msgstr ""
+"Изчакайте няколко минути. Сървърът блокира влизанетото за известно време "
+"след няколко неуспешни опита."
+
+#: vnc/vncview.cpp:321
+#, kde-format
+msgctxt "@info"
+msgid "Then connect again and enter the password carefully."
+msgstr "След това се свържете отново и въведете паролата внимателно."
+
+#: vnc/vncview.cpp:327
+#, kde-format
+msgctxt "@label"
+msgid ""
+"The server requires an authentication method that KRDC does not support."
+msgstr "Сървърът изисква метод за удостоверяване, който KRDC не поддържа."
+
+#: vnc/vncview.cpp:329
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Configure the VNC server to use standard VNC password authentication, or "
+"connect through an SSH tunnel."
+msgstr ""
+"Конфигуриране на VNC сървъра за използване на стандартна VNC парола за "
+"удостоверяване или свързване чрез SSH тунел."
 
 #: vnc/vncviewfactory.cpp:47
 #, kde-format

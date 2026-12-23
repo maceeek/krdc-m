@@ -9,9 +9,11 @@
 #ifndef MAINWINDOW_H
 #define MAINWINDOW_H
 
+#include "connectionstatuswidget.h"
 #include "remoteview.h"
 #include "remoteviewfactory.h"
 
+#include <KConfigGroup>
 #include <KXmlGuiWindow>
 
 class KComboBox;
@@ -21,7 +23,9 @@ class KToggleAction;
 class KTabWidget;
 
 class BookmarkManager;
+class ConnectionStatusWidget;
 class FloatingToolBar;
+class MinimizePixel;
 class RemoteDesktopsModel;
 class RemoteView;
 class SystemTrayIcon;
@@ -51,8 +55,8 @@ protected:
     void closeEvent(QCloseEvent *event) override;
     void changeEvent(QEvent *event) override;
     void saveProperties(KConfigGroup &group) override;
+    void applyMainWindowSettings(const KConfigGroup &group) override;
     void saveHostPrefs();
-    void saveHostPrefs(RemoteView *view);
 
 private Q_SLOTS:
     void restoreOpenSessions();
@@ -65,6 +69,7 @@ private Q_SLOTS:
     void showRemoteViewToolbar();
     void takeScreenshot();
     void switchFullscreen();
+    void minimizeFullScreen();
     void disconnectHost();
     void closeTab(int index);
     void openTabSettings(int index);
@@ -84,14 +89,30 @@ private Q_SLOTS:
     void createDockWidget();
     void showConnectionContextMenu(const QPoint &pos);
     void saveConnectionListSort(const int logicalindex, const Qt::SortOrder order);
-    void handleViewError(const QString &title, const QString &message);
+    void handleConnectionError(RemoteView *view, const ConnectionError &error);
 
 private:
+    void applyFullscreenState(bool fullscreen);
     void setupActions();
     void loadAllPlugins();
-    void showSettingsDialog(const QString &url);
+    void showSettingsDialog(const QString &url, const QString &bookmarkAddress = QString(), const QString &bookmarkName = QString());
     QScrollArea *createScrollArea(QWidget *parent, RemoteView *remoteView);
     QUrl getInputUrl();
+    void closeRemoteView(RemoteView *view);
+    void detachRemoteView(RemoteView *view);
+    void setAddressInput(const QUrl &url);
+    ConnectionStatusWidget *statusWidgetFor(RemoteView *view) const;
+    void openConnection(const QUrl &newUrl,
+                        bool switchFullscreenWhenConnected,
+                        const QString &tabName,
+                        RemoteViewFactory::ConnectionFile connectionFile,
+                        bool promptForSettings = true);
+    void reconnectInTab(QWidget *tab, const QUrl &url, const RemoteViewFactory::ConnectionFile &connectionFile, bool promptForSettings = true);
+    /** The name shown in the tab of a connection, or empty when the tab shows its address. */
+    QString connectionName(QWidget *tab, const QUrl &url) const;
+    ConnectionError unexplainedDisconnect(const ConnectionStatusWidget *statusWidget) const;
+    RemoteViewFactory *factoryFor(const QUrl &url) const;
+    bool editHostSettings(const QUrl &url);
 
     QByteArray m_mainWindowGeometry;
 
@@ -123,9 +144,14 @@ private:
         bool statusBar;
         bool toolBar;
     };
-    GuiItemsState m_guiItemsState;
+    GuiItemsState m_guiItemsState{};
+    bool m_fullscreenActive = false;
+    bool m_updatingFullscreen = false;
+    KConfigGroup m_windowedAutoSaveGroup;
+    MinimizePixel *m_minimizePixel = nullptr;
 
     QMap<RemoteView *, bool> m_savedGrabStatesBeforeFullscreen;
+    int m_insertTabIndex = -1; // where newConnection() puts its tab, for reconnecting in place
 
 Q_SIGNALS:
     void scaleUpdated(bool scale); // scale state has changed
@@ -167,6 +193,27 @@ public:
     explicit RemoteViewScrollArea(QWidget *parent)
         : QScrollArea(parent)
     {
+        viewport()->setBackgroundRole(QPalette::Base);
+    }
+
+    void setBackgroundColor(const QColor &color)
+    {
+        QPalette palette;
+        palette.setColor(QPalette::Base, color);
+        viewport()->setPalette(palette);
+    }
+
+    /** Connection progress and errors, shown over the remote view. */
+    void setStatusWidget(ConnectionStatusWidget *statusWidget)
+    {
+        m_statusWidget = statusWidget;
+        m_statusWidget->setGeometry(rect());
+        m_statusWidget->raise();
+    }
+
+    ConnectionStatusWidget *statusWidget() const
+    {
+        return m_statusWidget;
     }
 
 Q_SIGNALS:
@@ -176,8 +223,14 @@ protected:
     void resizeEvent(QResizeEvent *event) override
     {
         QScrollArea::resizeEvent(event);
+        if (m_statusWidget) {
+            m_statusWidget->setGeometry(rect());
+        }
         Q_EMIT resized(width() - 2 * frameWidth(), height() - 2 * frameWidth());
     }
+
+private:
+    ConnectionStatusWidget *m_statusWidget = nullptr;
 };
 
 #endif

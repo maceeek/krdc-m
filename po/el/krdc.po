@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: krdc\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-03-04 00:45+0000\n"
+"POT-Creation-Date: 2026-11-26 03:14+0000\n"
 "PO-Revision-Date: 2024-09-20 09:33+0300\n"
 "Last-Translator: Antonis Geralis <capoiosct@gmail.com>\n"
 "Language-Team: Greek <kde-i18n-el@kde.org>\n"
@@ -32,7 +32,7 @@ msgctxt "EMAIL OF TRANSLATORS"
 msgid "Your emails"
 msgstr "manolis@koppermind.homelinux.org,p_vidalis@hotmail.com"
 
-#: bookmarkmanager.cpp:37
+#: bookmarkmanager.cpp:125
 #, kde-format
 msgid "History"
 msgstr "Ιστορικό"
@@ -215,12 +215,13 @@ msgstr "Διαμόρφωση..."
 msgid "Remove"
 msgstr "Αφαίρεση"
 
-#: config/hostpreferenceslist.cpp:99 mainwindow.cpp:292 mainwindow.cpp:698
+#: config/hostpreferenceslist.cpp:99 mainwindow.cpp:338 mainwindow.cpp:957
+#: mainwindow.cpp:973
 #, kde-format
 msgid "Unusable URL"
 msgstr "Μη χρήσιμο URL"
 
-#: config/hostpreferenceslist.cpp:99 mainwindow.cpp:698
+#: config/hostpreferenceslist.cpp:99 mainwindow.cpp:973
 #, kde-format
 msgid "The selected host cannot be handled."
 msgstr "Ο επιλεγμένος υπολογιστής δεν μπορεί να χειριστεί."
@@ -241,8 +242,7 @@ msgstr "Γενική διαμόρφωση"
 msgid "Hosts"
 msgstr "Υπολογιστές"
 
-#: config/preferencesdialog.cpp:28 core/hostpreferences.cpp:213
-#: core/hostpreferences.cpp:217
+#: config/preferencesdialog.cpp:28 core/hostpreferences.cpp:308
 #, kde-format
 msgid "Host Configuration"
 msgstr "Διαμόρφωση κόμβου"
@@ -297,7 +297,647 @@ msgid_plural "%1 years ago"
 msgstr[0] "Ένα έτος πριν"
 msgstr[1] "%1 έτη πριν"
 
-#: core/hostpreferences.cpp:220
+#: connectionstatuswidget.cpp:63
+#, fuzzy, kde-format
+#| msgid "Show start page"
+msgctxt "@info:status connection step"
+msgid "Not started"
+msgstr "Εμφάνιση σελίδας εκκίνησης"
+
+#: connectionstatuswidget.cpp:66
+#, kde-format
+msgctxt "@info:status connection step"
+msgid "Done"
+msgstr ""
+
+#: connectionstatuswidget.cpp:69
+#, kde-format
+msgctxt "@info:status connection step"
+msgid "Failed"
+msgstr ""
+
+#: connectionstatuswidget.cpp:72
+#, kde-format
+msgctxt "@info:status connection step"
+msgid "Information"
+msgstr ""
+
+#: connectionstatuswidget.cpp:244
+#, kde-format
+msgctxt "@info"
+msgid "Diagnostic information copied to the clipboard"
+msgstr ""
+
+#: connectionstatuswidget.cpp:251
+#, fuzzy, kde-format
+#| msgid "Connecting to %1"
+msgctxt "@title"
+msgid "Connecting to %1"
+msgstr "Γίνεται σύνδεση με %1"
+
+#: connectionstatuswidget.cpp:252
+#, fuzzy, kde-format
+#| msgid "Connecting to %1"
+msgctxt "@info diagnostic timeline"
+msgid "Connecting to %1"
+msgstr "Γίνεται σύνδεση με %1"
+
+#: connectionstatuswidget.cpp:268
+#, kde-format
+msgctxt "@action:button"
+msgid "Cancel"
+msgstr ""
+
+#: connectionstatuswidget.cpp:329
+#, kde-format
+msgctxt "@info:status connection step"
+msgid "In progress"
+msgstr ""
+
+#: connectionstatuswidget.cpp:405
+#, kde-format
+msgctxt "@info connection step"
+msgid "Looking up the server address"
+msgstr ""
+
+#: connectionstatuswidget.cpp:407
+#, fuzzy, kde-format
+#| msgid "Connect via SSH tunnel"
+msgctxt "@info connection step"
+msgid "Opening the SSH tunnel"
+msgstr "Σύνδεση μέσω SSH διαύλου"
+
+#: connectionstatuswidget.cpp:409
+#, kde-format
+msgctxt "@info connection step"
+msgid "Opening a network connection"
+msgstr ""
+
+#: connectionstatuswidget.cpp:411
+#, fuzzy, kde-format
+#| msgid "Preparing connection to %1"
+msgctxt "@info connection step"
+msgid "Securing the connection"
+msgstr "Προετοιμασία σύνδεσης με %1"
+
+#: connectionstatuswidget.cpp:413
+#, kde-format
+msgctxt "@info connection step"
+msgid "Logging in"
+msgstr ""
+
+#: connectionstatuswidget.cpp:415
+#, fuzzy, kde-format
+#| msgid "Invitation to view remote desktop"
+msgctxt "@info connection step"
+msgid "Starting the remote session"
+msgstr "Πρόσκληση σε μια απομακρυσμένη επιφάνεια"
+
+#: connectionstatuswidget.cpp:417
+#, fuzzy, kde-format
+#| msgid "Reconnecting."
+msgctxt "@info connection step"
+msgid "Reconnecting"
+msgstr "Γίνεται επανασύνδεση."
+
+#: connectionstatuswidget.cpp:427
+#, kde-format
+msgctxt "@info connection step"
+msgid "Server address resolved"
+msgstr ""
+
+#: connectionstatuswidget.cpp:429
+#, fuzzy, kde-format
+#| msgid "SSH tunnel options"
+msgctxt "@info connection step"
+msgid "SSH tunnel established"
+msgstr "Επιλογές SSH διαύλου"
+
+#: connectionstatuswidget.cpp:431
+#, kde-format
+msgctxt "@info connection step"
+msgid "Network connection established"
+msgstr ""
+
+#: connectionstatuswidget.cpp:433
+#, fuzzy, kde-format
+#| msgid "Connection Failure"
+msgctxt "@info connection step"
+msgid "Connection secured"
+msgstr "Η σύνδεση απέτυχε"
+
+#: connectionstatuswidget.cpp:436
+#, kde-format
+msgctxt "@info connection step"
+msgid "Access granted"
+msgstr ""
+
+#: connectionstatuswidget.cpp:438
+#, fuzzy, kde-format
+#| msgid "KDE Remote Desktop Client started"
+msgctxt "@info connection step"
+msgid "Remote session started"
+msgstr "Ο πελάτης απομακρυσμένης επιφάνειας του KDE ξεκίνησε"
+
+#: connectionstatuswidget.cpp:448
+#, fuzzy, kde-format
+#| msgid "Connected to %1"
+msgctxt "@info"
+msgid "Resolved to %1."
+msgstr "Συνδέθηκε με %1"
+
+#: connectionstatuswidget.cpp:460
+#, kde-format
+msgctxt "@info diagnostic timeline"
+msgid "Local address lookup failed: %1"
+msgstr ""
+
+#: connectionstatuswidget.cpp:468
+#, kde-format
+msgctxt "@info diagnostic timeline"
+msgid "%1 resolved to %2"
+msgstr ""
+
+#: connectionstatuswidget.cpp:500
+#, fuzzy, kde-format
+#| msgid "Connect to a NX Remote Desktop"
+msgctxt "@info diagnostic timeline"
+msgid "Connecting to the remote desktop service"
+msgstr "Σύνδεση σε μια απομακρυσμένη επιφάνεια NX"
+
+#: connectionstatuswidget.cpp:507
+#, fuzzy, kde-format
+#| msgid "Authenticating at %1"
+msgctxt "@info diagnostic timeline"
+msgid "Authenticating"
+msgstr "Ταυτοποίηση με %1"
+
+#: connectionstatuswidget.cpp:511
+#, kde-format
+msgctxt "@info diagnostic timeline"
+msgid "Preparing the session"
+msgstr ""
+
+#: connectionstatuswidget.cpp:515
+#, fuzzy, kde-format
+#| msgid "Connected."
+msgctxt "@info diagnostic timeline"
+msgid "Connected"
+msgstr "Σε σύνδεση."
+
+#: connectionstatuswidget.cpp:548
+#, kde-format
+msgctxt "@info diagnostic timeline"
+msgid "Connection dropped, reconnecting: %1"
+msgstr ""
+
+#: connectionstatuswidget.cpp:548
+#, fuzzy, kde-format
+#| msgid "Reconnected."
+msgctxt "@info diagnostic timeline"
+msgid "Reconnected"
+msgstr "Επανασυνδέθηκε."
+
+#: connectionstatuswidget.cpp:561
+#, kde-format
+msgctxt "@info"
+msgid "KRDC keeps trying until the connection is back."
+msgstr ""
+
+#: connectionstatuswidget.cpp:565
+#, fuzzy, kde-format
+#| msgid "Connecting to %1"
+msgctxt "@title"
+msgid "Connection to %1 interrupted"
+msgstr "Γίνεται σύνδεση με %1"
+
+#: connectionstatuswidget.cpp:567
+#, fuzzy, kde-format
+#| msgid "Disconnect"
+msgctxt "@action:button"
+msgid "Disconnect"
+msgstr "Αποσύνδεση"
+
+#: connectionstatuswidget.cpp:577
+#, kde-format
+msgctxt "@info diagnostic timeline"
+msgid "Failed while: %1"
+msgstr ""
+
+#: connectionstatuswidget.cpp:658
+#, kde-format
+msgctxt "@title"
+msgid "Session with %1 ended"
+msgstr ""
+
+#: connectionstatuswidget.cpp:660
+#, fuzzy, kde-format
+#| msgid "Connecting to %1"
+msgctxt "@title"
+msgid "Connection to %1 lost"
+msgstr "Γίνεται σύνδεση με %1"
+
+#: connectionstatuswidget.cpp:662
+#, fuzzy, kde-format
+#| msgid "KRDC Konsole Connection"
+msgctxt "@title"
+msgid "Could not connect to %1"
+msgstr "Σύνδεση Konsole του KRDC"
+
+#: connectionstatuswidget.cpp:668
+#, fuzzy, kde-format
+#| msgid "Reconnected."
+msgctxt "@action:button"
+msgid "Reconnect"
+msgstr "Επανασυνδέθηκε."
+
+#: connectionstatuswidget.cpp:668
+#, fuzzy, kde-format
+#| msgid "Connection"
+msgctxt "@action:button"
+msgid "Connect Again"
+msgstr "Σύνδεση"
+
+#: connectionstatuswidget.cpp:673
+#, fuzzy, kde-format
+#| msgid "Goto Address"
+msgctxt "@action:button"
+msgid "Edit Address"
+msgstr "Μετάβαση στη διεύθυνση"
+
+#: connectionstatuswidget.cpp:676
+#, kde-format
+msgctxt "@action:button"
+msgid "Edit Host Settings…"
+msgstr ""
+
+#: connectionstatuswidget.cpp:678
+#, fuzzy, kde-format
+#| msgid "Close Tab"
+msgctxt "@action:button"
+msgid "Close Tab"
+msgstr "Κλείσιμο καρτέλας"
+
+#: connectionstatuswidget.cpp:716
+#, kde-format
+msgctxt "@action:button"
+msgid "Copy diagnostic information"
+msgstr ""
+
+#: connectionstatuswidget.cpp:721
+#, kde-format
+msgctxt "@action:button"
+msgid "Hide details"
+msgstr ""
+
+#: connectionstatuswidget.cpp:721
+#, fuzzy, kde-format
+#| msgid "Show tabs"
+msgctxt "@action:button"
+msgid "Show details"
+msgstr "Εμφάνιση καρτελών"
+
+#: core/connectionerror.cpp:15
+#, kde-format
+msgctxt "@info connection stage"
+msgid "Setting up the SSH tunnel"
+msgstr ""
+
+#: core/connectionerror.cpp:17
+#, kde-format
+msgctxt "@info connection stage"
+msgid "Looking up the host name"
+msgstr ""
+
+#: core/connectionerror.cpp:19
+#, fuzzy, kde-format
+#| msgid "An error has occurred during the connection to the NX server."
+msgctxt "@info connection stage"
+msgid "Connecting to the server"
+msgstr "Συνέβη ένα σφάλμα κατά τη σύνδεση με τον εξυπηρετητή NX."
+
+#: core/connectionerror.cpp:21
+#, fuzzy, kde-format
+#| msgid "Preparing connection to %1"
+msgctxt "@info connection stage"
+msgid "Securing the connection"
+msgstr "Προετοιμασία σύνδεσης με %1"
+
+#: core/connectionerror.cpp:23
+#, kde-format
+msgctxt "@info connection stage"
+msgid "Logging in"
+msgstr ""
+
+#: core/connectionerror.cpp:25
+#, fuzzy, kde-format
+#| msgid "Invitation to view remote desktop"
+msgctxt "@info connection stage"
+msgid "Starting the remote session"
+msgstr "Πρόσκληση σε μια απομακρυσμένη επιφάνεια"
+
+#: core/connectionerror.cpp:27
+#, fuzzy, kde-format
+#| msgid "Connection Failure"
+msgctxt "@info connection stage"
+msgid "Connection interrupted"
+msgstr "Η σύνδεση απέτυχε"
+
+#: core/connectionerror.cpp:29
+#, kde-format
+msgctxt "@info connection stage"
+msgid "Session ended remotely"
+msgstr ""
+
+#: core/connectionerror.cpp:33
+#, kde-format
+msgctxt "@info connection stage"
+msgid "Unknown"
+msgstr ""
+
+#: core/connectionerror.cpp:45
+#, fuzzy, kde-format
+#| msgid "SSH Tunnel failure"
+msgctxt "@title connection error"
+msgid "SSH tunnel failed"
+msgstr "Αποτυχία SSH διαύλου"
+
+#: core/connectionerror.cpp:47
+#, kde-format
+msgctxt "@info"
+msgid "Check the SSH tunnel user name and port in the host settings."
+msgstr ""
+
+#: core/connectionerror.cpp:48
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Log in with an SSH client in a terminal to confirm that the server is "
+"reachable and your credentials work."
+msgstr ""
+
+#: core/connectionerror.cpp:49
+#, kde-format
+msgctxt "@info"
+msgid ""
+"If you use key authentication, add the key to your SSH agent with ssh-add."
+msgstr ""
+
+#: core/connectionerror.cpp:50
+#, kde-format
+msgctxt "@info"
+msgid "Make sure the SSH server allows port forwarding."
+msgstr ""
+
+#: core/connectionerror.cpp:54
+#, fuzzy, kde-format
+#| msgid "Server not found."
+msgctxt "@title connection error"
+msgid "Server not found"
+msgstr "Ο εξυπηρετητής δε βρέθηκε."
+
+#: core/connectionerror.cpp:56
+#, kde-format
+msgctxt "@info"
+msgid "Check the spelling of the address."
+msgstr ""
+
+#: core/connectionerror.cpp:57
+#, kde-format
+msgctxt "@info"
+msgid "Connect to the network or VPN the computer is on."
+msgstr ""
+
+#: core/connectionerror.cpp:58
+#, kde-format
+msgctxt "@info"
+msgid "Try the IP address of the computer instead of its name."
+msgstr ""
+
+#: core/connectionerror.cpp:63
+#, fuzzy, kde-format
+#| msgctxt "@title:dialog"
+#| msgid "Server not Found"
+msgctxt "@title connection error"
+msgid "Server not reachable"
+msgstr "Ο εξυπηρετητής δε βρέθηκε"
+
+#: core/connectionerror.cpp:65 core/connectionerror.cpp:145
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Make sure the remote computer is turned on, awake and connected to the "
+"network."
+msgstr ""
+
+#: core/connectionerror.cpp:66 core/connectionerror.cpp:135
+#, kde-format
+msgctxt "@info"
+msgid "Check that remote desktop sharing is enabled on the remote computer."
+msgstr ""
+
+#: core/connectionerror.cpp:67 core/connectionerror.cpp:136
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Check the port in the address. The defaults are 3389 for RDP and 5900 for "
+"VNC and SPICE."
+msgstr ""
+
+#: core/connectionerror.cpp:68 core/connectionerror.cpp:146
+#, kde-format
+msgctxt "@info"
+msgid "Check that no firewall blocks the connection."
+msgstr ""
+
+#: core/connectionerror.cpp:73
+#, fuzzy, kde-format
+#| msgid "Connection Failure"
+msgctxt "@title connection error"
+msgid "Secure connection failed"
+msgstr "Η σύνδεση απέτυχε"
+
+#: core/connectionerror.cpp:75
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Review the security settings for this host, or reset them to their defaults."
+msgstr ""
+
+#: core/connectionerror.cpp:76
+#, kde-format
+msgctxt "@info"
+msgid ""
+"If the server certificate changed unexpectedly, confirm the change with the "
+"server administrator before accepting it."
+msgstr ""
+
+#: core/connectionerror.cpp:80
+#, fuzzy, kde-format
+#| msgid "VNC authentication failed."
+msgctxt "@title connection error"
+msgid "Authentication failed"
+msgstr "Αποτυχία ταυτοποίησης VNC."
+
+#: core/connectionerror.cpp:82
+#, kde-format
+msgctxt "@info"
+msgid "Check the user name, password and domain, and that Caps Lock is off."
+msgstr ""
+
+#: core/connectionerror.cpp:83
+#, kde-format
+msgctxt "@info"
+msgid "If you use a saved password, enter it again. It may be out of date."
+msgstr ""
+
+#: core/connectionerror.cpp:84
+#, kde-format
+msgctxt "@info"
+msgid ""
+"If the account is locked or expired, contact the administrator of the remote "
+"computer."
+msgstr ""
+
+#: core/connectionerror.cpp:88
+#, fuzzy, kde-format
+#| msgid "Session Name"
+msgctxt "@title connection error"
+msgid "Session setup failed"
+msgstr "Όνομα συνεδρίας"
+
+#: core/connectionerror.cpp:90
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Reset advanced options in the host settings, such as graphics acceleration "
+"or color depth, to their defaults."
+msgstr ""
+
+#: core/connectionerror.cpp:91
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Ask the administrator of the remote computer whether new sessions are "
+"allowed. The number of users may be limited."
+msgstr ""
+
+#: core/connectionerror.cpp:96
+#, kde-format
+msgctxt "@title connection error"
+msgid "Network connection interrupted"
+msgstr ""
+
+#: core/connectionerror.cpp:98
+#, kde-format
+msgctxt "@info"
+msgid "Check your network connection, then reconnect."
+msgstr ""
+
+#: core/connectionerror.cpp:99
+#, kde-format
+msgctxt "@info"
+msgid ""
+"If the remote computer restarted or went to sleep, wait until it is back, "
+"then reconnect."
+msgstr ""
+
+#: core/connectionerror.cpp:104
+#, fuzzy, kde-format
+#| msgid "An error has occurred during the connection to the NX server."
+msgctxt "@title connection error"
+msgid "Closed by the server"
+msgstr "Συνέβη ένα σφάλμα κατά τη σύνδεση με τον εξυπηρετητή NX."
+
+#: core/connectionerror.cpp:109
+#, kde-format
+msgctxt "@title connection error"
+msgid "Unexpected error"
+msgstr ""
+
+#: core/connectionerror.cpp:118
+#, kde-format
+msgctxt "@label"
+msgid "It accepted the connection, then closed it before the session started."
+msgstr ""
+
+#: core/connectionerror.cpp:119
+#, fuzzy, kde-format
+#| msgid "VNC server closed connection."
+msgctxt "@title connection error"
+msgid "Server closed the connection"
+msgstr "Ο εξυπηρετητής VNC έκλεισε τη σύνδεση."
+
+#: core/connectionerror.cpp:121
+#, kde-format
+msgctxt "@info"
+msgid ""
+"If another viewer is connected, close it. Some servers allow only one at a "
+"time."
+msgstr ""
+
+#: core/connectionerror.cpp:122
+#, kde-format
+msgctxt "@info"
+msgid "Check that this port belongs to the remote desktop service you expect."
+msgstr ""
+
+#: core/connectionerror.cpp:123
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Check the access and security settings of the server, or its log, for why it "
+"closed the connection."
+msgstr ""
+
+#: core/connectionerror.cpp:133
+#, fuzzy, kde-format
+#| msgid "Connection Failure"
+msgctxt "@title connection error"
+msgid "Connection refused"
+msgstr "Η σύνδεση απέτυχε"
+
+#: core/connectionerror.cpp:137
+#, kde-format
+msgctxt "@info"
+msgid "Check that no firewall on the remote computer rejects the connection."
+msgstr ""
+
+#: core/connectionerror.cpp:143
+#, fuzzy, kde-format
+#| msgctxt "@title:dialog"
+#| msgid "Server not Found"
+msgctxt "@title connection error"
+msgid "Server not responding"
+msgstr "Ο εξυπηρετητής δε βρέθηκε"
+
+#: core/connectionerror.cpp:147 core/connectionerror.cpp:156
+#, kde-format
+msgctxt "@info"
+msgid "Check that the address is right."
+msgstr ""
+
+#: core/connectionerror.cpp:153
+#, fuzzy, kde-format
+#| msgid "An error has occurred during the connection to the NX server."
+msgctxt "@title connection error"
+msgid "No route to the server"
+msgstr "Συνέβη ένα σφάλμα κατά τη σύνδεση με τον εξυπηρετητή NX."
+
+#: core/connectionerror.cpp:155
+#, kde-format
+msgctxt "@info"
+msgid "Connect to the network or VPN the remote computer is on."
+msgstr ""
+
+#: core/hostpreferences.cpp:306
+#, fuzzy, kde-format
+#| msgid "Connected to %1"
+msgctxt "@title:window %1 is a host name"
+msgid "Connect to %1"
+msgstr "Συνδέθηκε με %1"
+
+#: core/hostpreferences.cpp:313
 #, kde-format
 msgid ""
 "Note that settings might only apply when you connect next time to this host."
@@ -305,16 +945,36 @@ msgstr ""
 "Σημειώστε ότι οι ρυθμίσεις εφαρμόζονται την επόμενη φορά που θα συνδεθείτε "
 "με αυτόν τον υπολογιστή."
 
-#: core/hostpreferences.cpp:249
+#: core/hostpreferences.cpp:336
+#, fuzzy, kde-format
+#| msgid "Connect"
+msgctxt "@action:button"
+msgid "Connect"
+msgstr "Σύνδεση"
+
+#: core/hostpreferences.cpp:350
+#, kde-format
+msgctxt "@label:textbox Name of a remote connection"
+msgid "Name:"
+msgstr ""
+
+#: core/hostpreferences.cpp:356
+#, kde-format
+msgctxt "@label:textbox URL of a remote connection"
+msgid "URL:"
+msgstr ""
+
+#: core/hostpreferences.cpp:398
 #, kde-format
 msgid "Show this dialog again for this host"
 msgstr "Εμφάνιση αυτού του διαλόγου ξανά για αυτόν τον κόμβο"
 
-#: core/hostpreferences.cpp:253
+#: core/hostpreferences.cpp:421
 #, fuzzy, kde-format
-#| msgid "Remember password (KWallet)"
-msgid "Remember password"
-msgstr "Απομνημόνευση κωδικού (KWallet)"
+#| msgid "Settings"
+msgctxt "@action:button"
+msgid "All Settings…"
+msgstr "Ρυθμίσεις"
 
 #. i18n: ectx: label, entry (OpenSessions), group (General)
 #: core/krdc.kcfg:16
@@ -322,28 +982,116 @@ msgstr "Απομνημόνευση κωδικού (KWallet)"
 msgid "Sessions"
 msgstr "Συνεδρίες"
 
-#: core/remoteview.cpp:568
+#: core/remoteview.cpp:726
 #, kde-format
 msgid "Please enter the SSH password."
 msgstr "Δώστε τον κωδικό πρόσβασης του SSH."
 
-#: core/remoteview.cpp:586
+#: core/remoteview.cpp:747
 #, kde-format
-msgid "SSH Tunnel failure"
+msgctxt "@label"
+msgid "The SSH tunnel on port %1 could not be set up."
+msgstr ""
+
+#: core/remoteview.cpp:750
+#, kde-format
+msgctxt "@title connection error"
+msgid "SSH server not reachable"
+msgstr ""
+
+#: core/remoteview.cpp:751
+#, fuzzy, kde-format
+#| msgid "VNC server closed connection."
+msgctxt "@label"
+msgid "The SSH server did not accept a connection on port %1."
+msgstr "Ο εξυπηρετητής VNC έκλεισε τη σύνδεση."
+
+#: core/remoteview.cpp:753
+#, kde-format
+msgctxt "@info"
+msgid "Make sure the SSH server is running and listens on port %1."
+msgstr ""
+
+#: core/remoteview.cpp:754
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Check the host name, and that the computer is reachable from this network."
+msgstr ""
+
+#: core/remoteview.cpp:755
+#, kde-format
+msgctxt "@info"
+msgid "Check that no firewall blocks SSH connections."
+msgstr ""
+
+#: core/remoteview.cpp:759
+#, fuzzy, kde-format
+#| msgid "SSH Tunnel failure"
+msgctxt "@title connection error"
+msgid "SSH login failed"
 msgstr "Αποτυχία SSH διαύλου"
 
-#: core/sshtunnelthread.cpp:99
+#: core/remoteview.cpp:760
+#, kde-format
+msgctxt "@label"
+msgid "The SSH server did not accept the login."
+msgstr ""
+
+#: core/remoteview.cpp:761
+#, kde-format
+msgctxt "@label"
+msgid "The SSH server did not accept the login for “%1”."
+msgstr ""
+
+#: core/remoteview.cpp:763
+#, kde-format
+msgctxt "@info"
+msgid "Check the SSH user name in the host settings, and the password."
+msgstr ""
+
+#: core/remoteview.cpp:764
+#, kde-format
+msgctxt "@info"
+msgid ""
+"If you use key authentication, add the key to your SSH agent with ssh-add, "
+"and make sure it is authorized on the server."
+msgstr ""
+
+#: core/remoteview.cpp:765
+#, kde-format
+msgctxt "@info"
+msgid ""
+"If the SSH server does not allow password logins, set up key authentication."
+msgstr ""
+
+#: core/remoteview.cpp:769
+#, kde-format
+msgctxt "@label"
+msgid "No free local port could be opened for the tunnel on this computer."
+msgstr ""
+
+#: core/remoteview.cpp:771
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Close other applications that open many network connections, then connect "
+"again."
+msgstr ""
+
+#: core/sshtunnelthread.cpp:104
 #, kde-format
 msgid "Error connecting to %1: %2"
 msgstr "Σφάλμα σύνδεσης με %1: %2"
 
-#: core/sshtunnelthread.cpp:124
+#: core/sshtunnelthread.cpp:129
 #, kde-format
 msgid "Error authenticating with password: %1"
 msgstr "Σφάλμα ταυτοποίησης με κωδικό πρόσβασης: %1"
 
-#: core/sshtunnelthread.cpp:130 core/sshtunnelthread.cpp:148
-#: core/sshtunnelthread.cpp:155 core/sshtunnelthread.cpp:163
+#: core/sshtunnelthread.cpp:135 core/sshtunnelthread.cpp:153
+#: core/sshtunnelthread.cpp:160 core/sshtunnelthread.cpp:168
+#: core/sshtunnelthread.cpp:181
 #, kde-format
 msgid "Error creating tunnel socket"
 msgstr "Σφάλμα δημιουργίας υποδοχής διαύλου"
@@ -356,34 +1104,28 @@ msgid "SSH tunnel"
 msgstr "Επιλογές SSH διαύλου"
 
 #. i18n: ectx: property (text), widget (QCheckBox, use_ssh_tunnel)
-#: core/sshtunnelwidget.ui:32
+#: core/sshtunnelwidget.ui:35
 #, kde-format
 msgid "Connect via SSH tunnel"
 msgstr "Σύνδεση μέσω SSH διαύλου"
 
-#. i18n: ectx: property (title), widget (QGroupBox, ssh_groupBox)
-#: core/sshtunnelwidget.ui:39
+#. i18n: ectx: property (text), widget (QLabel, label_2)
+#: core/sshtunnelwidget.ui:42
 #, kde-format
-msgid "SSH tunnel options"
-msgstr "Επιλογές SSH διαύλου"
-
-#. i18n: ectx: property (text), widget (QCheckBox, use_loopback)
-#: core/sshtunnelwidget.ui:45
-#, kde-format
-msgid "Tunnel via loopback address"
-msgstr "Σε δίαυλο μέσω διεύθυνσης βρόχου"
+msgid "User name:"
+msgstr "Όνομα χρήστη:"
 
 #. i18n: ectx: property (text), widget (QLabel, label)
-#: core/sshtunnelwidget.ui:52
+#: core/sshtunnelwidget.ui:55
 #, kde-format
 msgid "Port:"
 msgstr "Θύρα:"
 
-#. i18n: ectx: property (text), widget (QLabel, label_2)
-#: core/sshtunnelwidget.ui:75
+#. i18n: ectx: property (text), widget (QCheckBox, use_loopback)
+#: core/sshtunnelwidget.ui:78
 #, kde-format
-msgid "User name:"
-msgstr "Όνομα χρήστη:"
+msgid "Tunnel via loopback address"
+msgstr "Σε δίαυλο μέσω διεύθυνσης βρόχου"
 
 #. i18n: ectx: Menu (session)
 #: krdcui.rc:8
@@ -501,249 +1243,258 @@ msgstr ""
 msgid "URLs to connect after startup"
 msgstr "URL για σύνδεση μετά την έναρξη"
 
-#: mainwindow.cpp:106
+#: mainwindow.cpp:111
 #, kde-format
 msgid "KDE Remote Desktop Client started"
 msgstr "Ο πελάτης απομακρυσμένης επιφάνειας του KDE ξεκίνησε"
 
-#: mainwindow.cpp:111 mainwindow.cpp:128 mainwindow.cpp:1146
-#: mainwindow.cpp:1241
+#: mainwindow.cpp:116 mainwindow.cpp:133 mainwindow.cpp:1427
+#: mainwindow.cpp:1524
 #, kde-format
 msgid "New Connection"
 msgstr "Νέα σύνδεση"
 
-#: mainwindow.cpp:134
+#: mainwindow.cpp:141
 #, kde-format
 msgid "Copy Screenshot to Clipboard"
 msgstr "Αντιγραφή στιγμιότυπου οθόνης στο πρόχειρο"
 
-#: mainwindow.cpp:135
+#: mainwindow.cpp:142
 #, kde-format
 msgid "Screenshot"
 msgstr "Στιγμιότυπο οθόνης"
 
-#: mainwindow.cpp:141 mainwindow.cpp:519
+#: mainwindow.cpp:148 mainwindow.cpp:680
 #, kde-format
 msgid "Switch to Full Screen Mode"
 msgstr "Εναλλαγή σε πλήρη οθόνη"
 
-#: mainwindow.cpp:142 mainwindow.cpp:520
+#: mainwindow.cpp:149 mainwindow.cpp:681
 #, kde-format
 msgid "Full Screen"
 msgstr "Πλήρης οθόνη"
 
-#: mainwindow.cpp:149
+#: mainwindow.cpp:156
 #, kde-format
 msgid "View Only"
 msgstr "Μόνο προβολή"
 
-#: mainwindow.cpp:155
+#: mainwindow.cpp:162
 #, kde-format
 msgid "Clipboard Sharing"
 msgstr ""
 
-#: mainwindow.cpp:160
+#: mainwindow.cpp:167
 #, kde-format
 msgid "Disconnect"
 msgstr "Αποσύνδεση"
 
-#: mainwindow.cpp:168
+#: mainwindow.cpp:175
 #, kde-format
 msgid "Show Local Cursor"
 msgstr "Εμφάνιση τοπικού δρομέα"
 
-#: mainwindow.cpp:169
+#: mainwindow.cpp:176
 #, kde-format
 msgid "Local Cursor"
 msgstr "Τοπικός δρομέας"
 
-#: mainwindow.cpp:175
+#: mainwindow.cpp:182
 #, kde-format
 msgid "Grab All Possible Keys"
 msgstr "Σύλληψη όλων των δυνατών πλήκτρων"
 
-#: mainwindow.cpp:176
+#: mainwindow.cpp:183
 #, kde-format
 msgid "Grab Keys"
 msgstr "Κλειδιά σύλληψης"
 
-#: mainwindow.cpp:182
+#: mainwindow.cpp:189
 #, kde-format
 msgid "Scale Remote Screen to Fit Window Size"
 msgstr "Κλιμάκωση απομακρυσμένης οθόνης για προσαρμογή στο παράθυρο"
 
-#: mainwindow.cpp:183
+#: mainwindow.cpp:190
 #, kde-format
 msgid "Scale"
 msgstr "Κλιμάκωση"
 
-#: mainwindow.cpp:186
+#: mainwindow.cpp:193
 #, kde-format
 msgid "Scaling Factor"
 msgstr "Παράγοντας κλιμάκωσης"
 
-#: mainwindow.cpp:197
+#: mainwindow.cpp:204
 #, kde-format
 msgid "Bookmarks"
 msgstr "Σελιδοδείκτες"
 
-#: mainwindow.cpp:265
+#: mainwindow.cpp:297
 #, kde-format
-msgid "Unable to load connection data from the provided file."
+msgid ""
+"Unable to load connection data from “%1”.\n"
+"The file may be damaged, or it is in a format KRDC does not support."
 msgstr ""
 
-#: mainwindow.cpp:265
+#: mainwindow.cpp:298
 #, kde-format
 msgid "Load failed"
 msgstr ""
 
-#: mainwindow.cpp:271
+#: mainwindow.cpp:305
 #, kde-format
 msgid ""
-"The entered address does not have the required form.\n"
-" Syntax: [username@]host[:port]"
+"“%1” is not a valid address.\n"
+"\n"
+"Use the form [username@]host[:port], for example: user@192.168.1.10:5900"
 msgstr ""
-"Η διεύθυνση που έχει εισαχθεί δεν έχει την απαιτούμενη μορφή.\n"
-"Σύνταξη: [όνομαχρήστη@]υπολογιστής[:θύρα]"
 
-#: mainwindow.cpp:271
+#: mainwindow.cpp:307
 #, kde-format
 msgid "Malformed URL"
 msgstr "Κακοδιατυπωμένο URL"
 
-#: mainwindow.cpp:292
+#: mainwindow.cpp:337
 #, kde-format
-msgid "The entered address cannot be handled."
+msgid ""
+"No installed plugin can handle the “%1” protocol.\n"
+"Supported protocols: %2"
 msgstr ""
-"Η διεύθυνση που έχει εισαχθεί δεν μπορεί να γίνει αντικείμενο χειρισμού."
 
-#: mainwindow.cpp:427
+#: mainwindow.cpp:562
 #, kde-format
 msgid "Connecting to %1"
 msgstr "Γίνεται σύνδεση με %1"
 
-#: mainwindow.cpp:431
+#: mainwindow.cpp:566
 #, kde-format
 msgid "Authenticating at %1"
 msgstr "Ταυτοποίηση με %1"
 
-#: mainwindow.cpp:435
+#: mainwindow.cpp:570
 #, kde-format
 msgid "Preparing connection to %1"
 msgstr "Προετοιμασία σύνδεσης με %1"
 
-#: mainwindow.cpp:439
+#: mainwindow.cpp:574
 #, kde-format
 msgid "Connected to %1"
 msgstr "Συνδέθηκε με %1"
 
-#: mainwindow.cpp:563
+#: mainwindow.cpp:727
 #, kde-format
 msgid "Switch to Window Mode"
 msgstr "Εναλλαγή σε λειτουργία παραθύρου"
 
-#: mainwindow.cpp:564
+#: mainwindow.cpp:728
 #, kde-format
 msgid "Window Mode"
 msgstr "Λειτουργία παραθύρου"
 
-#: mainwindow.cpp:717
+#: mainwindow.cpp:957
+#, fuzzy, kde-format
+#| msgid "The entered address cannot be handled."
+msgid "The entered address cannot be handled by this connection type."
+msgstr ""
+"Η διεύθυνση που έχει εισαχθεί δεν μπορεί να γίνει αντικείμενο χειρισμού."
+
+#: mainwindow.cpp:992
 #, kde-format
 msgid "Connect"
 msgstr "Σύνδεση"
 
-#: mainwindow.cpp:718
+#: mainwindow.cpp:993
 #, kde-format
 msgid "Rename"
 msgstr "Μετονομασία"
 
-#: mainwindow.cpp:719
+#: mainwindow.cpp:994
 #, kde-format
 msgid "Settings"
 msgstr "Ρυθμίσεις"
 
-#: mainwindow.cpp:720
+#: mainwindow.cpp:995
 #, kde-format
 msgid "Delete"
 msgstr "Διαγραφή"
 
-#: mainwindow.cpp:723 remotedesktopsmodel.cpp:108
+#: mainwindow.cpp:998 remotedesktopsmodel.cpp:108
 #, kde-format
 msgctxt "Where each displayed link comes from"
 msgid "Bookmarks"
 msgstr "Σελιδοδείκτες"
 
-#: mainwindow.cpp:723 remotedesktopsmodel.cpp:110
+#: mainwindow.cpp:998 remotedesktopsmodel.cpp:110
 #, kde-format
 msgctxt "Where each displayed link comes from"
 msgid "History"
 msgstr "Ιστορικό"
 
-#: mainwindow.cpp:735
+#: mainwindow.cpp:1010
 #, kde-format
 msgid "Rename %1"
 msgstr "Μετονομασία %1"
 
-#: mainwindow.cpp:735
+#: mainwindow.cpp:1010
 #, kde-format
 msgid "Rename %1 to"
 msgstr "Μετονομασία του %1 σε"
 
-#: mainwindow.cpp:742
+#: mainwindow.cpp:1017
 #, kde-format
 msgid "Are you sure you want to delete %1?"
 msgstr "Είστε βέβαιοι ότι επιθυμείτε να διαγράψετε το %1;"
 
-#: mainwindow.cpp:742
+#: mainwindow.cpp:1017
 #, kde-format
 msgid "Delete %1"
 msgstr "Διαγραφή %1"
 
-#: mainwindow.cpp:766
+#: mainwindow.cpp:1041
 #, kde-format
 msgid "Add Bookmark"
 msgstr "Προσθήκη σελιδοδείκτη"
 
-#: mainwindow.cpp:767
+#: mainwindow.cpp:1042
 #, kde-format
 msgid "Close Tab"
 msgstr "Κλείσιμο καρτέλας"
 
-#: mainwindow.cpp:886
+#: mainwindow.cpp:1159
 #, kde-format
 msgid "Minimize Full Screen Window"
 msgstr "Ελαχιστοποίηση παραθύρου πλήρους οθόνης"
 
-#: mainwindow.cpp:903
+#: mainwindow.cpp:1176
 #, kde-format
 msgid "Stick Toolbar"
 msgstr "Κόλλημα γραμμής εργαλείων"
 
-#: mainwindow.cpp:1010
+#: mainwindow.cpp:1295
 #, kde-format
 msgid "Are you sure you want to quit the KDE Remote Desktop Client?"
 msgstr ""
 "Είστε σίγουροι ότι επιθυμείτε το κλείσιμο του πελάτη απομακρυσμένης "
 "επιφάνειας εργασίας του KDE;"
 
-#: mainwindow.cpp:1011
+#: mainwindow.cpp:1296
 #, kde-format
 msgid "Confirm Quit"
 msgstr "Επιβεβαίωση εξόδου"
 
-#: mainwindow.cpp:1169
+#: mainwindow.cpp:1450
 #, kde-format
 msgid "Connect to:"
 msgstr "Σύνδεση σε:"
 
-#: mainwindow.cpp:1173
+#: mainwindow.cpp:1454
 #, kde-format
 msgid "Type here to connect to an address and filter the list."
 msgstr ""
 "Πληκτρολογήστε εδώ για να συνδεθείτε σε μια διεύθυνση και να φιλτράρετε τη "
 "λίστα."
 
-#: mainwindow.cpp:1182
+#: mainwindow.cpp:1465
 #, kde-format
 msgid ""
 "Type an IP or DNS Name here. Clear the line to get a list of connection "
@@ -752,38 +1503,51 @@ msgstr ""
 "Πληκτρολογήστε εδώ μια IP ή ένα όνομα DNS. Καθαρίστε τη γραμμή για να πάρετε "
 "μια λίστα από μεθόδους σύνδεσης."
 
-#: mainwindow.cpp:1185
+#: mainwindow.cpp:1468
 #, kde-format
 msgid "Goto Address"
 msgstr "Μετάβαση στη διεύθυνση"
 
-#: mainwindow.cpp:1277
+#: mainwindow.cpp:1560
 #, kde-format
 msgid "Remote Desktops"
 msgstr "Απομακρυσμένες επιφάνειες"
 
-#: mainwindow.cpp:1306
+#: mainwindow.cpp:1589
 #, kde-format
 msgid "Filter"
 msgstr "Φίλτρο"
 
-#. i18n: ectx: attribute (title), widget (QWidget, mainSettingsTab)
-#: rdp/rdppreferences.ui:21
-#, fuzzy, kde-format
-#| msgctxt "General Config"
-#| msgid "General"
-msgid "General"
-msgstr "Γενικά"
+#: mainwindow.cpp:1642
+#, kde-format
+msgctxt "@label"
+msgid "The remote computer may have shut down or restarted."
+msgstr ""
+
+#: mainwindow.cpp:1646
+#, kde-format
+msgctxt "@title connection error"
+msgid "Closed before the session started"
+msgstr ""
+
+#. i18n: ectx: attribute (title), widget (QWidget, displayTab)
+#. i18n: ectx: property (text), widget (QLabel, displayHeading)
+#: rdp/rdppreferences.ui:33 spice/spicepreferences.ui:48
+#: vnc/vncpreferences.ui:48
+#, kde-format
+msgid "Display"
+msgstr "Εμφάνιση"
 
 #. i18n: ectx: property (text), widget (QLabel, resolutionLabel)
-#: rdp/rdppreferences.ui:27
-#, kde-format
-msgid "Resolution"
+#: rdp/rdppreferences.ui:39 spice/spicepreferences.ui:55
+#, fuzzy, kde-format
+#| msgid "Resolution"
+msgid "Resolution:"
 msgstr "Ανάλυση"
 
 #. i18n: ectx: property (whatsThis), widget (KComboBox, kcfg_Resolution)
 #. i18n: ectx: property (whatsThis), widget (KComboBox, resolutionComboBox)
-#: rdp/rdppreferences.ui:49 vnc/vncpreferences.ui:86
+#: rdp/rdppreferences.ui:76 vnc/vncpreferences.ui:86
 #, kde-format
 msgid ""
 "Here you can specify the resolution of the remote desktop. This resolution "
@@ -794,27 +1558,27 @@ msgstr ""
 "παρουσιάζεται σε εσάς."
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Resolution)
-#: rdp/rdppreferences.ui:56
+#: rdp/rdppreferences.ui:83 spice/spicepreferences.ui:93
 #, fuzzy, kde-format
 #| msgid "Small (800x600)"
 msgid "Small (1280x720)"
 msgstr "Μικρό (640x480)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Resolution)
-#: rdp/rdppreferences.ui:61
+#: rdp/rdppreferences.ui:88 spice/spicepreferences.ui:98
 #, kde-format
 msgid "Medium (1600x900)"
 msgstr ""
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Resolution)
-#: rdp/rdppreferences.ui:66
+#: rdp/rdppreferences.ui:93 spice/spicepreferences.ui:103
 #, fuzzy, kde-format
 #| msgid "Large (1280x1024)"
 msgid "Large (1920x1080)"
 msgstr "Μεγάλο (1280x1024)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Resolution)
-#: rdp/rdppreferences.ui:71
+#: rdp/rdppreferences.ui:98 spice/spicepreferences.ui:108
 #, fuzzy, kde-format
 #| msgid "Current KRDC Size"
 msgid "Current Window Size"
@@ -822,28 +1586,38 @@ msgstr "Τρέχον μέγεθος KRDC"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Resolution)
 #. i18n: ectx: property (text), item, widget (KComboBox, resolutionComboBox)
-#: rdp/rdppreferences.ui:76 vnc/vncpreferences.ui:118
+#: rdp/rdppreferences.ui:103 spice/spicepreferences.ui:113
+#: vnc/vncpreferences.ui:118
 #, kde-format
 msgid "Current Screen Resolution"
 msgstr "Τρέχουσα ανάλυση οθόνης"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Resolution)
 #. i18n: ectx: property (text), item, widget (KComboBox, resolutionComboBox)
-#: rdp/rdppreferences.ui:81 vnc/vncpreferences.ui:123
+#: rdp/rdppreferences.ui:108 spice/spicepreferences.ui:118
+#: vnc/vncpreferences.ui:123
 #, fuzzy, kde-format
 #| msgid "Custom Resolution (...)"
 msgid "Custom Resolution (…)"
 msgstr "Προσαρμοσμένη ανάλυση (...)"
 
+#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Resolution)
+#: rdp/rdppreferences.ui:113
+#, fuzzy, kde-format
+#| msgid "Current Screen Resolution"
+msgid "Use All Screens Resolution"
+msgstr "Τρέχουσα ανάλυση οθόνης"
+
 #. i18n: ectx: property (text), widget (QLabel, widthLabel)
-#: rdp/rdppreferences.ui:94 vnc/vncpreferences.ui:136
+#: rdp/rdppreferences.ui:139 spice/spicepreferences.ui:144
+#: vnc/vncpreferences.ui:149
 #, kde-format
 msgid "&Width:"
 msgstr "&Πλάτος:"
 
 #. i18n: ectx: property (whatsThis), widget (QSpinBox, kcfg_Width)
 #. i18n: ectx: property (whatsThis), widget (QSpinBox, kcfg_ScalingWidth)
-#: rdp/rdppreferences.ui:110 vnc/vncpreferences.ui:152
+#: rdp/rdppreferences.ui:155 vnc/vncpreferences.ui:165
 #, kde-format
 msgid ""
 "This is the width of the remote desktop. You can only change this value "
@@ -854,14 +1628,15 @@ msgstr ""
 "την ανάλυση της επιφάνειας εργασίας."
 
 #. i18n: ectx: property (text), widget (QLabel, heightLabel)
-#: rdp/rdppreferences.ui:126 vnc/vncpreferences.ui:168
+#: rdp/rdppreferences.ui:171 spice/spicepreferences.ui:176
+#: vnc/vncpreferences.ui:181
 #, kde-format
 msgid "H&eight:"
 msgstr "Ύ&ψος:"
 
 #. i18n: ectx: property (whatsThis), widget (QSpinBox, kcfg_Height)
 #. i18n: ectx: property (whatsThis), widget (QSpinBox, kcfg_ScalingHeight)
-#: rdp/rdppreferences.ui:142 vnc/vncpreferences.ui:184
+#: rdp/rdppreferences.ui:187 vnc/vncpreferences.ui:197
 #, kde-format
 msgid ""
 "This is the height of the remote desktop. You can only change this value "
@@ -872,82 +1647,14 @@ msgstr ""
 "την ανάλυση της επιφάνειας εργασίας."
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_ScaleToSize)
-#: rdp/rdppreferences.ui:163
+#. i18n: ectx: property (text), widget (QCheckBox, kcfg_ScaleToWindow)
+#: rdp/rdppreferences.ui:212 spice/spicepreferences.ui:211
 #, kde-format
 msgid "Scale window contents to match resolution"
 msgstr ""
 
-#. i18n: ectx: property (text), widget (QLabel, accelerationLabel)
-#: rdp/rdppreferences.ui:173
-#, kde-format
-msgid "Acceleration:"
-msgstr ""
-
-#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Acceleration)
-#: rdp/rdppreferences.ui:196
-#, kde-format
-msgctxt "Use best acceleration supported by both the server and krdc"
-msgid "Use Best Available"
-msgstr ""
-
-#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Acceleration)
-#: rdp/rdppreferences.ui:201
-#, kde-format
-msgid "Force H.264"
-msgstr ""
-
-#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Acceleration)
-#: rdp/rdppreferences.ui:206
-#, fuzzy, kde-format
-#| msgid "RemoteFX:"
-msgid "Force RemoteFX"
-msgstr "RemoteFX:"
-
-#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Acceleration)
-#: rdp/rdppreferences.ui:211
-#, kde-format
-msgid "Disable All Acceleration"
-msgstr ""
-
-#. i18n: ectx: property (text), widget (QLabel, colorDepthLabel)
-#: rdp/rdppreferences.ui:219
-#, kde-format
-msgid "Color &depth:"
-msgstr "&Βάθος Χρώματος:Βάθος χρώματος:"
-
-#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_ColorDepth)
-#: rdp/rdppreferences.ui:245
-#, kde-format
-msgctxt "Use best color depth supported by both the server and krdc"
-msgid "Use Best Available"
-msgstr ""
-
-#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_ColorDepth)
-#: rdp/rdppreferences.ui:250
-#, kde-format
-msgid "True Color with Alpha (32 Bit)"
-msgstr "Αληθινά χρώματα με Alpha (32 bit)"
-
-#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_ColorDepth)
-#: rdp/rdppreferences.ui:255
-#, kde-format
-msgid "True Color (24 Bit)"
-msgstr "Αληθινά χρώματα (24 Bit)"
-
-#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_ColorDepth)
-#: rdp/rdppreferences.ui:260
-#, kde-format
-msgid "High Color (16 Bit)"
-msgstr "Υψηλή ανάλυση χρώματος (16 Bit)"
-
-#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_ColorDepth)
-#: rdp/rdppreferences.ui:265
-#, kde-format
-msgid "Low Color (8 Bit)"
-msgstr "Χαμηλή ανάλυση χρώματος (8 Bit)"
-
 #. i18n: ectx: property (text), widget (QLabel, desktopScaleFactorLabel)
-#: rdp/rdppreferences.ui:273
+#: rdp/rdppreferences.ui:222
 #, fuzzy, kde-format
 #| msgid "Desktop &resolution:"
 msgid "Desktop scale factor:"
@@ -956,56 +1663,159 @@ msgstr "Ανάλυση Επιφάνεια ε&ργασίας:"
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_DesktopScaleFactor)
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_DeviceScaleFactor)
 #. i18n: ectx: property (text), item, widget (QComboBox, kcfg_GatewayTransportType)
-#: rdp/rdppreferences.ui:295 rdp/rdppreferences.ui:363
-#: rdp/rdppreferences.ui:977
+#: rdp/rdppreferences.ui:256 rdp/rdppreferences.ui:324
+#: rdp/rdppreferences.ui:884
 #, kde-format
 msgid "Auto"
 msgstr ""
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_DesktopScaleFactor)
-#: rdp/rdppreferences.ui:300
+#: rdp/rdppreferences.ui:261
 #, kde-format
 msgid "Do not scale"
 msgstr ""
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_DesktopScaleFactor)
-#: rdp/rdppreferences.ui:305
+#: rdp/rdppreferences.ui:266
 #, kde-format
 msgid "Custom"
 msgstr ""
 
 #. i18n: ectx: property (text), widget (QLabel, deviceScaleFactorLabel)
-#: rdp/rdppreferences.ui:337
+#: rdp/rdppreferences.ui:298
 #, kde-format
 msgid "Device scale factor:"
 msgstr ""
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_DeviceScaleFactor)
-#: rdp/rdppreferences.ui:368
+#: rdp/rdppreferences.ui:329
 #, kde-format
 msgid "100"
 msgstr ""
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_DeviceScaleFactor)
-#: rdp/rdppreferences.ui:373
+#: rdp/rdppreferences.ui:334
 #, kde-format
 msgid "140"
 msgstr ""
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_DeviceScaleFactor)
-#: rdp/rdppreferences.ui:378
+#: rdp/rdppreferences.ui:339
 #, kde-format
 msgid "180"
 msgstr ""
 
+#. i18n: ectx: property (text), widget (QLabel, accelerationLabel)
+#: rdp/rdppreferences.ui:347
+#, kde-format
+msgid "Acceleration:"
+msgstr ""
+
+#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Acceleration)
+#: rdp/rdppreferences.ui:370
+#, kde-format
+msgctxt "Use best acceleration supported by both the server and krdc"
+msgid "Use Best Available"
+msgstr ""
+
+#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Acceleration)
+#: rdp/rdppreferences.ui:375
+#, kde-format
+msgid "Force H.264"
+msgstr ""
+
+#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Acceleration)
+#: rdp/rdppreferences.ui:380
+#, fuzzy, kde-format
+#| msgid "RemoteFX:"
+msgid "Force RemoteFX"
+msgstr "RemoteFX:"
+
+#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Acceleration)
+#: rdp/rdppreferences.ui:385
+#, kde-format
+msgid "Disable All Acceleration"
+msgstr ""
+
+#. i18n: ectx: property (text), widget (QLabel, colorDepthLabel)
+#: rdp/rdppreferences.ui:393
+#, kde-format
+msgid "Color &depth:"
+msgstr "&Βάθος Χρώματος:Βάθος χρώματος:"
+
+#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_ColorDepth)
+#: rdp/rdppreferences.ui:419
+#, kde-format
+msgctxt "Use best color depth supported by both the server and krdc"
+msgid "Use Best Available"
+msgstr ""
+
+#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_ColorDepth)
+#: rdp/rdppreferences.ui:424
+#, kde-format
+msgid "True Color with Alpha (32 Bit)"
+msgstr "Αληθινά χρώματα με Alpha (32 bit)"
+
+#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_ColorDepth)
+#: rdp/rdppreferences.ui:429
+#, kde-format
+msgid "True Color (24 Bit)"
+msgstr "Αληθινά χρώματα (24 Bit)"
+
+#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_ColorDepth)
+#: rdp/rdppreferences.ui:434
+#, kde-format
+msgid "High Color (16 Bit)"
+msgstr "Υψηλή ανάλυση χρώματος (16 Bit)"
+
+#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_ColorDepth)
+#: rdp/rdppreferences.ui:439
+#, kde-format
+msgid "Low Color (8 Bit)"
+msgstr "Χαμηλή ανάλυση χρώματος (8 Bit)"
+
+#. i18n: ectx: attribute (title), widget (QWidget, localResourcesTab)
+#. i18n: ectx: property (text), widget (QLabel, localResourcesHeading)
+#: rdp/rdppreferences.ui:448 spice/spicepreferences.ui:242
+#: vnc/vncpreferences.ui:237
+#, fuzzy, kde-format
+#| msgid "Local Cursor"
+msgid "Local Resources"
+msgstr "Τοπικός δρομέας"
+
+#. i18n: ectx: property (text), widget (QLabel, soundLabel)
+#: rdp/rdppreferences.ui:454
+#, kde-format
+msgctxt "label for soundsettings in preferences dialog"
+msgid "Sound:"
+msgstr "Ήχος:"
+
+#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Sound)
+#: rdp/rdppreferences.ui:480
+#, kde-format
+msgid "On This Computer"
+msgstr "Σε αυτόν τον υπολογιστή"
+
+#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Sound)
+#: rdp/rdppreferences.ui:485
+#, kde-format
+msgid "On Remote Computer"
+msgstr "Στον απομακρυσμένο υπολογιστή"
+
+#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Sound)
+#: rdp/rdppreferences.ui:490
+#, kde-format
+msgid "Disable Sound"
+msgstr "Απενεργοποίηση ήχου"
+
 #. i18n: ectx: property (text), widget (QLabel, layoutLabel)
-#: rdp/rdppreferences.ui:386
+#: rdp/rdppreferences.ui:498
 #, kde-format
 msgid "&Keyboard layout:"
 msgstr "Διάτα&ξη πληκτρολογίου:"
 
 #. i18n: ectx: property (whatsThis), widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:411
+#: rdp/rdppreferences.ui:523
 #, kde-format
 msgid ""
 "Use this to specify your keyboard layout. This layout setting is used to "
@@ -1016,456 +1826,547 @@ msgstr ""
 "πληκτρολογίου σας στο διακομιστή."
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:418
+#: rdp/rdppreferences.ui:530
+#, fuzzy, kde-format
+#| msgid "On This Computer"
+msgid "Same as This Computer"
+msgstr "Σε αυτόν τον υπολογιστή"
+
+#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
+#: rdp/rdppreferences.ui:535
 #, kde-format
 msgid "Arabic (ar)"
 msgstr "Αραβική (ar)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:423
+#: rdp/rdppreferences.ui:540
 #, kde-format
 msgid "Czech (cs)"
 msgstr "Τσεχική (cs)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:428
+#: rdp/rdppreferences.ui:545
 #, kde-format
 msgid "Danish (da)"
 msgstr "Δανέζικη (da)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:433
+#: rdp/rdppreferences.ui:550
 #, kde-format
 msgid "German (de)"
 msgstr "Γερμανική (de)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:438
+#: rdp/rdppreferences.ui:555
 #, kde-format
 msgid "Swiss German (de-ch)"
 msgstr "Γερμανική - Ελβετίας (de-ch)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:443
+#: rdp/rdppreferences.ui:560
 #, kde-format
 msgid "American Dvorak (en-dv)"
 msgstr "Αμερικάνικο Dvorak (en-dv)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:448
+#: rdp/rdppreferences.ui:565
 #, kde-format
 msgid "British English (en-gb)"
 msgstr "Βρετανική - Αγγλικά (en-gb)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:453
+#: rdp/rdppreferences.ui:570
 #, kde-format
 msgid "US English (en-us)"
 msgstr "Αμερικάνικα - Αγγλικά (en-us)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:458
+#: rdp/rdppreferences.ui:575
 #, kde-format
 msgid "Spanish (es)"
 msgstr "Ισπανική (es)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:463
+#: rdp/rdppreferences.ui:580
 #, kde-format
 msgid "Estonian (et)"
 msgstr "Εσθονική (et)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:468
+#: rdp/rdppreferences.ui:585
 #, kde-format
 msgid "Finnish (fi)"
 msgstr "Φινλανδική (fi)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:473
+#: rdp/rdppreferences.ui:590
 #, kde-format
 msgid "Faroese (fo)"
 msgstr "Φαροέζ (fo)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:478
+#: rdp/rdppreferences.ui:595
 #, kde-format
 msgid "French (fr)"
 msgstr "Γαλλική (fr)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:483
+#: rdp/rdppreferences.ui:600
 #, kde-format
 msgid "Belgian (fr-be)"
 msgstr "Βελγική (fr-be)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:488
+#: rdp/rdppreferences.ui:605
 #, kde-format
 msgid "French Canadian (fr-ca)"
 msgstr "Γαλλοκαναδική (fr-ca)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:493
+#: rdp/rdppreferences.ui:610
 #, kde-format
 msgid "Swiss French (fr-ch)"
 msgstr "Γαλλική - Ελβετίας (fr-ch)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:498
+#: rdp/rdppreferences.ui:615
 #, kde-format
 msgid "Hebrew (he)"
 msgstr "Εβραϊκή (he)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:503
+#: rdp/rdppreferences.ui:620
 #, kde-format
 msgid "Croatian (hr)"
 msgstr "Κροατική (hr)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:508
+#: rdp/rdppreferences.ui:625
 #, kde-format
 msgid "Hungarian (hu)"
 msgstr "Ουγγρική (hu)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:513
+#: rdp/rdppreferences.ui:630
 #, kde-format
 msgid "Icelandic (is)"
 msgstr "Ισλανδική (is)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:518
+#: rdp/rdppreferences.ui:635
 #, kde-format
 msgid "Italian (it)"
 msgstr "Ιταλική (it)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:523
+#: rdp/rdppreferences.ui:640
 #, kde-format
 msgid "Japanese (ja)"
 msgstr "Ιαπωνική (ja)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:528
+#: rdp/rdppreferences.ui:645
 #, kde-format
 msgid "Korean (ko)"
 msgstr "Κορεατική (ko)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:533
+#: rdp/rdppreferences.ui:650
 #, kde-format
 msgid "Lithuanian (lt)"
 msgstr "Λιθουανική (It)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:538
+#: rdp/rdppreferences.ui:655
 #, kde-format
 msgid "Latvian (lv)"
 msgstr "Λεττονική (lv)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:543
+#: rdp/rdppreferences.ui:660
 #, kde-format
 msgid "Macedonian (mk)"
 msgstr "Σλαβομακεδονική (mk)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:548
+#: rdp/rdppreferences.ui:665
 #, kde-format
 msgid "Dutch (nl)"
 msgstr "Ολλανδική (nl)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:553
+#: rdp/rdppreferences.ui:670
 #, kde-format
 msgid "Belgian Dutch (nl-be)"
 msgstr "Ολλανδική - Βελγίου (fr-be)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:558
+#: rdp/rdppreferences.ui:675
 #, kde-format
 msgid "Norwegian (no)"
 msgstr "Νορβηγική (no)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:563
+#: rdp/rdppreferences.ui:680
 #, kde-format
 msgid "Polish (pl)"
 msgstr "Πολωνική (pl)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:568
+#: rdp/rdppreferences.ui:685
 #, kde-format
 msgid "Portuguese (pt)"
 msgstr "Πορτογαλική (pt)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:573
+#: rdp/rdppreferences.ui:690
 #, kde-format
 msgid "Brazilian (pt-br)"
 msgstr "Βραζιλιάνικη (pt-br)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:578
+#: rdp/rdppreferences.ui:695
 #, kde-format
 msgid "Russian (ru)"
 msgstr "Ρωσική (ru)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:583
+#: rdp/rdppreferences.ui:700
 #, kde-format
 msgid "Slovenian (sl)"
 msgstr "Σλοβενική (sl)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:588
+#: rdp/rdppreferences.ui:705
 #, kde-format
 msgid "Swedish (sv)"
 msgstr "Σουηδική (sv)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:593
+#: rdp/rdppreferences.ui:710
 #, kde-format
 msgid "Thai (th)"
 msgstr "Ταϊλανδική (th)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:598
+#: rdp/rdppreferences.ui:715
 #, kde-format
 msgid "Turkish (tr)"
 msgstr "Τουρκική (tr)"
 
-#. i18n: ectx: property (text), widget (QLabel, soundLabel)
-#: rdp/rdppreferences.ui:606
-#, kde-format
-msgctxt "label for soundsettings in preferences dialog"
-msgid "Sound:"
-msgstr "Ήχος:"
-
-#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Sound)
-#: rdp/rdppreferences.ui:632
-#, kde-format
-msgid "On This Computer"
-msgstr "Σε αυτόν τον υπολογιστή"
-
-#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Sound)
-#: rdp/rdppreferences.ui:637
-#, kde-format
-msgid "On Remote Computer"
-msgstr "Στον απομακρυσμένο υπολογιστή"
-
-#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Sound)
-#: rdp/rdppreferences.ui:642
-#, kde-format
-msgid "Disable Sound"
-msgstr "Απενεργοποίηση ήχου"
-
 #. i18n: ectx: property (text), widget (QLabel, shareMediaLabel)
-#: rdp/rdppreferences.ui:650
-#, kde-format
-msgid "Share Media:"
+#: rdp/rdppreferences.ui:723
+#, fuzzy, kde-format
+#| msgid "Share Media:"
+msgid "Shared folder:"
 msgstr "Διαμοιρασμός πολυμέσων:"
 
-#. i18n: ectx: property (text), widget (QLabel, shareSmartcardLabel)
-#: rdp/rdppreferences.ui:676
+#. i18n: ectx: property (toolTip), widget (SharedFolderField, kcfg_ShareMedia)
+#: rdp/rdppreferences.ui:739
 #, kde-format
-msgid "Share Smartcard:"
+msgid "A folder on this computer that the remote computer can read and write."
 msgstr ""
 
-#. i18n: ectx: property (text), widget (QLabel, consoleModeLabel)
-#: rdp/rdppreferences.ui:689
+#. i18n: ectx: property (text), widget (QLabel, shareSmartcardLabel)
+#: rdp/rdppreferences.ui:746
 #, kde-format
-msgid "Alternate Session Type:"
+msgctxt "@label:listbox"
+msgid "Shared smartcard:"
 msgstr ""
+
+#. i18n: ectx: attribute (title), widget (QWidget, connectionTab)
+#: rdp/rdppreferences.ui:767
+#, kde-format
+msgid "Connection"
+msgstr "Σύνδεση"
+
+#. i18n: ectx: property (text), widget (QLabel, sessionLabel)
+#: rdp/rdppreferences.ui:773
+#, fuzzy, kde-format
+#| msgid "Sessions"
+msgid "Session:"
+msgstr "Συνεδρίες"
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_ConsoleMode)
-#: rdp/rdppreferences.ui:699
+#: rdp/rdppreferences.ui:780
 #, kde-format
-msgid "Admin (or console) session"
+msgid "Connect to the console (admin) session"
 msgstr ""
 
-#. i18n: ectx: property (text), widget (QLabel, preventSessionLockLabel)
-#: rdp/rdppreferences.ui:706
-#, fuzzy, kde-format
-#| msgid "Session ID"
-msgid "Session lock:"
-msgstr "ID συνεδρίας"
+#. i18n: ectx: property (toolTip), widget (QCheckBox, kcfg_ConsoleMode)
+#: rdp/rdppreferences.ui:783
+#, kde-format
+msgid ""
+"Connect to the session an administrator uses to manage the remote computer, "
+"instead of a new user session."
+msgstr ""
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_PreventSessionLock)
-#: rdp/rdppreferences.ui:716
-#, kde-format
-msgid "Prevent remote session lock"
-msgstr ""
-
-#. i18n: ectx: attribute (title), widget (QWidget, securitySettingsTab)
-#: rdp/rdppreferences.ui:724
-#, kde-format
-msgid "Security"
-msgstr ""
-
-#. i18n: ectx: property (text), widget (QLabel, gSecurityLabel)
-#: rdp/rdppreferences.ui:732
-#, kde-format
-msgid "Security:"
-msgstr ""
-
-#. i18n: ectx: property (text), widget (QCheckBox, kcfg_SecurityNLA)
-#: rdp/rdppreferences.ui:744
+#: rdp/rdppreferences.ui:790
 #, fuzzy, kde-format
-#| msgid "LAN"
-msgid "NLA"
-msgstr "LAN"
+#| msgid "Invitation to view remote desktop"
+msgid "Keep the remote session from locking"
+msgstr "Πρόσκληση σε μια απομακρυσμένη επιφάνεια"
 
-#. i18n: ectx: property (text), widget (QCheckBox, kcfg_SecurityTLS)
-#: rdp/rdppreferences.ui:751
+#. i18n: ectx: property (toolTip), widget (QCheckBox, kcfg_PreventSessionLock)
+#: rdp/rdppreferences.ui:793
 #, kde-format
-msgid "TLS"
+msgid ""
+"Move the remote mouse pointer every few minutes so that the remote computer "
+"does not lock the session while it is idle."
 msgstr ""
 
-#. i18n: ectx: property (text), widget (QCheckBox, kcfg_SecurityRDP)
-#: rdp/rdppreferences.ui:758
+#. i18n: ectx: property (text), widget (QCheckBox, kcfg_UseGateway)
+#: rdp/rdppreferences.ui:819
+#, fuzzy, kde-format
+#| msgid "Connect to a VNC Remote Desktop"
+msgid "Connect through a Remote Desktop Gateway"
+msgstr "Σύνδεση σε μια απομακρυσμένη επιφάνεια VNC"
+
+#. i18n: ectx: property (text), widget (QLabel, gServerLabel)
+#. i18n: ectx: property (text), widget (QLabel, pHostLabel)
+#: rdp/rdppreferences.ui:826 rdp/rdppreferences.ui:912
 #, kde-format
-msgid "RDP"
+msgid "Server:"
+msgstr ""
+
+#. i18n: ectx: property (placeholderText), widget (KLineEdit, kcfg_GatewayServer)
+#. i18n: ectx: property (placeholderText), widget (KLineEdit, kcfg_ProxyHost)
+#: rdp/rdppreferences.ui:833 rdp/rdppreferences.ui:919
+#, kde-format
+msgid "host:port"
+msgstr ""
+
+#. i18n: ectx: property (text), widget (QLabel, gUsernameLabel)
+#. i18n: ectx: property (text), widget (QLabel, pUsernameLabel)
+#: rdp/rdppreferences.ui:840 rdp/rdppreferences.ui:926
+#, fuzzy, kde-format
+#| msgid "User name:"
+msgid "Username:"
+msgstr "Όνομα χρήστη:"
+
+#. i18n: ectx: property (text), widget (QLabel, gPasswordLabel)
+#. i18n: ectx: property (text), widget (QLabel, pPasswordLabel)
+#: rdp/rdppreferences.ui:850 rdp/rdppreferences.ui:936
+#, kde-format
+msgid "Password:"
+msgstr ""
+
+#. i18n: ectx: property (text), widget (QLabel, gDomainLabel)
+#: rdp/rdppreferences.ui:860
+#, kde-format
+msgid "Domain:"
+msgstr ""
+
+#. i18n: ectx: property (text), widget (QLabel, gTransportTypeLabel)
+#: rdp/rdppreferences.ui:870
+#, kde-format
+msgid "Transport type:"
+msgstr ""
+
+#. i18n: ectx: property (text), item, widget (QComboBox, kcfg_GatewayTransportType)
+#. i18n: ectx: property (text), item, widget (QComboBox, kcfg_ProxyProtocol)
+#: rdp/rdppreferences.ui:889 rdp/rdppreferences.ui:960
+#, kde-format
+msgid "HTTP"
+msgstr ""
+
+#. i18n: ectx: property (text), item, widget (QComboBox, kcfg_GatewayTransportType)
+#: rdp/rdppreferences.ui:894
+#, fuzzy, kde-format
+#| msgid "RDP"
+msgid "RPC"
 msgstr "RDP"
 
-#. i18n: ectx: property (text), widget (QCheckBox, kcfg_SecurityEXT)
-#: rdp/rdppreferences.ui:765
-#, kde-format
-msgid "Ext"
-msgstr ""
-
-#. i18n: ectx: property (text), widget (QLabel, TlsSecLevelLabel)
-#: rdp/rdppreferences.ui:774
-#, kde-format
-msgid "TLS security level:"
-msgstr ""
-
-#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_TlsSecLevel)
-#: rdp/rdppreferences.ui:800
-#, kde-format
-msgid "any"
-msgstr ""
-
-#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_TlsSecLevel)
-#: rdp/rdppreferences.ui:805
-#, kde-format
-msgid "80 bit"
-msgstr ""
-
-#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_TlsSecLevel)
-#: rdp/rdppreferences.ui:810
-#, kde-format
-msgid "112 bit"
-msgstr ""
-
-#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_TlsSecLevel)
-#: rdp/rdppreferences.ui:815
-#, kde-format
-msgid "128 bit"
-msgstr ""
-
-#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_TlsSecLevel)
-#: rdp/rdppreferences.ui:820
-#, kde-format
-msgid "192 bit"
-msgstr ""
-
-#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_TlsSecLevel)
-#: rdp/rdppreferences.ui:825
-#, kde-format
-msgid "256 bit"
-msgstr ""
-
-#. i18n: ectx: property (text), widget (QLabel, authPkgListLabel)
-#: rdp/rdppreferences.ui:833
+#. i18n: ectx: property (text), widget (QCheckBox, kcfg_UseProxy)
+#: rdp/rdppreferences.ui:905
 #, fuzzy, kde-format
-#| msgid "Authenticating at %1"
-msgid "Authentication Package List:"
-msgstr "Ταυτοποίηση με %1"
-
-#. i18n: ectx: attribute (title), widget (QWidget, proxySettingsTab)
-#: rdp/rdppreferences.ui:849
-#, kde-format
-msgid "Proxy"
-msgstr ""
+#| msgid "An error has occurred during the connection to the NX server."
+msgid "Connect through a proxy server"
+msgstr "Συνέβη ένα σφάλμα κατά τη σύνδεση με τον εξυπηρετητή NX."
 
 #. i18n: ectx: property (text), widget (QLabel, protocolLabel)
-#: rdp/rdppreferences.ui:857
+#: rdp/rdppreferences.ui:946
 #, fuzzy, kde-format
 #| msgid "Default protocol:"
 msgid "Protocol:"
 msgstr "Προκαθορισμένο πρωτόκολλο:"
 
 #. i18n: ectx: property (text), item, widget (QComboBox, kcfg_ProxyProtocol)
-#. i18n: ectx: property (text), item, widget (QComboBox, kcfg_GatewayTransportType)
-#: rdp/rdppreferences.ui:871 rdp/rdppreferences.ui:982
-#, kde-format
-msgid "HTTP"
-msgstr ""
-
-#. i18n: ectx: property (text), item, widget (QComboBox, kcfg_ProxyProtocol)
-#: rdp/rdppreferences.ui:876
+#: rdp/rdppreferences.ui:965
 #, kde-format
 msgid "SOCKS"
 msgstr ""
 
-#. i18n: ectx: property (text), widget (QLabel, pPasswordLabel)
-#. i18n: ectx: property (text), widget (QLabel, gPasswordLabel)
-#: rdp/rdppreferences.ui:887 rdp/rdppreferences.ui:943
+#. i18n: ectx: attribute (title), widget (QWidget, securityTab)
+#: rdp/rdppreferences.ui:992
 #, kde-format
-msgid "Password:"
+msgid "Security"
 msgstr ""
 
-#. i18n: ectx: property (text), widget (QLabel, pUsernameLabel)
-#. i18n: ectx: property (text), widget (QLabel, gUsernameLabel)
-#: rdp/rdppreferences.ui:897 rdp/rdppreferences.ui:936
+#. i18n: ectx: property (text), widget (QLabel, protocolsLabel)
+#: rdp/rdppreferences.ui:998
 #, fuzzy, kde-format
-#| msgid "User name:"
-msgid "Username:"
-msgstr "Όνομα χρήστη:"
+#| msgid "Default protocol:"
+msgid "Protocols:"
+msgstr "Προκαθορισμένο πρωτόκολλο:"
 
-#. i18n: ectx: property (text), widget (QLabel, pHostLabel)
-#. i18n: ectx: property (text), widget (QLabel, gServerLabel)
-#: rdp/rdppreferences.ui:904 rdp/rdppreferences.ui:929
-#, kde-format
-msgid "Server:"
-msgstr ""
-
-#. i18n: ectx: property (placeholderText), widget (KLineEdit, kcfg_ProxyHost)
-#. i18n: ectx: property (placeholderText), widget (KLineEdit, kcfg_GatewayServer)
-#: rdp/rdppreferences.ui:911 rdp/rdppreferences.ui:950
-#, kde-format
-msgid "host:port"
-msgstr ""
-
-#. i18n: ectx: attribute (title), widget (QWidget, gatewaySettingsTab)
-#: rdp/rdppreferences.ui:921
-#, kde-format
-msgid "Gateway"
-msgstr ""
-
-#. i18n: ectx: property (text), widget (QLabel, gTransportTypeLabel)
-#: rdp/rdppreferences.ui:963
-#, kde-format
-msgid "Transport type:"
-msgstr ""
-
-#. i18n: ectx: property (text), item, widget (QComboBox, kcfg_GatewayTransportType)
-#: rdp/rdppreferences.ui:987
+#. i18n: ectx: property (text), widget (QCheckBox, kcfg_SecurityNLA)
+#: rdp/rdppreferences.ui:1007
 #, fuzzy, kde-format
-#| msgid "RDP"
-msgid "RPC"
+#| msgid "LAN"
+msgid "NLA"
+msgstr "LAN"
+
+#. i18n: ectx: property (toolTip), widget (QCheckBox, kcfg_SecurityNLA)
+#: rdp/rdppreferences.ui:1010
+#, kde-format
+msgid "Network Level Authentication: sign in before the remote session starts."
+msgstr ""
+
+#. i18n: ectx: property (text), widget (QCheckBox, kcfg_SecurityTLS)
+#: rdp/rdppreferences.ui:1017
+#, kde-format
+msgid "TLS"
+msgstr ""
+
+#. i18n: ectx: property (toolTip), widget (QCheckBox, kcfg_SecurityTLS)
+#: rdp/rdppreferences.ui:1020
+#, kde-format
+msgid "TLS encryption, signing in on the login screen of the remote computer."
+msgstr ""
+
+#. i18n: ectx: property (text), widget (QCheckBox, kcfg_SecurityRDP)
+#: rdp/rdppreferences.ui:1027
+#, kde-format
+msgid "RDP"
 msgstr "RDP"
 
-#. i18n: ectx: property (text), widget (QLabel, gDomainLabel)
-#: rdp/rdppreferences.ui:995
+#. i18n: ectx: property (toolTip), widget (QCheckBox, kcfg_SecurityRDP)
+#: rdp/rdppreferences.ui:1030
 #, kde-format
-msgid "Domain:"
+msgid "Standard RDP security, the older encryption built into the protocol."
 msgstr ""
 
-#: rdp/rdpsession.cpp:869
+#. i18n: ectx: property (text), widget (QCheckBox, kcfg_SecurityEXT)
+#: rdp/rdppreferences.ui:1037
+#, kde-format
+msgid "Ext"
+msgstr ""
+
+#. i18n: ectx: property (toolTip), widget (QCheckBox, kcfg_SecurityEXT)
+#: rdp/rdppreferences.ui:1040
+#, kde-format
+msgid ""
+"Extended Network Level Authentication, which also checks that the account "
+"may sign in before the session starts."
+msgstr ""
+
+#. i18n: ectx: property (text), widget (QLabel, TlsSecLevelLabel)
+#: rdp/rdppreferences.ui:1062
+#, kde-format
+msgid "TLS security level:"
+msgstr ""
+
+#. i18n: ectx: property (toolTip), widget (KComboBox, kcfg_TlsSecLevel)
+#: rdp/rdppreferences.ui:1072
+#, kde-format
+msgid ""
+"The weakest TLS encryption to accept. A higher level may refuse to connect "
+"to older servers."
+msgstr ""
+
+#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_TlsSecLevel)
+#: rdp/rdppreferences.ui:1082
+#, kde-format
+msgid "Any"
+msgstr ""
+
+#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_TlsSecLevel)
+#: rdp/rdppreferences.ui:1087
+#, kde-format
+msgid "80 bit"
+msgstr ""
+
+#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_TlsSecLevel)
+#: rdp/rdppreferences.ui:1092
+#, kde-format
+msgid "112 bit"
+msgstr ""
+
+#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_TlsSecLevel)
+#: rdp/rdppreferences.ui:1097
+#, kde-format
+msgid "128 bit"
+msgstr ""
+
+#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_TlsSecLevel)
+#: rdp/rdppreferences.ui:1102
+#, kde-format
+msgid "192 bit"
+msgstr ""
+
+#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_TlsSecLevel)
+#: rdp/rdppreferences.ui:1107
+#, kde-format
+msgid "256 bit"
+msgstr ""
+
+#. i18n: ectx: property (text), widget (QLabel, authPkgListLabel)
+#: rdp/rdppreferences.ui:1115
+#, fuzzy, kde-format
+#| msgid "Authenticating at %1"
+msgid "Authentication packages:"
+msgstr "Ταυτοποίηση με %1"
+
+#. i18n: ectx: property (toolTip), widget (QLabel, authPkgListLabel)
+#. i18n: ectx: property (toolTip), widget (QCheckBox, kcfg_AuthPkgKerberos)
+#. i18n: ectx: property (toolTip), widget (QCheckBox, kcfg_AuthPkgNtlm)
+#. i18n: ectx: property (toolTip), widget (QCheckBox, kcfg_AuthPkgU2u)
+#: rdp/rdppreferences.ui:1118 rdp/rdppreferences.ui:1130
+#: rdp/rdppreferences.ui:1140 rdp/rdppreferences.ui:1150
+#, kde-format
+msgid ""
+"Checked packages may be used during CredSSP/NLA negotiation; unchecked "
+"packages are explicitly forbidden. For Kerberos-only authentication (e.g. "
+"Active Directory Protected Users accounts), uncheck NTLM."
+msgstr ""
+
+#. i18n: ectx: property (text), widget (QCheckBox, kcfg_AuthPkgKerberos)
+#: rdp/rdppreferences.ui:1127
+#, kde-format
+msgid "Kerberos"
+msgstr ""
+
+#. i18n: ectx: property (text), widget (QCheckBox, kcfg_AuthPkgNtlm)
+#: rdp/rdppreferences.ui:1137
+#, kde-format
+msgid "NTLM"
+msgstr ""
+
+#. i18n: ectx: property (text), widget (QCheckBox, kcfg_AuthPkgU2u)
+#: rdp/rdppreferences.ui:1147
+#, kde-format
+msgid "U2U"
+msgstr ""
+
+#. i18n: ectx: property (text), widget (QCheckBox, kcfg_UseDefaultKerberosRealm)
+#: rdp/rdppreferences.ui:1172
+#, kde-format
+msgid "Use the default Kerberos realm for unmapped domains"
+msgstr ""
+
+#. i18n: ectx: property (toolTip), widget (QCheckBox, kcfg_UseDefaultKerberosRealm)
+#: rdp/rdppreferences.ui:1175
+#, kde-format
+msgid ""
+"Enable this for an alternate sign-in suffix that uses the default realm in "
+"your Kerberos configuration. The desktop and gateway login names may be sent "
+"to that realm. Leave this unchecked if the default realm is unrelated to "
+"this connection."
+msgstr ""
+
+#: rdp/rdpsession.cpp:1407
 #, kde-format
 msgctxt "@label"
 msgid ""
@@ -1476,44 +2377,70 @@ msgid ""
 "Fingerprint: %6\n"
 msgstr ""
 
-#: rdp/rdpview.cpp:202
+#: rdp/rdpview.cpp:295
+#, fuzzy, kde-format
+#| msgid "Access to the system requires a password."
+msgctxt "@label"
+msgid "Access to the gateway and this system requires a username and password."
+msgstr "Η πρόσβαση στο σύστημα απαιτεί ένα κωδικό πρόσβασης."
+
+#: rdp/rdpview.cpp:296
 #, fuzzy, kde-format
 #| msgid "Access to the system requires a password."
 msgctxt "@label"
 msgid "Access to this system requires a username and password."
 msgstr "Η πρόσβαση στο σύστημα απαιτεί ένα κωδικό πρόσβασης."
 
-#: rdp/rdpview.cpp:235
+#: rdp/rdpview.cpp:351
+#, fuzzy, kde-format
+#| msgid "Access to the system requires a password."
+msgctxt "@label %1 is a server address"
+msgid "Access to the gateway %1 requires a username and password."
+msgstr "Η πρόσβαση στο σύστημα απαιτεί ένα κωδικό πρόσβασης."
+
+#: rdp/rdpview.cpp:372
+#, kde-format
+msgctxt "@label"
+msgid "The certificate for this gateway is unknown. Do you wish to continue?"
+msgstr ""
+
+#: rdp/rdpview.cpp:373
 #, kde-format
 msgctxt "@label"
 msgid "The certificate for this system is unknown. Do you wish to continue?"
 msgstr ""
 
-#: rdp/rdpview.cpp:236
+#: rdp/rdpview.cpp:374
 #, kde-format
 msgctxt "@title:dialog"
 msgid "Verify Certificate"
 msgstr ""
 
-#: rdp/rdpview.cpp:241 rdp/rdpview.cpp:266
+#: rdp/rdpview.cpp:379 rdp/rdpview.cpp:411
 #, kde-format
 msgctxt "@label"
 msgid "Remember this certificate"
 msgstr ""
 
-#: rdp/rdpview.cpp:260
+#: rdp/rdpview.cpp:404
+#, kde-format
+msgctxt "@label"
+msgid "The certificate for this gateway has changed. Do you wish to continue?"
+msgstr ""
+
+#: rdp/rdpview.cpp:405
 #, kde-format
 msgctxt "@label"
 msgid "The certificate for this system has changed. Do you wish to continue?"
 msgstr ""
 
-#: rdp/rdpview.cpp:261
+#: rdp/rdpview.cpp:406
 #, kde-format
 msgctxt "@title:dialog"
 msgid "Certificate has Changed"
 msgstr ""
 
-#: rdp/rdpview.cpp:264
+#: rdp/rdpview.cpp:409
 #, kde-format
 msgctxt "@label"
 msgid ""
@@ -1523,141 +2450,335 @@ msgid ""
 "%2"
 msgstr ""
 
-#: rdp/rdpview.cpp:296
-#, fuzzy, kde-format
-#| msgid "Connection Failure"
-msgctxt "@title:dialog"
-msgid "Login Failure"
-msgstr "Η σύνδεση απέτυχε"
+#: rdp/rdpview.cpp:459
+#, kde-format
+msgctxt "@label"
+msgid "The credentials for “%1” were not accepted."
+msgstr ""
 
-#: rdp/rdpview.cpp:297
+#: rdp/rdpview.cpp:462
+#, kde-format
+msgctxt "@info"
+msgid "Check the RD Gateway credentials in the host settings."
+msgstr ""
+
+#: rdp/rdpview.cpp:478
+#, kde-format
+msgctxt "@label"
+msgid "This account may not log in remotely."
+msgstr ""
+
+#: rdp/rdpview.cpp:479
+#, kde-format
+msgctxt "@label"
+msgid "“%1” may not log in remotely."
+msgstr ""
+
+#: rdp/rdpview.cpp:481 rdp/rdpview.cpp:574 rdp/rdpview.cpp:582
+#, kde-format
+msgctxt "@title connection error"
+msgid "Access denied"
+msgstr ""
+
+#: rdp/rdpview.cpp:484
+#, kde-format
+msgctxt "@label"
+msgid "The gateway or the remote computer refused this login."
+msgstr ""
+
+#: rdp/rdpview.cpp:490
+#, kde-format
+msgctxt "@info"
+msgid "Check whether the account is locked, disabled or expired."
+msgstr ""
+
+#: rdp/rdpview.cpp:492
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Ask the administrator of the remote computer to add the account to the "
+"Remote Desktop Users group, or log in with a different account."
+msgstr ""
+
+#: rdp/rdpview.cpp:500
+#, kde-format
+msgctxt "@label"
+msgid "The password must be changed before it can be used to log in remotely."
+msgstr ""
+
+#: rdp/rdpview.cpp:501
+#, kde-format
+msgctxt "@title connection error"
+msgid "Password expired"
+msgstr ""
+
+#: rdp/rdpview.cpp:503
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Change the password by logging in locally on the remote computer, or ask its "
+"administrator to reset it."
+msgstr ""
+
+#: rdp/rdpview.cpp:508
+#, kde-format
+msgctxt "@label"
+msgid "The Kerberos domain controller could not be reached."
+msgstr ""
+
+#: rdp/rdpview.cpp:510
+#, kde-format
+msgctxt "@info"
+msgid "Check the domain you entered when logging in."
+msgstr ""
+
+#: rdp/rdpview.cpp:511
+#, kde-format
+msgctxt "@info"
+msgid "Connect to the network or VPN of the domain."
+msgstr ""
+
+#: rdp/rdpview.cpp:516 spice/spiceview.cpp:964 vnc/vncview.cpp:298
+#, kde-format
+msgctxt "@label"
+msgid "No IP address was found for this name."
+msgstr ""
+
+#: rdp/rdpview.cpp:527
+#, kde-format
+msgctxt "@label"
+msgid "The server and KRDC could not agree on a security protocol."
+msgstr ""
+
+#: rdp/rdpview.cpp:530
 #, kde-format
 msgctxt "@label"
 msgid ""
-"Unable to login with the provided credentials. Please double check the user "
-"and password."
+"Logging in to the gateway failed, or the server and KRDC could not agree on "
+"a security protocol."
 msgstr ""
 
-#: rdp/rdpview.cpp:306
+#: rdp/rdpview.cpp:534
 #, kde-format
-msgctxt "@title:dialog"
-msgid "Account Problems"
-msgstr ""
-
-#: rdp/rdpview.cpp:307
-#, kde-format
-msgctxt "@label"
+msgctxt "@info"
 msgid ""
-"The provided account is not allowed to log in to this machine. Please "
-"contact your system administrator."
+"NTLM is turned off for this host. Turn it on in the host settings unless the "
+"domain controller can be reached."
 msgstr ""
 
-#: rdp/rdpview.cpp:312
+#: rdp/rdpview.cpp:537
 #, kde-format
-msgctxt "@title:dialog"
-msgid "Password Problems"
-msgstr ""
-
-#: rdp/rdpview.cpp:313
-#, kde-format
-msgctxt "@label"
+msgctxt "@info"
 msgid ""
-"Unable to login with the provided password. Please contact your system "
-"administrator to change it."
+"Set the TLS security level in the host settings to “Any”. The server may not "
+"support the level selected."
 msgstr ""
 
-#: rdp/rdpview.cpp:319
-#, fuzzy, kde-format
-#| msgid "Connection"
-msgctxt "@title:dialog"
-msgid "Connection Lost"
-msgstr "Σύνδεση"
-
-#: rdp/rdpview.cpp:320
-#, fuzzy, kde-format
-#| msgid "An error has occurred during the connection to the NX server."
-msgctxt "@label"
-msgid "Lost connection to the server."
-msgstr "Συνέβη ένα σφάλμα κατά τη σύνδεση με τον εξυπηρετητή NX."
-
-#: rdp/rdpview.cpp:322
-#, fuzzy, kde-format
-#| msgid "KRDC Konsole Connection"
-msgctxt "@title:dialog"
-msgid "Could not Connect"
-msgstr "Σύνδεση Konsole του KRDC"
-
-#: rdp/rdpview.cpp:323
-#, fuzzy, kde-format
-#| msgid "An error has occurred during the connection to the NX server."
-msgctxt "@label"
-msgid "Could not connect to the server."
-msgstr "Συνέβη ένα σφάλμα κατά τη σύνδεση με τον εξυπηρετητή NX."
-
-#: rdp/rdpview.cpp:328
-#, kde-format
-msgctxt "@title:dialog"
-msgid "Server not Found"
-msgstr "Ο εξυπηρετητής δε βρέθηκε"
-
-#: rdp/rdpview.cpp:329
+#: rdp/rdpview.cpp:541
 #, kde-format
 msgctxt "@label"
-msgid "Could not find the server."
+msgid "The server requires Network Level Authentication (NLA)."
 msgstr ""
 
-#: rdp/rdpview.cpp:332
-#, fuzzy, kde-format
-#| msgid "Connection Failure"
-msgctxt "@title:dialog"
-msgid "Connection Refused"
-msgstr "Η σύνδεση απέτυχε"
-
-#: rdp/rdpview.cpp:333
-#, fuzzy, kde-format
-#| msgid "VNC server closed connection."
-msgctxt "@label"
-msgid "The server refused the connection request."
-msgstr "Ο εξυπηρετητής VNC έκλεισε τη σύνδεση."
-
-#: rdp/rdpview.cpp:343
-#, fuzzy, kde-format
-#| msgid "Connection Failure"
-msgctxt "@title:dialog"
-msgid "Connection Closed"
-msgstr "Η σύνδεση απέτυχε"
-
-#: rdp/rdpview.cpp:348
-#, fuzzy, kde-format
-#| msgid "Connection Failure"
-msgctxt "@title:dialog"
-msgid "Connection Failed"
-msgstr "Η σύνδεση απέτυχε"
-
-#: rdp/rdpview.cpp:349
+#: rdp/rdpview.cpp:542
 #, kde-format
-msgctxt "@label"
-msgid "An unknown error occurred"
+msgctxt "@info"
+msgid "Enable NLA in the security settings for this host."
 msgstr ""
 
-#: rdp/rdpview.cpp:360
+#: rdp/rdpview.cpp:560
 #, kde-format
-msgctxt "@title:dialog"
-msgid "Logon Error"
+msgctxt "@info"
+msgid ""
+"Check the RD Gateway settings for this host. The gateway “%1” may be "
+"unreachable or reject the connection."
 msgstr ""
 
-#: rdp/rdpviewfactory.cpp:26
+#: rdp/rdpview.cpp:567
+#, kde-format
+msgctxt "@label"
+msgid "The remote computer did not finish starting the session in time."
+msgstr ""
+
+#: rdp/rdpview.cpp:568
+#, kde-format
+msgctxt "@info"
+msgid ""
+"The remote computer may still be starting up or be under heavy load. Wait a "
+"minute, then connect again."
+msgstr ""
+
+#: rdp/rdpview.cpp:573
+#, kde-format
+msgctxt "@label"
+msgid "The gateway does not allow this account to connect to “%1”."
+msgstr ""
+
+#: rdp/rdpview.cpp:576
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Try the full name of the computer. The gateway may only know it by that name."
+msgstr ""
+
+#: rdp/rdpview.cpp:577
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Ask the administrator of the gateway to allow this account and computer in "
+"its resource authorization policy."
+msgstr ""
+
+#: rdp/rdpview.cpp:581
+#, kde-format
+msgctxt "@label"
+msgid "The gateway does not allow this device to connect."
+msgstr ""
+
+#: rdp/rdpview.cpp:583
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Ask the administrator of the gateway to check its connection authorization "
+"policy."
+msgstr ""
+
+#: rdp/rdpview.cpp:586
+#, kde-format
+msgctxt "@label"
+msgid "The gateway could not reach “%1”."
+msgstr ""
+
+#: rdp/rdpview.cpp:588
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Make sure the remote computer is running, and that the gateway can reach it "
+"by this name."
+msgstr ""
+
+#: rdp/rdpview.cpp:592
+#, kde-format
+msgctxt "@label"
+msgid "It accepted the connection, then refused to start a session."
+msgstr ""
+
+#: rdp/rdpview.cpp:593
+#, fuzzy, kde-format
+#| msgid "Sessions"
+msgctxt "@title connection error"
+msgid "Session refused"
+msgstr "Συνεδρίες"
+
+#: rdp/rdpview.cpp:597
+#, kde-format
+msgctxt "@label"
+msgid "The server did not accept the options selected for this host."
+msgstr ""
+
+#: rdp/rdpview.cpp:600
+#, kde-format
+msgctxt "@label"
+msgid "An administrator or another program disconnected this session."
+msgstr ""
+
+#: rdp/rdpview.cpp:603
+#, kde-format
+msgctxt "@label"
+msgid "An administrator signed this session out."
+msgstr ""
+
+#: rdp/rdpview.cpp:606
+#, kde-format
+msgctxt "@label"
+msgid "The session was disconnected from the remote computer."
+msgstr ""
+
+#: rdp/rdpview.cpp:613
+#, kde-format
+msgctxt "@label"
+msgid "Disconnected because someone else connected to this session."
+msgstr ""
+
+#: rdp/rdpview.cpp:614
+#, kde-format
+msgctxt "@info"
+msgid "Reconnect to take the session back. This disconnects the other user."
+msgstr ""
+
+#: rdp/rdpview.cpp:617
+#, kde-format
+msgctxt "@label"
+msgid "The session was closed after being idle for too long."
+msgstr ""
+
+#: rdp/rdpview.cpp:618
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Reconnect to continue. The idle time limit is set by the administrator of "
+"the server."
+msgstr ""
+
+#: rdp/rdpview.cpp:632
+#, kde-format
+msgctxt "@label"
+msgid "The remote computer reported a problem while logging in."
+msgstr ""
+
+#: rdp/rdpview.cpp:633
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Check that this user may log in to the remote computer, and that the session "
+"is not busy."
+msgstr ""
+
+#: rdp/rdpview.cpp:1007
+#, kde-format
+msgctxt "@title:window"
+msgid "KRDC – Screen %1"
+msgstr ""
+
+#: rdp/rdpviewfactory.cpp:112
 #, kde-format
 msgid "Connect to a Windows Remote Desktop (RDP)"
 msgstr "Σύνδεση σε μια επιφάνεια εργασίας Windows (RDP)"
 
-#: rdp/rdpviewfactory.cpp:109
+#: rdp/rdpviewfactory.cpp:193
+#, kde-format
+msgctxt "@info %1 is a server address"
+msgid "This file requires a gateway, but its address “%1” is not valid."
+msgstr ""
+
+#: rdp/rdpviewfactory.cpp:194
+#, fuzzy, kde-format
+#| msgid "Invalid authentication key"
+msgctxt "@title:window"
+msgid "Invalid Gateway"
+msgstr "Μη έγκυρο κλειδί ταυτοποίησης"
+
+#: rdp/rdpviewfactory.cpp:203
+#, kde-format
+msgctxt "@info %1 is a server address"
+msgid ""
+"This file connects through the gateway “%1”, which could capture your login "
+"details. Continue only if you trust this file."
+msgstr ""
+
+#: rdp/rdpviewfactory.cpp:206
+#, kde-format
+msgctxt "@title:window"
+msgid "Use Gateway from File?"
+msgstr ""
+
+#: rdp/rdpviewfactory.cpp:280
 #, fuzzy, kde-format
 #| msgid "New RDP Connection..."
 msgid "New RDP Connection…"
 msgstr "Νέα σύνδεση RDP..."
 
-#: rdp/rdpviewfactory.cpp:120
+#: rdp/rdpviewfactory.cpp:291
 #, kde-format
 msgid ""
 "<html>Enter the address here. Port is optional.<br /><i>Example: "
@@ -1665,6 +2786,82 @@ msgid ""
 msgstr ""
 "<html>Εισάγετε εδώ τη διεύθυνση. Η θύρα είναι προαιρετική.<br /"
 "><i>Παράδειγμα: rdpserver:3389 (υπολογιστής:θύρα)</i></html>"
+
+#: rdp/sharedfolderfield.cpp:18
+#, fuzzy, kde-format
+#| msgid "Show start page"
+msgctxt "@item:inlistbox shared folder"
+msgid "Not shared"
+msgstr "Εμφάνιση σελίδας εκκίνησης"
+
+#: rdp/sharedfolderfield.cpp:20
+#, kde-format
+msgctxt "@item:inlistbox shared folder"
+msgid "Removable drives"
+msgstr ""
+
+#: rdp/sharedfolderfield.cpp:22
+#, kde-format
+msgctxt "@info:tooltip"
+msgid ""
+"USB drives and memory cards, including ones plugged in during the session. "
+"Network shares are not included."
+msgstr ""
+
+#: rdp/sharedfolderfield.cpp:33
+#, kde-format
+msgctxt "@item:inlistbox shared folder"
+msgid "Downloads"
+msgstr ""
+
+#: rdp/sharedfolderfield.cpp:34
+#, kde-format
+msgctxt "@item:inlistbox shared folder"
+msgid "Documents"
+msgstr ""
+
+#: rdp/sharedfolderfield.cpp:36
+#, kde-format
+msgctxt "@item:inlistbox shared folder"
+msgid "Other Folder…"
+msgstr ""
+
+#: rdp/sharedfolderfield.cpp:65
+#, kde-format
+msgctxt "@item:inlistbox shared folder, %1 a stored value"
+msgid "%1 (not supported)"
+msgstr ""
+
+#: rdp/sharedfolderfield.cpp:69
+#, kde-format
+msgctxt "@item:inlistbox shared folder, %1 its name, %2 its path"
+msgid "%1 (%2)"
+msgstr ""
+
+#: rdp/sharedfolderfield.cpp:102
+#, kde-format
+msgctxt "@title:window"
+msgid "Choose Shared Folder"
+msgstr ""
+
+#: rdp/smartcardreaderfield.cpp:33
+#, kde-format
+msgctxt "@item:inlistbox smartcard reader, %1 is its saved name"
+msgid "%1 (not detected)"
+msgstr ""
+
+#: rdp/smartcardreaderfield.cpp:50
+#, fuzzy, kde-format
+#| msgid "Show start page"
+msgctxt "@item:inlistbox smartcard reader"
+msgid "Not shared"
+msgstr "Εμφάνιση σελίδας εκκίνησης"
+
+#: rdp/smartcardreaderfield.cpp:51
+#, kde-format
+msgctxt "@item:inlistbox smartcard reader"
+msgid "All readers"
+msgstr ""
 
 #: remotedesktopsmodel.cpp:112
 #, kde-format
@@ -1723,105 +2920,172 @@ msgctxt "Header of the connections list, where this entry comes from"
 msgid "Source"
 msgstr "Πηγή"
 
-#: vnc/vncclientthread.cpp:315
+#. i18n: ectx: property (whatsThis), widget (KComboBox, kcfg_Resolution)
+#: spice/spicepreferences.ui:86
 #, kde-format
-msgid "VNC authentication type is not supported."
-msgstr "Ο τύπος ταυτοποίησης VNC δεν υποστηρίζεται."
-
-#: vnc/vncclientthread.cpp:332
-#, kde-format
-msgid "Server not found."
-msgstr "Ο εξυπηρετητής δε βρέθηκε."
-
-#: vnc/vncclientthread.cpp:349 vnc/vncclientthread.cpp:423
-#, kde-format
-msgid "VNC authentication failed."
-msgstr "Αποτυχία ταυτοποίησης VNC."
-
-#: vnc/vncclientthread.cpp:354
-#, kde-format
-msgid "VNC authentication failed because of too many authentication tries."
+msgid ""
+"The resolution requested from the remote desktop. The guest must have spice-"
+"vdagent running for dynamic resize to work."
 msgstr ""
-"Η ταυτοποίηση VNC απέτυχε επειδή έγιναν πολλές προσπάθειες ταυτοποίησης."
 
-#: vnc/vncclientthread.cpp:358
+#. i18n: ectx: property (whatsThis), widget (QSpinBox, kcfg_Width)
+#: spice/spicepreferences.ui:160
 #, kde-format
-msgid "VNC server closed connection."
+msgid ""
+"Custom desktop width. Only editable when Custom Resolution is selected above."
+msgstr ""
+
+#. i18n: ectx: property (whatsThis), widget (QSpinBox, kcfg_Height)
+#: spice/spicepreferences.ui:192
+#, kde-format
+msgid ""
+"Custom desktop height. Only editable when Custom Resolution is selected "
+"above."
+msgstr ""
+
+#. i18n: ectx: property (text), widget (QCheckBox, kcfg_EnableAudio)
+#: spice/spicepreferences.ui:249
+#, kde-format
+msgid "Enable &audio playback"
+msgstr ""
+
+#. i18n: ectx: property (toolTip), widget (QCheckBox, kcfg_EnableAudio)
+#: spice/spicepreferences.ui:252
+#, kde-format
+msgid "Play audio from the remote host on this machine."
+msgstr ""
+
+#. i18n: ectx: property (text), widget (QLabel, networkHeading)
+#: spice/spicepreferences.ui:295 vnc/vncpreferences.ui:275
+#, kde-format
+msgid "Network"
+msgstr ""
+
+#: spice/spiceview.cpp:90
+#, kde-format
+msgctxt "@label"
+msgid "This connection needs its connection file."
+msgstr ""
+
+#: spice/spiceview.cpp:91
+#, kde-format
+msgctxt "@info"
+msgid "Open a new .vv file for this virtual machine."
+msgstr ""
+
+#: spice/spiceview.cpp:883
+#, kde-format
+msgctxt "@info"
+msgid ""
+"The server rejected the password in the connection file, which may have "
+"expired. Open a new file, or enter the password."
+msgstr ""
+
+#: spice/spiceview.cpp:885
+#, kde-format
+msgid "Authentication is required to connect to <b>%1</b>."
+msgstr ""
+
+#: spice/spiceview.cpp:955
+#, kde-format
+msgctxt "@label"
+msgid "The TLS handshake failed."
+msgstr ""
+
+#: spice/spiceview.cpp:956
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Check whether the server accepts TLS only on a separate port, and that its "
+"certificate is trusted."
+msgstr ""
+
+#: spice/spiceview.cpp:959
+#, fuzzy, kde-format
+#| msgid "VNC server closed connection."
+msgctxt "@label"
+msgid "The server rejected the SPICE connection."
 msgstr "Ο εξυπηρετητής VNC έκλεισε τη σύνδεση."
 
-#: vnc/vncclientthread.cpp:365
+#: spice/spiceview.cpp:960
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Check that this port belongs to a SPICE server with a compatible protocol "
+"version."
+msgstr ""
+
+#: spice/spiceview.cpp:970
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Make sure the virtual machine is running, and its SPICE display listens on "
+"this address."
+msgstr ""
+
+#: spice/spiceviewfactory.cpp:174
+#, kde-format
+msgctxt "@info %1 is a server address"
+msgid ""
+"This file connects through the proxy “%1”, which could intercept the "
+"session. Continue only if you trust this file."
+msgstr ""
+
+#: spice/spiceviewfactory.cpp:176
+#, kde-format
+msgctxt "@title:window"
+msgid "Use Proxy from File?"
+msgstr ""
+
+#: spice/spiceviewfactory.cpp:203
+#, fuzzy, kde-format
+#| msgid "New RDP Connection..."
+msgid "New SPICE Connection…"
+msgstr "Νέα σύνδεση RDP..."
+
+#: spice/spiceviewfactory.cpp:208
+#, fuzzy, kde-format
+#| msgid "Connect to a VNC Remote Desktop"
+msgid "Connect to a SPICE Remote Desktop"
+msgstr "Σύνδεση σε μια απομακρυσμένη επιφάνεια VNC"
+
+#: spice/spiceviewfactory.cpp:214
+#, fuzzy, kde-format
+#| msgid ""
+#| "<html>Enter the address here.<br /><i>Example: nxserver (host)</i></html>"
+msgid ""
+"<html>Enter the address here.<br /><i>Example: spice://myhost:5900</i></html>"
+msgstr ""
+"<html>Εισάγετε εδώ τη διεύθυνση.<br /><i>Παράδειγμα: nxserver (υπολογιστής)</"
+"i></html>"
+
+#: vnc/vncclientthread.cpp:357
 #, kde-format
 msgid "Disconnected: %1."
 msgstr "Αποσυνδέθηκε: %1."
 
-#: vnc/vncclientthread.cpp:570
+#: vnc/vncclientthread.cpp:578
 #, kde-format
 msgid "Reconnecting."
 msgstr "Γίνεται επανασύνδεση."
 
-#: vnc/vncclientthread.cpp:638
+#: vnc/vncclientthread.cpp:678
 #, kde-format
 msgid "Reconnected."
 msgstr "Επανασυνδέθηκε."
 
-#: vnc/vncclientthread.cpp:640
+#: vnc/vncclientthread.cpp:680
 #, kde-format
 msgid "Connected."
 msgstr "Σε σύνδεση."
 
-#. i18n: ectx: property (title), widget (QGroupBox, vncGroupBox)
-#: vnc/vncpreferences.ui:17
+#: vnc/vncclientthread.cpp:785
 #, kde-format
-msgid "Connection"
-msgstr "Σύνδεση"
-
-#. i18n: ectx: property (text), widget (QLabel, connectionLabel)
-#: vnc/vncpreferences.ui:23
-#, kde-format
-msgid "Connection &type:"
-msgstr "&Τύπος σύνδεσης:"
-
-#. i18n: ectx: property (whatsThis), widget (KComboBox, kcfg_Quality)
-#: vnc/vncpreferences.ui:39
-#, kde-format
-msgid ""
-"Use this to specify the performance of your connection. Note that you should "
-"select the speed of the weakest link - even if you have a high speed "
-"connection, it will not help you if the remote computer uses a slow modem. "
-"Choosing a level of quality that is too high on a slow link will cause "
-"slower response times. Choosing a lower quality will increase latencies in "
-"high speed connections and results in lower image quality, especially in "
-"'Low Quality' mode."
-msgstr ""
-"Χρησιμοποιήστε αυτή την επιλογή για να καθορίσετε την απόδοση της σύνδεσή "
-"σας. Σημειώστε ότι θα πρέπει να επιλέξετε την ταχύτητα της πιο αργής "
-"σύνδεσης - ακόμα και αν είστε σε σύνδεση με υψηλή ταχύτητα, δε θα σας "
-"βοηθήσει αν ο απομακρυσμένος υπολογιστής χρησιμοποιεί αργό modem. Η επιλογή "
-"επίπεδου ποιότητας η οποία είναι πολύ υψηλή σε πολύ αργή σύνδεση θα "
-"προκαλέσει πιο αργή καθυστέρηση. Επιλέγοντας χαμηλή ποιότητα θα αυξήσει την "
-"εγρήγορση στις συνδέσεις υψηλής ταχύτητας και θα έχει ως αποτέλεσμα τη "
-"χαμηλότερη ποιότητα εικόνας, ειδικά σε κατάσταση 'Χαμηλή ποιότητα'."
-
-#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Quality)
-#: vnc/vncpreferences.ui:43
-#, kde-format
-msgid "High Quality (LAN, direct connection)"
-msgstr "Υψηλή ποιότητα (LAN, απευθείας σύνδεση)"
-
-#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Quality)
-#: vnc/vncpreferences.ui:48
-#, kde-format
-msgid "Medium Quality (DSL, Cable, fast Internet)"
-msgstr "Μεσαία ποιότητα (DSL, Συνδρομητικό, γρήγορο Διαδίκτυο)"
-
-#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Quality)
-#: vnc/vncpreferences.ui:53
-#, kde-format
-msgid "Low Quality (Modem, ISDN, slow Internet)"
-msgstr "Χαμηλή ποιότητα (Modem, ISDN, αργό Διαδίκτυο)"
+msgid "Server not found."
+msgstr "Ο εξυπηρετητής δε βρέθηκε."
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_Scaling)
-#: vnc/vncpreferences.ui:63
+#: vnc/vncpreferences.ui:55
 #, kde-format
 msgid "Scale to Size:"
 msgstr "Κλιμάκωση σε πλάτος:"
@@ -1857,7 +3121,7 @@ msgid "Very Large (1600x1200)"
 msgstr "Πολύ μεγάλο (1600x1200)"
 
 #. i18n: ectx: property (text), widget (QCheckBox, dont_copy_passwords)
-#: vnc/vncpreferences.ui:211
+#: vnc/vncpreferences.ui:244
 #, kde-format
 msgid "Don't copy passwords from supported password managers to remote hosts"
 msgstr ""
@@ -1865,7 +3129,7 @@ msgstr ""
 "απομακρυσμένους υπολογιστές"
 
 #. i18n: ectx: property (toolTip), widget (QCheckBox, dont_copy_passwords)
-#: vnc/vncpreferences.ui:214
+#: vnc/vncpreferences.ui:247
 #, kde-format
 msgid ""
 "Supported password managers (like KeePassXC) mark copied passwords with an "
@@ -1876,20 +3140,95 @@ msgstr ""
 "κωδικούς που έχουν αντιγραφεί με έναν πρόσθετο τύπο mime\"x-kde-"
 "passwordManagerHint\" ο οποίος χρησιμεύει στο φιλτράρισμα."
 
-#: vnc/vncview.cpp:240
+#. i18n: ectx: property (text), widget (QLabel, connectionLabel)
+#: vnc/vncpreferences.ui:282
+#, kde-format
+msgid "Connection &type:"
+msgstr "&Τύπος σύνδεσης:"
+
+#. i18n: ectx: property (whatsThis), widget (KComboBox, kcfg_Quality)
+#: vnc/vncpreferences.ui:298
+#, kde-format
+msgid ""
+"Use this to specify the performance of your connection. Note that you should "
+"select the speed of the weakest link - even if you have a high speed "
+"connection, it will not help you if the remote computer uses a slow modem. "
+"Choosing a level of quality that is too high on a slow link will cause "
+"slower response times. Choosing a lower quality will increase latencies in "
+"high speed connections and results in lower image quality, especially in "
+"'Low Quality' mode."
+msgstr ""
+"Χρησιμοποιήστε αυτή την επιλογή για να καθορίσετε την απόδοση της σύνδεσή "
+"σας. Σημειώστε ότι θα πρέπει να επιλέξετε την ταχύτητα της πιο αργής "
+"σύνδεσης - ακόμα και αν είστε σε σύνδεση με υψηλή ταχύτητα, δε θα σας "
+"βοηθήσει αν ο απομακρυσμένος υπολογιστής χρησιμοποιεί αργό modem. Η επιλογή "
+"επίπεδου ποιότητας η οποία είναι πολύ υψηλή σε πολύ αργή σύνδεση θα "
+"προκαλέσει πιο αργή καθυστέρηση. Επιλέγοντας χαμηλή ποιότητα θα αυξήσει την "
+"εγρήγορση στις συνδέσεις υψηλής ταχύτητας και θα έχει ως αποτέλεσμα τη "
+"χαμηλότερη ποιότητα εικόνας, ειδικά σε κατάσταση 'Χαμηλή ποιότητα'."
+
+#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Quality)
+#: vnc/vncpreferences.ui:302
+#, kde-format
+msgid "High Quality (LAN, direct connection)"
+msgstr "Υψηλή ποιότητα (LAN, απευθείας σύνδεση)"
+
+#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Quality)
+#: vnc/vncpreferences.ui:307
+#, kde-format
+msgid "Medium Quality (DSL, Cable, fast Internet)"
+msgstr "Μεσαία ποιότητα (DSL, Συνδρομητικό, γρήγορο Διαδίκτυο)"
+
+#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Quality)
+#: vnc/vncpreferences.ui:312
+#, kde-format
+msgid "Low Quality (Modem, ISDN, slow Internet)"
+msgstr "Χαμηλή ποιότητα (Modem, ISDN, αργό Διαδίκτυο)"
+
+#: vnc/vncview.cpp:265
 #, kde-format
 msgid "Access to the system requires a password."
 msgstr "Η πρόσβαση στο σύστημα απαιτεί ένα κωδικό πρόσβασης."
 
-#: vnc/vncview.cpp:240
+#: vnc/vncview.cpp:265
 #, kde-format
 msgid "Authentication failed. Please try again."
 msgstr "Αποτυχία ταυτοποίησης. Παρακαλώ δοκιμάστε ξανά."
 
-#: vnc/vncview.cpp:266
+#: vnc/vncview.cpp:317
 #, kde-format
-msgid "VNC failure"
-msgstr "Αποτυχία VNC"
+msgid "VNC authentication failed because of too many authentication tries."
+msgstr ""
+"Η ταυτοποίηση VNC απέτυχε επειδή έγιναν πολλές προσπάθειες ταυτοποίησης."
+
+#: vnc/vncview.cpp:320
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Wait a few minutes. The server blocks logins for a while after several "
+"failed attempts."
+msgstr ""
+
+#: vnc/vncview.cpp:321
+#, kde-format
+msgctxt "@info"
+msgid "Then connect again and enter the password carefully."
+msgstr ""
+
+#: vnc/vncview.cpp:327
+#, kde-format
+msgctxt "@label"
+msgid ""
+"The server requires an authentication method that KRDC does not support."
+msgstr ""
+
+#: vnc/vncview.cpp:329
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Configure the VNC server to use standard VNC password authentication, or "
+"connect through an SSH tunnel."
+msgstr ""
 
 #: vnc/vncviewfactory.cpp:47
 #, fuzzy, kde-format
@@ -1910,6 +3249,99 @@ msgid ""
 msgstr ""
 "<html>Εισάγετε εδώ τη διεύθυνση.<br /><i>Παράδειγμα: vncserver:1 "
 "(υπολογιστής:θύρα / οθόνη)</i></html>"
+
+#, fuzzy
+#~| msgid "&Keyboard layout:"
+#~ msgid "Keyboard"
+#~ msgstr "Διάτα&ξη πληκτρολογίου:"
+
+#, fuzzy
+#~| msgid "Switch to Full Screen Mode"
+#~ msgid "Only in full screen mode"
+#~ msgstr "Εναλλαγή σε πλήρη οθόνη"
+
+#, fuzzy
+#~| msgid "Host"
+#~ msgid "Host key:"
+#~ msgstr "Υπολογιστής"
+
+#, fuzzy
+#~| msgid "Right"
+#~ msgid "Right Ctrl"
+#~ msgstr "Δεξιά"
+
+#, fuzzy
+#~| msgid "Right"
+#~ msgid "Right Alt"
+#~ msgstr "Δεξιά"
+
+#, fuzzy
+#~| msgid "Right"
+#~ msgid "Right Meta"
+#~ msgstr "Δεξιά"
+
+#, fuzzy
+#~| msgid "None"
+#~ msgctxt "@item:inlistbox no host key"
+#~ msgid "None"
+#~ msgstr "Κανένα"
+
+#, fuzzy
+#~| msgid "Remember password (KWallet)"
+#~ msgid "Remember password"
+#~ msgstr "Απομνημόνευση κωδικού (KWallet)"
+
+#~ msgid "SSH tunnel options"
+#~ msgstr "Επιλογές SSH διαύλου"
+
+#, fuzzy
+#~| msgctxt "General Config"
+#~| msgid "General"
+#~ msgid "General"
+#~ msgstr "Γενικά"
+
+#~ msgid "Resolution"
+#~ msgstr "Ανάλυση"
+
+#, fuzzy
+#~| msgid "Session ID"
+#~ msgid "Session lock:"
+#~ msgstr "ID συνεδρίας"
+
+#~ msgid ""
+#~ "The entered address does not have the required form.\n"
+#~ " Syntax: [username@]host[:port]"
+#~ msgstr ""
+#~ "Η διεύθυνση που έχει εισαχθεί δεν έχει την απαιτούμενη μορφή.\n"
+#~ "Σύνταξη: [όνομαχρήστη@]υπολογιστής[:θύρα]"
+
+#~ msgid "The entered address cannot be handled."
+#~ msgstr ""
+#~ "Η διεύθυνση που έχει εισαχθεί δεν μπορεί να γίνει αντικείμενο χειρισμού."
+
+#, fuzzy
+#~| msgid "Connection Failure"
+#~ msgctxt "@title:dialog"
+#~ msgid "Login Failure"
+#~ msgstr "Η σύνδεση απέτυχε"
+
+#, fuzzy
+#~| msgid "Connection"
+#~ msgctxt "@title:dialog"
+#~ msgid "Connection Lost"
+#~ msgstr "Σύνδεση"
+
+#, fuzzy
+#~| msgid "Connection Failure"
+#~ msgctxt "@title:dialog"
+#~ msgid "Connection Closed"
+#~ msgstr "Η σύνδεση απέτυχε"
+
+#~ msgid "VNC authentication type is not supported."
+#~ msgstr "Ο τύπος ταυτοποίησης VNC δεν υποστηρίζεται."
+
+#~ msgid "VNC failure"
+#~ msgstr "Αποτυχία VNC"
 
 #~ msgctxt ""
 #~ "window title when in full screen mode (for example displayed in tasklist)"
@@ -1936,9 +3368,6 @@ msgstr ""
 
 #~ msgid "PulseAudio"
 #~ msgstr "PulseAudio"
-
-#~ msgid "None"
-#~ msgstr "Κανένα"
 
 #~ msgctxt "label for performance settings in preferences dialog"
 #~ msgid "Performance:"
@@ -2130,17 +3559,11 @@ msgstr ""
 #~ msgid "Available NX Sessions"
 #~ msgstr "Διαθέσιμες συνεδρίες NX"
 
-#~ msgid "Display"
-#~ msgstr "Εμφάνιση"
-
 #~ msgid "Type"
 #~ msgstr "Τύπος"
 
 #~ msgid "Colour Depth"
 #~ msgstr "Βάθος χρώματος"
-
-#~ msgid "Session Name"
-#~ msgstr "Όνομα συνεδρίας"
 
 #~ msgid "&New"
 #~ msgstr "&Νέο"
@@ -2150,9 +3573,6 @@ msgstr ""
 
 #~ msgid "The authentication key is invalid."
 #~ msgstr "Το κλειδί ταυτοποίησης δεν είναι έγκυρο."
-
-#~ msgid "Invalid authentication key"
-#~ msgstr "Μη έγκυρο κλειδί ταυτοποίησης"
 
 #~ msgid "The username or password that you have entered is invalid."
 #~ msgstr "Το όνομα χρήστη ή ο κωδικός που έχετε εισάγει δεν είναι έγκυρα."
@@ -2178,15 +3598,6 @@ msgstr ""
 #~ msgid "New NX Connection..."
 #~ msgstr "Νέα σύνδεση NX..."
 
-#~ msgid "Connect to a NX Remote Desktop"
-#~ msgstr "Σύνδεση σε μια απομακρυσμένη επιφάνεια NX"
-
-#~ msgid ""
-#~ "<html>Enter the address here.<br /><i>Example: nxserver (host)</i></html>"
-#~ msgstr ""
-#~ "<html>Εισάγετε εδώ τη διεύθυνση.<br /><i>Παράδειγμα: nxserver "
-#~ "(υπολογιστής)</i></html>"
-
 #~ msgid ""
 #~ "<h1>KDE Remote Desktop Client</h1><br />Enter or select the address of "
 #~ "the desktop you would like to connect to."
@@ -2194,9 +3605,6 @@ msgstr ""
 #~ "<h1>Εφαρμογή απομακρυσμένης επιφάνειας εργασίας του KDE</h1><br /"
 #~ ">Εισαγάγετε ή επιλέξτε τη διεύθυνση της επιφάνειας εργασίας στην οποία "
 #~ "θέλετε να συνδεθείτε."
-
-#~ msgid "Invitation to view remote desktop"
-#~ msgstr "Πρόσκληση σε μια απομακρυσμένη επιφάνεια"
 
 #~ msgid "%1 wants to share his/her desktop with you"
 #~ msgstr ""
@@ -2262,9 +3670,6 @@ msgstr ""
 #~ msgid "Address Toolbar"
 #~ msgstr "Γραμμή εργαλείων διεύθυνσης"
 
-#~ msgid "Show start page"
-#~ msgstr "Εμφάνιση σελίδας εκκίνησης"
-
 #~ msgid "<h1>Remote Desktop Services Found on Your Local Network:</h1><br />"
 #~ msgstr ""
 #~ "<h1>Βρέθηκαν υπηρεσίες απομακρυσμένης επιφάνειας εργασίας στο τοπικό σας "
@@ -2286,9 +3691,6 @@ msgstr ""
 #~ "<b>Σφάλμα:</b> Δεν ανιχνεύθηκε ενεργός δαίμονας Zeroconf στον υπολογιστή "
 #~ "σας. Παρακαλώ εκκινήστε το Avahi ή το mDNSd αν επιθυμείτε την περιήγηση "
 #~ "υπηρεσιών απομακρυσμένης επιφάνειας εργασίας στο τοπικό σας δίκτυο."
-
-#~ msgid "Show tabs"
-#~ msgstr "Εμφάνιση καρτελών"
 
 #~ msgid ""
 #~ "The start page cannot be closed. If you want to disable it, you can do so "
@@ -2319,9 +3721,6 @@ msgstr ""
 
 #~ msgid "NX Config"
 #~ msgstr "Ρύθμιση NX"
-
-#~ msgid "Host"
-#~ msgstr "Υπολογιστής"
 
 #~ msgid "Description"
 #~ msgstr "Περιγραφή"
