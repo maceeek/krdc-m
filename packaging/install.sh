@@ -45,14 +45,23 @@ mkdir -p "$cache_dir"
 build_dir=$(mktemp -d "$cache_dir/${repositories[-1]}-install.XXXXXXXX")
 trap 'rm -rf -- "$build_dir"' EXIT
 
+# When an installed package was built, in seconds since the epoch.
+build_date() { sed -n '/^%BUILDDATE%$/{n;p}' "/var/lib/pacman/local/$(pacman -Q "$1-git" | tr ' ' -)/desc"; }
+
 # The version of a package ends with the commit it was built from, e.g. 6.8.4.r925.g8e37d43-1.
 is_current() {
     local head version commit
     head=$(git ls-remote "$base_url/$1.git" HEAD) || die "Could not reach $base_url/$1"
     version=$(pacman -Q "$1-git" 2>/dev/null) || return 1
     commit=${version##*.g}
-    [[ "$head" == "${commit%%-*}"* ]]
+    [[ "$head" == "${commit%%-*}"* ]] || return 1
+    # Updates of FreeRDP-M can change its ABI, so rebuild what was built before the installed one.
+    (($(build_date "$1") >= $(build_date "${repositories[0]}")))
 }
+
+updating=
+if pacman -Q krdc >/dev/null 2>&1; then updating=1; fi
+changed=
 
 for repository in "${repositories[@]}"; do
     if is_current "$repository"; then
@@ -60,18 +69,23 @@ for repository in "${repositories[@]}"; do
         continue
     fi
     printf '==> Building and installing %s\n' "$repository"
-    printf '    If pacman asks whether to remove %s, answer yes, the default is no.\n' "${repository%-m}"
+    printf '    If pacman asks whether to remove %s, answer y, the default is no.\n' "${repository%-m}"
     git clone --quiet --depth 1 "$base_url/$repository.git" "$build_dir/$repository"
-    (cd "$build_dir/$repository/packaging/archlinux" && makepkg -si <&3)
+    (cd "$build_dir/$repository/packaging/archlinux" && makepkg -sif <&3) ||
+        die "$repository was not installed, see the messages above."
+    changed=1
 done
 
-cat <<'EOF'
+cat <<EOF
 
-KRDC-M, the remote desktop client, is installed. Start KRDC from the application
-menu, or restart it if it was running.
-
-AV1 needs a server that supports it, such as KRdp-M (https://github.com/maceeek/krdp-m).
+==> $name is ready
+This is the client: it connects this computer to others.
+Start KRDC from the application menu.
+AV1 needs a server that supports it, e.g. $base_url/krdp-m
 Other servers use H.264 or RemoteFX. VNC needs the optional package libvncserver.
 EOF
+if [[ $updating && $changed ]]; then
+    printf '\nIf KRDC is running, it is still the previous version. Restart it.\n'
+fi
 }
 main "$@"

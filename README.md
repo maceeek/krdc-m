@@ -56,11 +56,18 @@ vsync measurement; a static desktop does not produce 60 paints per second.
 curl -fsSL https://raw.githubusercontent.com/maceeek/krdc-m/main/packaging/install.sh | bash
 ```
 
-This installs KRDC-M, the client, and the FreeRDP-M library it needs, by building
-both from source. It replaces the `krdc` and `freerdp` packages: pacman asks about
-each of them, answer yes. Run it again to update.
+This installs KRDC-M, the **client**, for the computer you want to connect from.
+The server is [KRdp-M](https://github.com/maceeek/krdp-m). The script also
+installs [FreeRDP-M](https://github.com/maceeek/freerdp-m), which KRDC-M needs.
+Both are built from their `main` branch with their PKGBUILDs.
+pacman asks before it replaces the `freerdp` and `krdc` packages, answer `y`.
 
-To install it manually, build the package from a clone of this repository:
+Run the same command again to update, it skips what is up to date. After an
+update, restart KRDC if it is running.
+
+### Manually
+
+In a clone of this repository:
 
 ```sh
 cd packaging/archlinux
