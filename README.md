@@ -1,6 +1,6 @@
 # KRDC-M
 
-KRDC-M is a remote desktop client for RDP and VNC, a fork of
+KRDC-M is a remote desktop client for RDP, VNC and SPICE, a fork of
 [KRDC](https://invent.kde.org/network/krdc) from KDE. It runs on the computer
 you connect from; the matching server is
 [KRdp-M](https://github.com/maceeek/krdp-m).
@@ -33,19 +33,24 @@ Other ways to install: [docs/installation.md](docs/installation.md).
 ## Usage
 
 1. Start KRDC from the application menu, or run `krdc`.
-2. Choose `rdp` or `vnc`, type the address of the computer and press Enter.
+2. Choose `rdp`, `vnc` or `spice`, type the address of the computer and press
+   Enter.
 3. Check the settings of the connection and confirm them.
 
 AV1 is on by default. It is used when *Acceleration* in the settings of an RDP
 connection is *Use Best Available*. To change the settings later, right-click
 the connection in the list and choose *Settings*.
 
-VNC needs the optional package `libvncserver`.
+To use all monitors of your computer for an RDP session, set *Resolution* to
+*Use All Screens Resolution*, see [Several monitors](docs/monitors.md).
+
+VNC needs the optional package `libvncserver`, SPICE needs `spice-gtk`.
 
 ## Documentation
 
-- [Installation](docs/installation.md): what the installer does, manual installation, VNC, building from source
+- [Installation](docs/installation.md): what the installer does, manual installation, VNC and SPICE, building from source
 - [AV1](docs/av1.md): when it is used and how to check it
+- [Several monitors](docs/monitors.md): a session across all monitors, or one that follows the window
 - [Development](docs/development.md): frame delivery, render statistics, updating from upstream
 - [KRDC handbook](https://docs.kde.org/stable_kf6/en/krdc/krdc/index.html): using KRDC, from KDE
 - [KRdp-M](https://github.com/maceeek/krdp-m): the matching server

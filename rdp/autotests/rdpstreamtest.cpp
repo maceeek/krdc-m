@@ -38,6 +38,37 @@ private Q_SLOTS:
         QCOMPARE(second.pixelColor(63, 47), QColor(Qt::blue));
     }
 
+    void publishesOnlyChanges()
+    {
+        const QRect left(0, 0, 32, 24);
+        const QRect right(32, 0, 32, 24);
+        RdpFrameBuffer frames;
+        QImage working(64, 24, QImage::Format_RGB32);
+        working.fill(Qt::black);
+        frames.publish(working);
+
+        // A paint of the right monitor must not hand over what is being drawn on
+        // the left one.
+        working.fill(Qt::red);
+        frames.publish(working, {{right}});
+        QCOMPARE(frames.snapshot().pixelColor(31, 23), QColor(Qt::black));
+        QCOMPARE(frames.snapshot().pixelColor(32, 0), QColor(Qt::red));
+        frames.publish(working, {{left}});
+        QCOMPARE(frames.snapshot(), working);
+
+        // A view that is painting keeps its frame.
+        const auto painting = frames.snapshot();
+        working.fill(Qt::blue);
+        frames.publish(working, {{left, right}});
+        QCOMPARE(painting.pixelColor(0, 0), QColor(Qt::red));
+        QCOMPARE(frames.snapshot(), working);
+
+        // Parts outside the image are ignored.
+        working.fill(Qt::green);
+        frames.publish(working, {{QRect(-8, -8, 200, 200)}});
+        QCOMPARE(frames.snapshot(), working);
+    }
+
     void timerCancelsOnDestruction()
     {
         std::atomic_bool called = false;

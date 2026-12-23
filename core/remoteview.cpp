@@ -8,18 +8,29 @@
 
 #include "remoteview.h"
 #include "krdc_debug.h"
+#include "settings.h"
+
+#include <KPasswordDialog>
 
 #include <KModifierKeyInfo>
 #include <QApplication>
 #include <QBitmap>
+#include <QCryptographicHash>
 #include <QEvent>
+#include <QImage>
 #include <QKeyEvent>
+#include <QMimeData>
 #include <QMouseEvent>
 #include <QStandardPaths>
+#include <QThread>
 #include <QTimer>
 #include <QWheelEvent>
 
 #include <qt6keychain/keychain.h>
+
+#include <atomic>
+#include <memory>
+#include <utility>
 
 #ifdef HAVE_WAYLAND
 #include "waylandinhibition_p.h"
@@ -27,12 +38,34 @@
 
 #ifdef USE_SSH_TUNNEL
 #include <KLocalizedString>
-#include <KPasswordDialog>
 #endif
 
 #include "hostpreferences.h"
 
+// Tags clipboard data krdc sets with the RemoteView that received it
+static constexpr const char s_clipboardSourceMime[] = "application/x-krdc-source-view";
+
 static const QString KEYCHAIN_SERVICE_NAME = QLatin1String("KRDC");
+
+// Digest of the shareable content of clipboard data, ignoring krdc's tags
+static QByteArray clipboardFingerprint(const QMimeData *data)
+{
+    QCryptographicHash hash(QCryptographicHash::Sha1);
+    if (data->hasText()) {
+        // Line endings differ between platforms; do not let them look like new content
+        hash.addData(data->text().remove(QLatin1Char('\r')).toUtf8());
+    }
+    hash.addData(QByteArrayView("\0html\0", 7));
+    if (data->hasHtml()) {
+        hash.addData(data->html().toUtf8());
+    }
+    hash.addData(QByteArrayView("\0image\0", 8));
+    if (data->hasImage()) {
+        const QImage image = qvariant_cast<QImage>(data->imageData());
+        hash.addData(QByteArrayView(reinterpret_cast<const char *>(image.constBits()), image.sizeInBytes()));
+    }
+    return hash.result();
+}
 
 RemoteView::RemoteView(QWidget *parent)
     : QWidget(parent)
@@ -54,6 +87,9 @@ RemoteView::RemoteView(QWidget *parent)
     installEventFilter(this);
     setMouseTracking(true);
     setFocusPolicy(Qt::StrongFocus);
+
+    static std::atomic<quint64> clipboardSourceCounter{0};
+    m_clipboardSourceId = ++clipboardSourceCounter;
 
     m_clipboard = QApplication::clipboard();
     connect(m_clipboard, &QClipboard::dataChanged, this, &RemoteView::localClipboardChanged);
@@ -81,6 +117,38 @@ RemoteView::~RemoteView()
 RemoteView::RemoteStatus RemoteView::status()
 {
     return m_status;
+}
+
+void RemoteView::reportError(const ConnectionError &error)
+{
+    qCWarning(KRDC) << "Connection error at stage" << ConnectionError::stageName(error.stage) << ":" << error.message << error.details;
+    Q_EMIT connectionError(error);
+}
+
+void RemoteView::setCanceledByUser()
+{
+    m_canceledByUser = true;
+}
+
+bool RemoteView::canceledByUser() const
+{
+    return m_canceledByUser;
+}
+
+ConnectionError::Stage RemoteView::stageForCurrentStatus() const
+{
+    switch (m_status) {
+    case Connected:
+        return ConnectionError::Stage::ConnectionLost;
+    case Authenticating:
+        return ConnectionError::Stage::Authentication;
+    case Preparing:
+        return ConnectionError::Stage::Session;
+    case Connecting:
+        return ConnectionError::Stage::Network;
+    default:
+        return ConnectionError::Stage::Unknown;
+    }
 }
 
 void RemoteView::setStatus(RemoteView::RemoteStatus s)
@@ -184,8 +252,9 @@ bool RemoteView::start()
 
         m_host = QStringLiteral("127.0.0.1");
 
-        connect(m_sshTunnelThread, &SshTunnelThread::listenReady, this, [this, prefs] {
-            if (prefs->walletSupport()) {
+        connect(m_sshTunnelThread, &SshTunnelThread::listenReady, this, [this] {
+            if (m_saveSshPassword) {
+                m_saveSshPassword = false;
                 saveWalletSshPassword();
             }
             m_port = m_sshTunnelThread->tunnelPort();
@@ -280,6 +349,11 @@ void RemoteView::switchFullscreen(bool on)
 #endif
 }
 
+void RemoteView::setFullscreenMinimized(bool minimized)
+{
+    Q_UNUSED(minimized);
+}
+
 void RemoteView::scaleResize(int, int)
 {
 }
@@ -287,6 +361,26 @@ void RemoteView::scaleResize(int, int)
 QUrl RemoteView::url()
 {
     return m_url;
+}
+
+bool RemoteView::passwordStorageEnabled() const
+{
+    return Settings::walletSupport();
+}
+
+void RemoteView::initializePasswordDialog(KPasswordDialog &dialog)
+{
+    dialog.setKeepPassword(passwordStorageEnabled() && hostPreferences()->walletSupport());
+}
+
+bool RemoteView::acceptPasswordDialog(const KPasswordDialog &dialog)
+{
+    // Disabling storage globally must not overwrite the host's preferred default.
+    if (!passwordStorageEnabled()) {
+        return false;
+    }
+    hostPreferences()->setWalletSupport(dialog.keepPassword());
+    return dialog.keepPassword();
 }
 
 QString RemoteView::readWalletPassword(bool fromUserNameOnly)
@@ -306,6 +400,10 @@ void RemoteView::deleteWalletPassword(bool fromUserNameOnly)
 
 QString RemoteView::readWalletPasswordForKey(const QString &key)
 {
+    if (!passwordStorageEnabled()) {
+        return {};
+    }
+
     QKeychain::ReadPasswordJob job(KEYCHAIN_SERVICE_NAME);
     job.setAutoDelete(false);
     job.setKey(key);
@@ -333,28 +431,43 @@ QString RemoteView::readWalletPasswordForKey(const QString &key)
     return QString();
 }
 
-void RemoteView::saveWalletPasswordForKey(const QString &key, const QString &password)
+void RemoteView::saveWalletPasswordForKey(const QString &key, const QString &password, std::function<void()> onSaved)
 {
-    QKeychain::WritePasswordJob job(KEYCHAIN_SERVICE_NAME);
-    job.setAutoDelete(false);
-    job.setKey(key);
-    job.setTextData(password);
-    QEventLoop loop;
-    job.connect(&job, &QKeychain::Job::finished, &loop, &QEventLoop::quit);
-    job.start();
-    loop.exec();
-    switch (job.error()) {
-    case QKeychain::NoError:
-        qCDebug(KRDC) << "Password write OK";
-        break;
-    default:
-        qCDebug(KRDC) << "QtKeychain write error:" << job.errorString();
-        break;
+    if (!passwordStorageEnabled() || password.isEmpty()) {
+        return;
     }
+
+    // Let an authenticated credential finish saving even if its view is closed.
+    // QtKeychain deletes the job after emitting finished().
+    auto *job = new QKeychain::WritePasswordJob(KEYCHAIN_SERVICE_NAME, qApp);
+    job->setKey(key);
+    job->setTextData(password);
+    connect(job, &QKeychain::Job::finished, job, [job]() {
+        if (job->error() == QKeychain::NoError) {
+            qCDebug(KRDC) << "Password write OK";
+        } else {
+            qCDebug(KRDC) << "QtKeychain write error:" << job->errorString();
+        }
+    });
+    if (onSaved) {
+        connect(job, &QKeychain::Job::finished, this, [job, onSaved = std::move(onSaved)]() {
+            if (job->error() == QKeychain::NoError) {
+                onSaved();
+            }
+        });
+    }
+    // Even a backend that finishes immediately must not re-enter the calling handler.
+    QTimer::singleShot(0, job, [job]() {
+        job->start();
+    });
 }
 
 void RemoteView::deleteWalletPasswordForKey(const QString &key)
 {
+    if (!passwordStorageEnabled()) {
+        return;
+    }
+
     QKeychain::DeletePasswordJob job(KEYCHAIN_SERVICE_NAME);
     job.setAutoDelete(false);
     job.setKey(key);
@@ -479,25 +592,68 @@ void RemoteView::localClipboardChanged()
         return;
     }
 
-    if (m_clipboard->ownsClipboard() || m_viewOnly) {
+    if (m_viewOnly) {
         return;
     }
 
     const QMimeData *data = m_clipboard->mimeData(QClipboard::Clipboard);
-    if (data) {
-        handleLocalClipboardChanged(data);
+    if (!data) {
+        return;
     }
+
+    if (m_clipboard->ownsClipboard()) {
+        // Set by krdc: relay data from other views, but never echo our own
+        const QByteArray source = data->data(QLatin1String(s_clipboardSourceMime));
+        if (source.isEmpty() || source.toULongLong() == m_clipboardSourceId) {
+            return;
+        }
+        // Files from another view live on that view's FreeRDP FUSE mount,
+        // whose path is fixed per process, so they cannot be relayed. Clear
+        // our remote clipboard instead of leaving whatever we relayed last,
+        // so a paste there produces nothing rather than stale content.
+        if (data->hasUrls()) {
+            QMimeData empty;
+            empty.setText(QString());
+            handleLocalClipboardChanged(&empty);
+            return;
+        }
+    }
+
+    handleLocalClipboardChanged(data);
 }
 
 void RemoteView::remoteClipboardChanged(QMimeData *data)
 {
-    if (!hostPreferences()->clipboardSharing()) {
+    // Backends may deliver clipboard data from their network thread
+    if (QThread::currentThread() != thread()) {
+        // Own the data in the functor so it is freed if the view is
+        // destroyed before the queued call runs
+        QMetaObject::invokeMethod(
+            this,
+            [this, owned = std::unique_ptr<QMimeData>(data)]() mutable {
+                remoteClipboardChanged(owned.release());
+            },
+            Qt::QueuedConnection);
         return;
     }
 
-    if (m_viewOnly) {
+    if (!hostPreferences()->clipboardSharing() || m_viewOnly) {
+        delete data;
         return;
     }
+
+    // Some servers announce back what the client just sent them. Dropping
+    // data that matches what krdc already holds keeps two sessions from
+    // relaying the same content to each other forever.
+    if (m_clipboard->ownsClipboard()) {
+        const QMimeData *current = m_clipboard->mimeData(QClipboard::Clipboard);
+        if (current && clipboardFingerprint(current) == clipboardFingerprint(data)) {
+            delete data;
+            return;
+        }
+    }
+
+    data->setData(QLatin1String(s_clipboardSourceMime), QByteArray::number(m_clipboardSourceId));
     m_clipboard->setMimeData(data, QClipboard::Clipboard);
 }
 
@@ -554,8 +710,9 @@ void RemoteView::saveWalletSshPassword()
 void RemoteView::sshRequestPassword(SshTunnelThread::PasswordRequestFlags flags)
 {
     qCDebug(KRDC) << "request ssh password";
+    m_saveSshPassword = false;
 
-    if (hostPreferences()->walletSupport() && ((flags & SshTunnelThread::IgnoreWallet) != SshTunnelThread::IgnoreWallet)) {
+    if ((flags & SshTunnelThread::IgnoreWallet) != SshTunnelThread::IgnoreWallet) {
         const QString walletPassword = readWalletSshPassword();
 
         if (!walletPassword.isNull()) {
@@ -564,26 +721,61 @@ void RemoteView::sshRequestPassword(SshTunnelThread::PasswordRequestFlags flags)
         }
     }
 
-    KPasswordDialog dialog(this);
+    KPasswordDialog dialog(this, passwordStorageEnabled() ? KPasswordDialog::ShowKeepPassword : KPasswordDialog::NoFlags);
+    initializePasswordDialog(dialog);
     dialog.setPrompt(i18n("Please enter the SSH password."));
     if (dialog.exec() == KPasswordDialog::Accepted) {
+        m_saveSshPassword = acceptPasswordDialog(dialog);
         m_sshTunnelThread->setPassword(dialog.password(), SshTunnelThread::PasswordFromDialog);
     } else {
         qCDebug(KRDC) << "ssh password dialog not accepted";
         m_sshTunnelThread->userCanceledPasswordRequest();
+        setCanceledByUser();
         // We need to use a single shot because otherwise startQuitting deletes the thread
         // but we're here from a blocked queued connection and thus we deadlock
         QTimer::singleShot(0, this, &RemoteView::startQuitting);
     }
 }
 
-void RemoteView::sshErrorMessage(const QString &message)
+void RemoteView::sshErrorMessage(const QString &message, SshTunnelThread::Failure failure)
 {
-    qCritical(KRDC) << message;
+    qCritical(KRDC) << failure << message;
 
+    HostPreferences *prefs = hostPreferences();
+    const QString sshPort = QString::number(prefs->sshTunnelPort());
+    ConnectionError error =
+        ConnectionError::create(ConnectionError::Stage::SshTunnel, i18nc("@label", "The SSH tunnel on port %1 could not be set up.", sshPort), message);
+    switch (failure) {
+    case SshTunnelThread::Failure::Connect:
+        error.title = i18nc("@title connection error", "SSH server not reachable");
+        error.message = i18nc("@label", "The SSH server did not accept a connection on port %1.", sshPort);
+        error.steps = {
+            i18nc("@info", "Make sure the SSH server is running and listens on port %1.", sshPort),
+            i18nc("@info", "Check the host name, and that the computer is reachable from this network."),
+            i18nc("@info", "Check that no firewall blocks SSH connections."),
+        };
+        break;
+    case SshTunnelThread::Failure::Authentication:
+        error.title = i18nc("@title connection error", "SSH login failed");
+        error.message = prefs->sshTunnelUserName().isEmpty() ? i18nc("@label", "The SSH server did not accept the login.")
+                                                             : i18nc("@label", "The SSH server did not accept the login for “%1”.", prefs->sshTunnelUserName());
+        error.steps = {
+            i18nc("@info", "Check the SSH user name in the host settings, and the password."),
+            i18nc("@info", "If you use key authentication, add the key to your SSH agent with ssh-add, and make sure it is authorized on the server."),
+            i18nc("@info", "If the SSH server does not allow password logins, set up key authentication."),
+        };
+        break;
+    case SshTunnelThread::Failure::LocalSocket:
+        error.message = i18nc("@label", "No free local port could be opened for the tunnel on this computer.");
+        error.steps = {
+            i18nc("@info", "Close other applications that open many network connections, then connect again."),
+        };
+        error.actions = ConnectionError::Retry;
+        break;
+    }
+    // Report first: quitting emits disconnected().
+    reportError(error);
     startQuitting();
-
-    Q_EMIT errorMessage(i18n("SSH Tunnel failure"), message);
 }
 #endif
 

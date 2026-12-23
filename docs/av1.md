@@ -33,7 +33,7 @@ Every other server, e.g. Windows, uses H.264 or RemoteFX as with KRDC.
 | None that decodes AV1 | dav1d, in software |
 
 The GPU generations that decode AV1 are listed in
-[FreeRDP-M](https://github.com/maceeek/freerdp-m#compatibility).
+[FreeRDP-M](https://github.com/maceeek/freerdp-m/blob/main/docs/av1-gpu.md#supported-gpus).
 
 ## Checking which codec is used
 

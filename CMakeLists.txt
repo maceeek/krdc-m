@@ -1,8 +1,8 @@
 cmake_minimum_required(VERSION 3.16)
 
 set (RELEASE_SERVICE_VERSION_MAJOR "26")
-set (RELEASE_SERVICE_VERSION_MINOR "08")
-set (RELEASE_SERVICE_VERSION_MICRO "3")
+set (RELEASE_SERVICE_VERSION_MINOR "12")
+set (RELEASE_SERVICE_VERSION_MICRO "0")
 
 set (RELEASE_SERVICE_VERSION "${RELEASE_SERVICE_VERSION_MAJOR}.${RELEASE_SERVICE_VERSION_MINOR}.${RELEASE_SERVICE_VERSION_MICRO}")
 
@@ -26,13 +26,14 @@ include(KDEClangFormat)
 include(KDEGitCommitHooks)
 include(ECMInstallIcons)
 
-find_package(Qt6 ${QT_MIN_VERSION} CONFIG REQUIRED COMPONENTS Core Gui)
+find_package(Qt6 ${QT_MIN_VERSION} CONFIG REQUIRED COMPONENTS Core Gui Network)
 if (Qt6Gui_VERSION VERSION_GREATER_EQUAL "6.10.0")
-    find_package(Qt6GuiPrivate ${REQUIRED_QT_VERSION} REQUIRED NO_MODULE)
+    find_package(Qt6GuiPrivate ${QT_MIN_VERSION} REQUIRED NO_MODULE)
 endif()
 if (UNIX AND NOT APPLE AND NOT ANDROID)
     find_package(Qt6WaylandClient ${QT_MIN_VERSION} CONFIG)
     set(HAVE_WAYLAND ${Qt6WaylandClient_FOUND})
+    find_package(Qt6DBus ${QT_MIN_VERSION} CONFIG)
 endif()
 
 find_package(Qt6Keychain ${QT_KEYCHAIN_MIN_VERSION} REQUIRED)
@@ -75,7 +76,7 @@ add_definitions(
 )
 ecm_setup_version(${RELEASE_SERVICE_VERSION}
     VARIABLE_PREFIX KRDC
-    SOVERSION 5
+    SOVERSION 6
     VERSION_HEADER krdc_version.h
 )
 
@@ -88,6 +89,8 @@ option(WITH_VNC "Enable VNC support." ON)
 add_feature_info(VNC WITH_VNC "Building with support for the VNC protocol. Disable with -DWITH_VNC=NO")
 option(WITH_RDP "Enable RDP support using FreeRDP" ON)
 add_feature_info(RDP WITH_RDP "Building with support for the RDP protocol. Disable with -DWITH_RDP=NO")
+option(WITH_SPICE "Enable SPICE support." ON)
+add_feature_info(SPICE WITH_SPICE "Building with support for the SPICE protocol. Disable with -DWITH_SPICE=NO")
 
 ecm_set_disabled_deprecation_versions(QT 6.8
      KF 6.12
@@ -132,6 +135,12 @@ if(WITH_RDP)
     find_package(FreeRDP 3 REQUIRED)
     find_package(WinPR 3 REQUIRED)
     find_package(FreeRDP-Client 3 REQUIRED)
+    find_package(KF6Screen "6.0.0")
+    find_package(KF6Solid ${KF_MIN_VERSION})
+    set_package_properties(KF6Solid PROPERTIES
+        PURPOSE "Sharing removable drives with RDP sessions, with FreeRDP 3.16 or later"
+        TYPE OPTIONAL
+    )
 
     MESSAGE(STATUS "Found FreeRDP version ${FreeRDP_VERSION_MAJOR}.${FreeRDP_VERSION_MINOR}.${FreeRDP_VERSION_REVISION}")
 
@@ -178,6 +187,13 @@ int main() { freerdp_av1_context_free(freerdp_av1_context_new(FALSE)); return 0;
     add_subdirectory(rdp)
 endif()
 
+if(WITH_SPICE)
+    find_package(Glib REQUIRED)
+    find_package(Spiceglib REQUIRED)
+    add_subdirectory(spice)
+    set(KRDC_SPICE_MIME_TYPES "x-scheme-handler/spice;application/x-virt-viewer;")
+endif()
+
 add_subdirectory(test)
 
 if(KF6DocTools_FOUND)
@@ -197,6 +213,7 @@ target_sources(krdc PRIVATE
     floatingtoolbar.cpp
     bookmarkmanager.cpp
     connectiondelegate.cpp
+    connectionstatuswidget.cpp
     remotedesktopsmodel.cpp
     systemtrayicon.cpp
     tabbedviewwidget.cpp
@@ -220,6 +237,7 @@ ecm_qt_declare_logging_category(krdc
 )
 
 target_link_libraries(krdc
+    Qt::Network
     KF6::Bookmarks
     KF6::BookmarksWidgets
     KF6::Completion
@@ -250,6 +268,9 @@ ecm_install_icons(
 find_package(SharedMimeInfo)
 if(SharedMimeInfo_FOUND)
     install(FILES org.kde.krdc-mime.xml DESTINATION ${KDE_INSTALL_MIMEDIR})
+    if(WITH_SPICE)
+        install(FILES org.kde.krdc-spice-mime.xml DESTINATION ${KDE_INSTALL_MIMEDIR})
+    endif()
     update_xdg_mimetypes(${KDE_INSTALL_MIMEDIR})
 endif()
 

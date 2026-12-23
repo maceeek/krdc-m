@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kdeorg\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-03-04 00:45+0000\n"
+"POT-Creation-Date: 2026-11-26 03:14+0000\n"
 "PO-Revision-Date: 2024-04-22 16:04\n"
 "Last-Translator: \n"
 "Language-Team: Chinese Simplified\n"
@@ -27,7 +27,7 @@ msgctxt "EMAIL OF TRANSLATORS"
 msgid "Your emails"
 msgstr "kde-china@kde.org, i@guoyunhe.me, tds00@qq.com"
 
-#: bookmarkmanager.cpp:37
+#: bookmarkmanager.cpp:125
 #, kde-format
 msgid "History"
 msgstr "历史"
@@ -204,12 +204,13 @@ msgstr "配置…"
 msgid "Remove"
 msgstr "删除"
 
-#: config/hostpreferenceslist.cpp:99 mainwindow.cpp:292 mainwindow.cpp:698
+#: config/hostpreferenceslist.cpp:99 mainwindow.cpp:338 mainwindow.cpp:957
+#: mainwindow.cpp:973
 #, kde-format
 msgid "Unusable URL"
 msgstr "不可用的 URL"
 
-#: config/hostpreferenceslist.cpp:99 mainwindow.cpp:698
+#: config/hostpreferenceslist.cpp:99 mainwindow.cpp:973
 #, kde-format
 msgid "The selected host cannot be handled."
 msgstr "无法处理选中的主机。"
@@ -230,8 +231,7 @@ msgstr "常规配置"
 msgid "Hosts"
 msgstr "主机"
 
-#: config/preferencesdialog.cpp:28 core/hostpreferences.cpp:213
-#: core/hostpreferences.cpp:217
+#: config/preferencesdialog.cpp:28 core/hostpreferences.cpp:308
 #, kde-format
 msgid "Host Configuration"
 msgstr "主机配置"
@@ -281,21 +281,641 @@ msgid "A year ago"
 msgid_plural "%1 years ago"
 msgstr[0] "%1 年前"
 
-#: core/hostpreferences.cpp:220
+#: connectionstatuswidget.cpp:63
+#, kde-format
+msgctxt "@info:status connection step"
+msgid "Not started"
+msgstr "尚未开始"
+
+#: connectionstatuswidget.cpp:66
+#, kde-format
+msgctxt "@info:status connection step"
+msgid "Done"
+msgstr "完成"
+
+#: connectionstatuswidget.cpp:69
+#, kde-format
+msgctxt "@info:status connection step"
+msgid "Failed"
+msgstr "失败"
+
+#: connectionstatuswidget.cpp:72
+#, kde-format
+msgctxt "@info:status connection step"
+msgid "Information"
+msgstr "信息"
+
+#: connectionstatuswidget.cpp:244
+#, kde-format
+msgctxt "@info"
+msgid "Diagnostic information copied to the clipboard"
+msgstr "诊断信息已复制到剪贴板"
+
+#: connectionstatuswidget.cpp:251
+#, kde-format
+msgctxt "@title"
+msgid "Connecting to %1"
+msgstr "正在连接到 %1"
+
+#: connectionstatuswidget.cpp:252
+#, kde-format
+msgctxt "@info diagnostic timeline"
+msgid "Connecting to %1"
+msgstr "正在连接到 %1"
+
+#: connectionstatuswidget.cpp:268
+#, kde-format
+msgctxt "@action:button"
+msgid "Cancel"
+msgstr "取消"
+
+#: connectionstatuswidget.cpp:329
+#, kde-format
+msgctxt "@info:status connection step"
+msgid "In progress"
+msgstr "进行中"
+
+#: connectionstatuswidget.cpp:405
+#, kde-format
+msgctxt "@info connection step"
+msgid "Looking up the server address"
+msgstr "正在查找服务器地址"
+
+#: connectionstatuswidget.cpp:407
+#, kde-format
+msgctxt "@info connection step"
+msgid "Opening the SSH tunnel"
+msgstr "正在打开 SSH 隧道"
+
+#: connectionstatuswidget.cpp:409
+#, kde-format
+msgctxt "@info connection step"
+msgid "Opening a network connection"
+msgstr "正在打开网络连接"
+
+#: connectionstatuswidget.cpp:411
+#, kde-format
+msgctxt "@info connection step"
+msgid "Securing the connection"
+msgstr "正在确保连接安全"
+
+#: connectionstatuswidget.cpp:413
+#, kde-format
+msgctxt "@info connection step"
+msgid "Logging in"
+msgstr "正在登录"
+
+#: connectionstatuswidget.cpp:415
+#, kde-format
+msgctxt "@info connection step"
+msgid "Starting the remote session"
+msgstr "正在启动远程会话"
+
+#: connectionstatuswidget.cpp:417
+#, kde-format
+msgctxt "@info connection step"
+msgid "Reconnecting"
+msgstr "正在重新连接"
+
+#: connectionstatuswidget.cpp:427
+#, kde-format
+msgctxt "@info connection step"
+msgid "Server address resolved"
+msgstr "服务器地址已解析"
+
+#: connectionstatuswidget.cpp:429
+#, kde-format
+msgctxt "@info connection step"
+msgid "SSH tunnel established"
+msgstr "SSH 隧道已建立"
+
+#: connectionstatuswidget.cpp:431
+#, kde-format
+msgctxt "@info connection step"
+msgid "Network connection established"
+msgstr "已建立网络连接"
+
+#: connectionstatuswidget.cpp:433
+#, kde-format
+msgctxt "@info connection step"
+msgid "Connection secured"
+msgstr "连接安全"
+
+#: connectionstatuswidget.cpp:436
+#, kde-format
+msgctxt "@info connection step"
+msgid "Access granted"
+msgstr "已被授予访问权限"
+
+#: connectionstatuswidget.cpp:438
+#, kde-format
+msgctxt "@info connection step"
+msgid "Remote session started"
+msgstr "远程会话已启动"
+
+#: connectionstatuswidget.cpp:448
+#, kde-format
+msgctxt "@info"
+msgid "Resolved to %1."
+msgstr "已解析到 %1。"
+
+#: connectionstatuswidget.cpp:460
+#, kde-format
+msgctxt "@info diagnostic timeline"
+msgid "Local address lookup failed: %1"
+msgstr "本地地址查找失败：%1"
+
+#: connectionstatuswidget.cpp:468
+#, kde-format
+msgctxt "@info diagnostic timeline"
+msgid "%1 resolved to %2"
+msgstr "%1 已解析到 %2"
+
+#: connectionstatuswidget.cpp:500
+#, kde-format
+msgctxt "@info diagnostic timeline"
+msgid "Connecting to the remote desktop service"
+msgstr "正在连接远程桌面服务"
+
+#: connectionstatuswidget.cpp:507
+#, kde-format
+msgctxt "@info diagnostic timeline"
+msgid "Authenticating"
+msgstr "正在验证身份"
+
+#: connectionstatuswidget.cpp:511
+#, kde-format
+msgctxt "@info diagnostic timeline"
+msgid "Preparing the session"
+msgstr "正在准备会话"
+
+#: connectionstatuswidget.cpp:515
+#, kde-format
+msgctxt "@info diagnostic timeline"
+msgid "Connected"
+msgstr "已连接"
+
+#: connectionstatuswidget.cpp:548
+#, kde-format
+msgctxt "@info diagnostic timeline"
+msgid "Connection dropped, reconnecting: %1"
+msgstr "连接已断开，正在重新连接：%1"
+
+#: connectionstatuswidget.cpp:548
+#, kde-format
+msgctxt "@info diagnostic timeline"
+msgid "Reconnected"
+msgstr "已重新连接"
+
+#: connectionstatuswidget.cpp:561
+#, kde-format
+msgctxt "@info"
+msgid "KRDC keeps trying until the connection is back."
+msgstr "KRDC 会持续尝试，直到连接恢复为止。"
+
+#: connectionstatuswidget.cpp:565
+#, kde-format
+msgctxt "@title"
+msgid "Connection to %1 interrupted"
+msgstr "与 %1 的连接已中断"
+
+#: connectionstatuswidget.cpp:567
+#, kde-format
+msgctxt "@action:button"
+msgid "Disconnect"
+msgstr "断开连接"
+
+#: connectionstatuswidget.cpp:577
+#, kde-format
+msgctxt "@info diagnostic timeline"
+msgid "Failed while: %1"
+msgstr "失败：%1"
+
+#: connectionstatuswidget.cpp:658
+#, kde-format
+msgctxt "@title"
+msgid "Session with %1 ended"
+msgstr "与 %1 的会话已结束"
+
+#: connectionstatuswidget.cpp:660
+#, kde-format
+msgctxt "@title"
+msgid "Connection to %1 lost"
+msgstr "与 %1 的连接已丢失"
+
+#: connectionstatuswidget.cpp:662
+#, kde-format
+msgctxt "@title"
+msgid "Could not connect to %1"
+msgstr "无法连接到 %1"
+
+#: connectionstatuswidget.cpp:668
+#, kde-format
+msgctxt "@action:button"
+msgid "Reconnect"
+msgstr "重新连接"
+
+#: connectionstatuswidget.cpp:668
+#, kde-format
+msgctxt "@action:button"
+msgid "Connect Again"
+msgstr "重新连接"
+
+#: connectionstatuswidget.cpp:673
+#, kde-format
+msgctxt "@action:button"
+msgid "Edit Address"
+msgstr "编辑地址"
+
+#: connectionstatuswidget.cpp:676
+#, kde-format
+msgctxt "@action:button"
+msgid "Edit Host Settings…"
+msgstr "编辑主机设置…"
+
+#: connectionstatuswidget.cpp:678
+#, kde-format
+msgctxt "@action:button"
+msgid "Close Tab"
+msgstr "关闭标签页"
+
+#: connectionstatuswidget.cpp:716
+#, kde-format
+msgctxt "@action:button"
+msgid "Copy diagnostic information"
+msgstr "复制诊断信息"
+
+#: connectionstatuswidget.cpp:721
+#, kde-format
+msgctxt "@action:button"
+msgid "Hide details"
+msgstr "隐藏详情"
+
+#: connectionstatuswidget.cpp:721
+#, kde-format
+msgctxt "@action:button"
+msgid "Show details"
+msgstr "显示详情"
+
+#: core/connectionerror.cpp:15
+#, kde-format
+msgctxt "@info connection stage"
+msgid "Setting up the SSH tunnel"
+msgstr "正在设置 SSH 隧道"
+
+#: core/connectionerror.cpp:17
+#, kde-format
+msgctxt "@info connection stage"
+msgid "Looking up the host name"
+msgstr "正在查找主机名"
+
+#: core/connectionerror.cpp:19
+#, kde-format
+msgctxt "@info connection stage"
+msgid "Connecting to the server"
+msgstr "正在连接到服务器"
+
+#: core/connectionerror.cpp:21
+#, kde-format
+msgctxt "@info connection stage"
+msgid "Securing the connection"
+msgstr "正在确保连接安全"
+
+#: core/connectionerror.cpp:23
+#, kde-format
+msgctxt "@info connection stage"
+msgid "Logging in"
+msgstr "正在登录"
+
+#: core/connectionerror.cpp:25
+#, kde-format
+msgctxt "@info connection stage"
+msgid "Starting the remote session"
+msgstr "正在启动远程会话"
+
+#: core/connectionerror.cpp:27
+#, kde-format
+msgctxt "@info connection stage"
+msgid "Connection interrupted"
+msgstr "连接已中断"
+
+#: core/connectionerror.cpp:29
+#, kde-format
+msgctxt "@info connection stage"
+msgid "Session ended remotely"
+msgstr "会话已远程结束"
+
+#: core/connectionerror.cpp:33
+#, kde-format
+msgctxt "@info connection stage"
+msgid "Unknown"
+msgstr "未知"
+
+#: core/connectionerror.cpp:45
+#, kde-format
+msgctxt "@title connection error"
+msgid "SSH tunnel failed"
+msgstr "SSH 隧道失败"
+
+#: core/connectionerror.cpp:47
+#, kde-format
+msgctxt "@info"
+msgid "Check the SSH tunnel user name and port in the host settings."
+msgstr "请检查主机设置中的 SSH 隧道用户名和端口。"
+
+#: core/connectionerror.cpp:48
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Log in with an SSH client in a terminal to confirm that the server is "
+"reachable and your credentials work."
+msgstr "请使用终端中的 SSH 客户端登录，以确认服务器可访问且您的登录凭据有效。"
+
+#: core/connectionerror.cpp:49
+#, kde-format
+msgctxt "@info"
+msgid ""
+"If you use key authentication, add the key to your SSH agent with ssh-add."
+msgstr "如果使用密钥认证，请使用 ssh-add 将密钥添加到 SSH 代理中。"
+
+#: core/connectionerror.cpp:50
+#, kde-format
+msgctxt "@info"
+msgid "Make sure the SSH server allows port forwarding."
+msgstr "请确保 SSH 服务器允许端口转发。"
+
+#: core/connectionerror.cpp:54
+#, kde-format
+msgctxt "@title connection error"
+msgid "Server not found"
+msgstr "找不到服务器"
+
+#: core/connectionerror.cpp:56
+#, kde-format
+msgctxt "@info"
+msgid "Check the spelling of the address."
+msgstr "请检查地址的拼写是否有误。"
+
+#: core/connectionerror.cpp:57
+#, kde-format
+msgctxt "@info"
+msgid "Connect to the network or VPN the computer is on."
+msgstr "连接计算机所在的网络或 VPN。"
+
+#: core/connectionerror.cpp:58
+#, kde-format
+msgctxt "@info"
+msgid "Try the IP address of the computer instead of its name."
+msgstr "尝试使用计算机的 IP 地址，而不是主机名。"
+
+#: core/connectionerror.cpp:63
+#, kde-format
+msgctxt "@title connection error"
+msgid "Server not reachable"
+msgstr "服务器无法访问"
+
+#: core/connectionerror.cpp:65 core/connectionerror.cpp:145
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Make sure the remote computer is turned on, awake and connected to the "
+"network."
+msgstr "请确保远程计算机已开机、处于唤醒状态并已连接到网络。"
+
+#: core/connectionerror.cpp:66 core/connectionerror.cpp:135
+#, kde-format
+msgctxt "@info"
+msgid "Check that remote desktop sharing is enabled on the remote computer."
+msgstr "请检查远程计算机上是否已启用远程桌面共享。"
+
+#: core/connectionerror.cpp:67 core/connectionerror.cpp:136
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Check the port in the address. The defaults are 3389 for RDP and 5900 for "
+"VNC and SPICE."
+msgstr ""
+"请检查地址中的端口。默认情况下，RDP 使用 3389 端口，VNC 和 SPICE 使用 5900 端"
+"口。"
+
+#: core/connectionerror.cpp:68 core/connectionerror.cpp:146
+#, kde-format
+msgctxt "@info"
+msgid "Check that no firewall blocks the connection."
+msgstr "检查是否有防火墙阻止了连接。"
+
+#: core/connectionerror.cpp:73
+#, kde-format
+msgctxt "@title connection error"
+msgid "Secure connection failed"
+msgstr "安全连接失败"
+
+#: core/connectionerror.cpp:75
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Review the security settings for this host, or reset them to their defaults."
+msgstr "请检查此主机的安全设置，或将其重置为默认值。"
+
+#: core/connectionerror.cpp:76
+#, kde-format
+msgctxt "@info"
+msgid ""
+"If the server certificate changed unexpectedly, confirm the change with the "
+"server administrator before accepting it."
+msgstr "如果服务器证书意外更改，请在接受之前先与服务器管理员确认该变更。"
+
+#: core/connectionerror.cpp:80
+#, kde-format
+msgctxt "@title connection error"
+msgid "Authentication failed"
+msgstr "身份验证失败"
+
+#: core/connectionerror.cpp:82
+#, kde-format
+msgctxt "@info"
+msgid "Check the user name, password and domain, and that Caps Lock is off."
+msgstr "请检查用户名、密码和域名，并确认大写锁定键的开关状态。"
+
+#: core/connectionerror.cpp:83
+#, kde-format
+msgctxt "@info"
+msgid "If you use a saved password, enter it again. It may be out of date."
+msgstr "如果使用的之前保存的密码，请重新输入，该密码可能已过期。"
+
+#: core/connectionerror.cpp:84
+#, kde-format
+msgctxt "@info"
+msgid ""
+"If the account is locked or expired, contact the administrator of the remote "
+"computer."
+msgstr "如果账户被锁定或已过期，请联系远程计算机的管理员。"
+
+#: core/connectionerror.cpp:88
+#, kde-format
+msgctxt "@title connection error"
+msgid "Session setup failed"
+msgstr "会话设置失败"
+
+#: core/connectionerror.cpp:90
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Reset advanced options in the host settings, such as graphics acceleration "
+"or color depth, to their defaults."
+msgstr "请将主机设置中的高级选项 (如显卡加速或色彩位深) 重置为默认值。"
+
+#: core/connectionerror.cpp:91
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Ask the administrator of the remote computer whether new sessions are "
+"allowed. The number of users may be limited."
+msgstr "请询问远程计算机的管理员是否允许建立新会话，用户数量可能有限制。"
+
+#: core/connectionerror.cpp:96
+#, kde-format
+msgctxt "@title connection error"
+msgid "Network connection interrupted"
+msgstr "网络连接中断"
+
+#: core/connectionerror.cpp:98
+#, kde-format
+msgctxt "@info"
+msgid "Check your network connection, then reconnect."
+msgstr "请检查您的网络连接，然后重新连接。"
+
+#: core/connectionerror.cpp:99
+#, kde-format
+msgctxt "@info"
+msgid ""
+"If the remote computer restarted or went to sleep, wait until it is back, "
+"then reconnect."
+msgstr "如果远程计算机已重启或进入睡眠状态，请等待其恢复后重新连接。"
+
+#: core/connectionerror.cpp:104
+#, kde-format
+msgctxt "@title connection error"
+msgid "Closed by the server"
+msgstr "服务器关闭了连接"
+
+#: core/connectionerror.cpp:109
+#, kde-format
+msgctxt "@title connection error"
+msgid "Unexpected error"
+msgstr "意外错误"
+
+#: core/connectionerror.cpp:118
+#, kde-format
+msgctxt "@label"
+msgid "It accepted the connection, then closed it before the session started."
+msgstr "服务器接受了连接，但在会话开始前又关闭了连接。"
+
+#: core/connectionerror.cpp:119
+#, kde-format
+msgctxt "@title connection error"
+msgid "Server closed the connection"
+msgstr "服务器关闭了连接"
+
+#: core/connectionerror.cpp:121
+#, kde-format
+msgctxt "@info"
+msgid ""
+"If another viewer is connected, close it. Some servers allow only one at a "
+"time."
+msgstr ""
+"如果还有其他客户端建立了连接，请关闭它。某些服务器一次只允许一个客户端连接。"
+
+#: core/connectionerror.cpp:122
+#, kde-format
+msgctxt "@info"
+msgid "Check that this port belongs to the remote desktop service you expect."
+msgstr "请检查此端口是否属于您想使用的远程桌面服务。"
+
+#: core/connectionerror.cpp:123
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Check the access and security settings of the server, or its log, for why it "
+"closed the connection."
+msgstr "请检查服务器的访问和安全设置，或其日志，以确定它为何关闭了连接。"
+
+#: core/connectionerror.cpp:133
+#, kde-format
+msgctxt "@title connection error"
+msgid "Connection refused"
+msgstr "连接被拒绝"
+
+#: core/connectionerror.cpp:137
+#, kde-format
+msgctxt "@info"
+msgid "Check that no firewall on the remote computer rejects the connection."
+msgstr "请检查远程计算机上的防火墙是否拒绝了该连接。"
+
+#: core/connectionerror.cpp:143
+#, kde-format
+msgctxt "@title connection error"
+msgid "Server not responding"
+msgstr "服务器没有响应"
+
+#: core/connectionerror.cpp:147 core/connectionerror.cpp:156
+#, kde-format
+msgctxt "@info"
+msgid "Check that the address is right."
+msgstr "请检查地址是否正确。"
+
+#: core/connectionerror.cpp:153
+#, kde-format
+msgctxt "@title connection error"
+msgid "No route to the server"
+msgstr "没有可连接到服务器的路由"
+
+#: core/connectionerror.cpp:155
+#, kde-format
+msgctxt "@info"
+msgid "Connect to the network or VPN the remote computer is on."
+msgstr "连接远程计算机所在的网络或 VPN。"
+
+#: core/hostpreferences.cpp:306
+#, kde-format
+msgctxt "@title:window %1 is a host name"
+msgid "Connect to %1"
+msgstr "连接到 %1"
+
+#: core/hostpreferences.cpp:313
 #, kde-format
 msgid ""
 "Note that settings might only apply when you connect next time to this host."
 msgstr "请注意，这些设置需在您下次登录到此主机时才会生效。"
 
-#: core/hostpreferences.cpp:249
+#: core/hostpreferences.cpp:336
+#, kde-format
+msgctxt "@action:button"
+msgid "Connect"
+msgstr "连接"
+
+#: core/hostpreferences.cpp:350
+#, kde-format
+msgctxt "@label:textbox Name of a remote connection"
+msgid "Name:"
+msgstr "名称："
+
+#: core/hostpreferences.cpp:356
+#, kde-format
+msgctxt "@label:textbox URL of a remote connection"
+msgid "URL:"
+msgstr "URL："
+
+#: core/hostpreferences.cpp:398
 #, kde-format
 msgid "Show this dialog again for this host"
 msgstr "为此主机再次显示此对话框"
 
-#: core/hostpreferences.cpp:253
+#: core/hostpreferences.cpp:421
 #, kde-format
-msgid "Remember password"
-msgstr "记住密码"
+msgctxt "@action:button"
+msgid "All Settings…"
+msgstr "所有设置…"
 
 #. i18n: ectx: label, entry (OpenSessions), group (General)
 #: core/krdc.kcfg:16
@@ -303,28 +923,116 @@ msgstr "记住密码"
 msgid "Sessions"
 msgstr "会话"
 
-#: core/remoteview.cpp:568
+#: core/remoteview.cpp:726
 #, kde-format
 msgid "Please enter the SSH password."
 msgstr "请输入 SSH 密码。"
 
-#: core/remoteview.cpp:586
+#: core/remoteview.cpp:747
 #, kde-format
-msgid "SSH Tunnel failure"
-msgstr "SSH 隧道失败"
+msgctxt "@label"
+msgid "The SSH tunnel on port %1 could not be set up."
+msgstr "无法建立端口 %1 上的 SSH 隧道。"
 
-#: core/sshtunnelthread.cpp:99
+#: core/remoteview.cpp:750
+#, kde-format
+msgctxt "@title connection error"
+msgid "SSH server not reachable"
+msgstr "SSH 服务器无法访问"
+
+#: core/remoteview.cpp:751
+#, kde-format
+msgctxt "@label"
+msgid "The SSH server did not accept a connection on port %1."
+msgstr "SSH 服务器没有在端口 %1 上接受连接。"
+
+#: core/remoteview.cpp:753
+#, kde-format
+msgctxt "@info"
+msgid "Make sure the SSH server is running and listens on port %1."
+msgstr "请确保 SSH 服务器正在运行，并监听 %1 端口。"
+
+#: core/remoteview.cpp:754
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Check the host name, and that the computer is reachable from this network."
+msgstr "请检查主机名，并确认该计算机可从当前网络访问。"
+
+#: core/remoteview.cpp:755
+#, kde-format
+msgctxt "@info"
+msgid "Check that no firewall blocks SSH connections."
+msgstr "检查是否有防火墙阻止了 SSH 连接。"
+
+#: core/remoteview.cpp:759
+#, kde-format
+msgctxt "@title connection error"
+msgid "SSH login failed"
+msgstr "SSH 登录失败"
+
+#: core/remoteview.cpp:760
+#, kde-format
+msgctxt "@label"
+msgid "The SSH server did not accept the login."
+msgstr "SSH 服务器没有接受登录。"
+
+#: core/remoteview.cpp:761
+#, kde-format
+msgctxt "@label"
+msgid "The SSH server did not accept the login for “%1”."
+msgstr "SSH 服务器拒绝了“%1”的登录请求。"
+
+#: core/remoteview.cpp:763
+#, kde-format
+msgctxt "@info"
+msgid "Check the SSH user name in the host settings, and the password."
+msgstr "请检查主机设置中的 SSH 用户名和密码。"
+
+#: core/remoteview.cpp:764
+#, kde-format
+msgctxt "@info"
+msgid ""
+"If you use key authentication, add the key to your SSH agent with ssh-add, "
+"and make sure it is authorized on the server."
+msgstr ""
+"如果使用密钥认证，请使用 ssh-add 将密钥添加到 SSH 代理中，并确保该密钥已在服"
+"务器上获得授权。"
+
+#: core/remoteview.cpp:765
+#, kde-format
+msgctxt "@info"
+msgid ""
+"If the SSH server does not allow password logins, set up key authentication."
+msgstr "如果 SSH 服务器不允许密码登录，请设置密钥认证。"
+
+#: core/remoteview.cpp:769
+#, kde-format
+msgctxt "@label"
+msgid "No free local port could be opened for the tunnel on this computer."
+msgstr "无法在此计算机上为隧道打开任何可用的本地端口。"
+
+#: core/remoteview.cpp:771
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Close other applications that open many network connections, then connect "
+"again."
+msgstr "关闭其他打开大量网络连接的应用程序，然后重新连接。"
+
+#: core/sshtunnelthread.cpp:104
 #, kde-format
 msgid "Error connecting to %1: %2"
 msgstr "连接到 %1 时出错：%2"
 
-#: core/sshtunnelthread.cpp:124
+#: core/sshtunnelthread.cpp:129
 #, kde-format
 msgid "Error authenticating with password: %1"
 msgstr "使用密码认证时出错：%1"
 
-#: core/sshtunnelthread.cpp:130 core/sshtunnelthread.cpp:148
-#: core/sshtunnelthread.cpp:155 core/sshtunnelthread.cpp:163
+#: core/sshtunnelthread.cpp:135 core/sshtunnelthread.cpp:153
+#: core/sshtunnelthread.cpp:160 core/sshtunnelthread.cpp:168
+#: core/sshtunnelthread.cpp:181
 #, kde-format
 msgid "Error creating tunnel socket"
 msgstr "创建隧道插槽失败"
@@ -336,34 +1044,28 @@ msgid "SSH tunnel"
 msgstr "SSH 隧道"
 
 #. i18n: ectx: property (text), widget (QCheckBox, use_ssh_tunnel)
-#: core/sshtunnelwidget.ui:32
+#: core/sshtunnelwidget.ui:35
 #, kde-format
 msgid "Connect via SSH tunnel"
 msgstr "通过 SSH 隧道连接"
 
-#. i18n: ectx: property (title), widget (QGroupBox, ssh_groupBox)
-#: core/sshtunnelwidget.ui:39
+#. i18n: ectx: property (text), widget (QLabel, label_2)
+#: core/sshtunnelwidget.ui:42
 #, kde-format
-msgid "SSH tunnel options"
-msgstr "SSH 隧道选项"
-
-#. i18n: ectx: property (text), widget (QCheckBox, use_loopback)
-#: core/sshtunnelwidget.ui:45
-#, kde-format
-msgid "Tunnel via loopback address"
-msgstr "通过回环地址的隧道"
+msgid "User name:"
+msgstr "用户名："
 
 #. i18n: ectx: property (text), widget (QLabel, label)
-#: core/sshtunnelwidget.ui:52
+#: core/sshtunnelwidget.ui:55
 #, kde-format
 msgid "Port:"
 msgstr "端口："
 
-#. i18n: ectx: property (text), widget (QLabel, label_2)
-#: core/sshtunnelwidget.ui:75
+#. i18n: ectx: property (text), widget (QCheckBox, use_loopback)
+#: core/sshtunnelwidget.ui:78
 #, kde-format
-msgid "User name:"
-msgstr "用户名："
+msgid "Tunnel via loopback address"
+msgstr "通过回环地址的隧道"
 
 #. i18n: ectx: Menu (session)
 #: krdcui.rc:8
@@ -479,280 +1181,309 @@ msgstr "在全屏模式下以指定 URL 启动 KRDC(只能对一个 URL 起效)"
 msgid "URLs to connect after startup"
 msgstr "启动后要连接的 URL"
 
-#: mainwindow.cpp:106
+#: mainwindow.cpp:111
 #, kde-format
 msgid "KDE Remote Desktop Client started"
 msgstr "KDE 远程桌面客户端已启动"
 
-#: mainwindow.cpp:111 mainwindow.cpp:128 mainwindow.cpp:1146
-#: mainwindow.cpp:1241
+#: mainwindow.cpp:116 mainwindow.cpp:133 mainwindow.cpp:1427
+#: mainwindow.cpp:1524
 #, kde-format
 msgid "New Connection"
 msgstr "新建连接"
 
-#: mainwindow.cpp:134
+#: mainwindow.cpp:141
 #, kde-format
 msgid "Copy Screenshot to Clipboard"
 msgstr "复制抓屏到剪贴板"
 
-#: mainwindow.cpp:135
+#: mainwindow.cpp:142
 #, kde-format
 msgid "Screenshot"
 msgstr "抓屏"
 
-#: mainwindow.cpp:141 mainwindow.cpp:519
+#: mainwindow.cpp:148 mainwindow.cpp:680
 #, kde-format
 msgid "Switch to Full Screen Mode"
 msgstr "切换到全屏模式"
 
-#: mainwindow.cpp:142 mainwindow.cpp:520
+#: mainwindow.cpp:149 mainwindow.cpp:681
 #, kde-format
 msgid "Full Screen"
 msgstr "全屏"
 
-#: mainwindow.cpp:149
+#: mainwindow.cpp:156
 #, kde-format
 msgid "View Only"
 msgstr "只查看"
 
-#: mainwindow.cpp:155
+#: mainwindow.cpp:162
 #, kde-format
 msgid "Clipboard Sharing"
 msgstr "剪贴板共享"
 
-#: mainwindow.cpp:160
+#: mainwindow.cpp:167
 #, kde-format
 msgid "Disconnect"
 msgstr "断开连接"
 
-#: mainwindow.cpp:168
+#: mainwindow.cpp:175
 #, kde-format
 msgid "Show Local Cursor"
 msgstr "显示本地光标"
 
-#: mainwindow.cpp:169
+#: mainwindow.cpp:176
 #, kde-format
 msgid "Local Cursor"
 msgstr "本地光标"
 
-#: mainwindow.cpp:175
+#: mainwindow.cpp:182
 #, kde-format
 msgid "Grab All Possible Keys"
 msgstr "抢占全部按键"
 
-#: mainwindow.cpp:176
+#: mainwindow.cpp:183
 #, kde-format
 msgid "Grab Keys"
 msgstr "抓取键"
 
-#: mainwindow.cpp:182
+#: mainwindow.cpp:189
 #, kde-format
 msgid "Scale Remote Screen to Fit Window Size"
 msgstr "缩放远程屏幕窗口到适合尺寸"
 
-#: mainwindow.cpp:183
+#: mainwindow.cpp:190
 #, kde-format
 msgid "Scale"
 msgstr "缩放"
 
-#: mainwindow.cpp:186
+#: mainwindow.cpp:193
 #, kde-format
 msgid "Scaling Factor"
 msgstr "缩放倍数"
 
-#: mainwindow.cpp:197
+#: mainwindow.cpp:204
 #, kde-format
 msgid "Bookmarks"
 msgstr "书签"
 
-#: mainwindow.cpp:265
+#: mainwindow.cpp:297
 #, kde-format
-msgid "Unable to load connection data from the provided file."
-msgstr "无法从提供的文件加载连接数据。"
+msgid ""
+"Unable to load connection data from “%1”.\n"
+"The file may be damaged, or it is in a format KRDC does not support."
+msgstr ""
+"无法从“%1”加载连接数据。  \n"
+"文件可能已损坏，或格式不受 KRDC 支持。"
 
-#: mainwindow.cpp:265
+#: mainwindow.cpp:298
 #, kde-format
 msgid "Load failed"
 msgstr "加载失败"
 
-#: mainwindow.cpp:271
+#: mainwindow.cpp:305
 #, kde-format
 msgid ""
-"The entered address does not have the required form.\n"
-" Syntax: [username@]host[:port]"
+"“%1” is not a valid address.\n"
+"\n"
+"Use the form [username@]host[:port], for example: user@192.168.1.10:5900"
 msgstr ""
-"输入的地址不符合所需的格式。\n"
-" 语法：[用户名@]主机[:端口]"
+"“%1”不是有效的地址。\n"
+"\n"
+"请使用以下格式的地址：[用户名@]主机[:端口]，例如：user@192.168.1.10:5900"
 
-#: mainwindow.cpp:271
+#: mainwindow.cpp:307
 #, kde-format
 msgid "Malformed URL"
 msgstr "URL 格式错误"
 
-#: mainwindow.cpp:292
+#: mainwindow.cpp:337
 #, kde-format
-msgid "The entered address cannot be handled."
-msgstr "输入的地址无法处理。"
+msgid ""
+"No installed plugin can handle the “%1” protocol.\n"
+"Supported protocols: %2"
+msgstr ""
+"没有已安装的插件可以处理“%1”协议。  \n"
+"支持的协议：%2"
 
-#: mainwindow.cpp:427
+#: mainwindow.cpp:562
 #, kde-format
 msgid "Connecting to %1"
 msgstr "正在连接到 %1"
 
-#: mainwindow.cpp:431
+#: mainwindow.cpp:566
 #, kde-format
 msgid "Authenticating at %1"
 msgstr "正在 %1 上进行身份验证..."
 
-#: mainwindow.cpp:435
+#: mainwindow.cpp:570
 #, kde-format
 msgid "Preparing connection to %1"
 msgstr "正在准备连接到 %1"
 
-#: mainwindow.cpp:439
+#: mainwindow.cpp:574
 #, kde-format
 msgid "Connected to %1"
 msgstr "已连接到 %1"
 
-#: mainwindow.cpp:563
+#: mainwindow.cpp:727
 #, kde-format
 msgid "Switch to Window Mode"
 msgstr "切换到窗口模式"
 
-#: mainwindow.cpp:564
+#: mainwindow.cpp:728
 #, kde-format
 msgid "Window Mode"
 msgstr "窗口模式"
 
-#: mainwindow.cpp:717
+#: mainwindow.cpp:957
+#, kde-format
+msgid "The entered address cannot be handled by this connection type."
+msgstr "输入的地址无法通过此连接类型处理。"
+
+#: mainwindow.cpp:992
 #, kde-format
 msgid "Connect"
 msgstr "连接"
 
-#: mainwindow.cpp:718
+#: mainwindow.cpp:993
 #, kde-format
 msgid "Rename"
 msgstr "重命名"
 
-#: mainwindow.cpp:719
+#: mainwindow.cpp:994
 #, kde-format
 msgid "Settings"
 msgstr "设置"
 
-#: mainwindow.cpp:720
+#: mainwindow.cpp:995
 #, kde-format
 msgid "Delete"
 msgstr "删除"
 
-#: mainwindow.cpp:723 remotedesktopsmodel.cpp:108
+#: mainwindow.cpp:998 remotedesktopsmodel.cpp:108
 #, kde-format
 msgctxt "Where each displayed link comes from"
 msgid "Bookmarks"
 msgstr "书签"
 
-#: mainwindow.cpp:723 remotedesktopsmodel.cpp:110
+#: mainwindow.cpp:998 remotedesktopsmodel.cpp:110
 #, kde-format
 msgctxt "Where each displayed link comes from"
 msgid "History"
 msgstr "历史"
 
-#: mainwindow.cpp:735
+#: mainwindow.cpp:1010
 #, kde-format
 msgid "Rename %1"
 msgstr "重命名 %1"
 
-#: mainwindow.cpp:735
+#: mainwindow.cpp:1010
 #, kde-format
 msgid "Rename %1 to"
 msgstr "将 %1 重命名为"
 
-#: mainwindow.cpp:742
+#: mainwindow.cpp:1017
 #, kde-format
 msgid "Are you sure you want to delete %1?"
 msgstr "您确定要想要删除 %1 吗？"
 
-#: mainwindow.cpp:742
+#: mainwindow.cpp:1017
 #, kde-format
 msgid "Delete %1"
 msgstr "删除 %1"
 
-#: mainwindow.cpp:766
+#: mainwindow.cpp:1041
 #, kde-format
 msgid "Add Bookmark"
 msgstr "添加书签"
 
-#: mainwindow.cpp:767
+#: mainwindow.cpp:1042
 #, kde-format
 msgid "Close Tab"
 msgstr "关闭标签页"
 
-#: mainwindow.cpp:886
+#: mainwindow.cpp:1159
 #, kde-format
 msgid "Minimize Full Screen Window"
 msgstr "最小化全屏窗口"
 
-#: mainwindow.cpp:903
+#: mainwindow.cpp:1176
 #, kde-format
 msgid "Stick Toolbar"
 msgstr "吸附工具栏"
 
-#: mainwindow.cpp:1010
+#: mainwindow.cpp:1295
 #, kde-format
 msgid "Are you sure you want to quit the KDE Remote Desktop Client?"
 msgstr "您确定要退出 KDE 远程桌面客户端吗？"
 
-#: mainwindow.cpp:1011
+#: mainwindow.cpp:1296
 #, kde-format
 msgid "Confirm Quit"
 msgstr "确认退出"
 
-#: mainwindow.cpp:1169
+#: mainwindow.cpp:1450
 #, kde-format
 msgid "Connect to:"
 msgstr "连接到："
 
-#: mainwindow.cpp:1173
+#: mainwindow.cpp:1454
 #, kde-format
 msgid "Type here to connect to an address and filter the list."
 msgstr "在此输入以连接到该地址并过滤列表。"
 
-#: mainwindow.cpp:1182
+#: mainwindow.cpp:1465
 #, kde-format
 msgid ""
 "Type an IP or DNS Name here. Clear the line to get a list of connection "
 "methods."
 msgstr "在此输入 IP 或 DNS 名称。清除整行可获得连接方式列表。"
 
-#: mainwindow.cpp:1185
+#: mainwindow.cpp:1468
 #, kde-format
 msgid "Goto Address"
 msgstr "前往地址"
 
-#: mainwindow.cpp:1277
+#: mainwindow.cpp:1560
 #, kde-format
 msgid "Remote Desktops"
 msgstr "远程桌面"
 
-#: mainwindow.cpp:1306
+#: mainwindow.cpp:1589
 #, kde-format
 msgid "Filter"
 msgstr "过滤"
 
-#. i18n: ectx: attribute (title), widget (QWidget, mainSettingsTab)
-#: rdp/rdppreferences.ui:21
+#: mainwindow.cpp:1642
 #, kde-format
-msgid "General"
-msgstr "常规"
+msgctxt "@label"
+msgid "The remote computer may have shut down or restarted."
+msgstr "远程计算机可能已关机或重启。"
+
+#: mainwindow.cpp:1646
+#, kde-format
+msgctxt "@title connection error"
+msgid "Closed before the session started"
+msgstr "在会话开始前关闭"
+
+#. i18n: ectx: attribute (title), widget (QWidget, displayTab)
+#. i18n: ectx: property (text), widget (QLabel, displayHeading)
+#: rdp/rdppreferences.ui:33 spice/spicepreferences.ui:48
+#: vnc/vncpreferences.ui:48
+#, kde-format
+msgid "Display"
+msgstr "显示"
 
 #. i18n: ectx: property (text), widget (QLabel, resolutionLabel)
-#: rdp/rdppreferences.ui:27
+#: rdp/rdppreferences.ui:39 spice/spicepreferences.ui:55
 #, kde-format
-msgid "Resolution"
-msgstr "分辨率"
+msgid "Resolution:"
+msgstr "分辨率："
 
 #. i18n: ectx: property (whatsThis), widget (KComboBox, kcfg_Resolution)
 #. i18n: ectx: property (whatsThis), widget (KComboBox, resolutionComboBox)
-#: rdp/rdppreferences.ui:49 vnc/vncpreferences.ui:86
+#: rdp/rdppreferences.ui:76 vnc/vncpreferences.ui:86
 #, kde-format
 msgid ""
 "Here you can specify the resolution of the remote desktop. This resolution "
@@ -760,52 +1491,61 @@ msgid ""
 msgstr "您可在此指定远程桌面的分辨率。此分辨率决定了您所能看到的桌面大小。"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Resolution)
-#: rdp/rdppreferences.ui:56
+#: rdp/rdppreferences.ui:83 spice/spicepreferences.ui:93
 #, kde-format
 msgid "Small (1280x720)"
 msgstr "小 (1280x720)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Resolution)
-#: rdp/rdppreferences.ui:61
+#: rdp/rdppreferences.ui:88 spice/spicepreferences.ui:98
 #, kde-format
 msgid "Medium (1600x900)"
 msgstr "中 (1600x900)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Resolution)
-#: rdp/rdppreferences.ui:66
+#: rdp/rdppreferences.ui:93 spice/spicepreferences.ui:103
 #, kde-format
 msgid "Large (1920x1080)"
 msgstr "大 (1920x1080)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Resolution)
-#: rdp/rdppreferences.ui:71
+#: rdp/rdppreferences.ui:98 spice/spicepreferences.ui:108
 #, kde-format
 msgid "Current Window Size"
 msgstr "当前窗口大小"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Resolution)
 #. i18n: ectx: property (text), item, widget (KComboBox, resolutionComboBox)
-#: rdp/rdppreferences.ui:76 vnc/vncpreferences.ui:118
+#: rdp/rdppreferences.ui:103 spice/spicepreferences.ui:113
+#: vnc/vncpreferences.ui:118
 #, kde-format
 msgid "Current Screen Resolution"
 msgstr "当前屏幕分辨率"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Resolution)
 #. i18n: ectx: property (text), item, widget (KComboBox, resolutionComboBox)
-#: rdp/rdppreferences.ui:81 vnc/vncpreferences.ui:123
+#: rdp/rdppreferences.ui:108 spice/spicepreferences.ui:118
+#: vnc/vncpreferences.ui:123
 #, kde-format
 msgid "Custom Resolution (…)"
 msgstr "自定义分辨率 (…)"
 
+#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Resolution)
+#: rdp/rdppreferences.ui:113
+#, kde-format
+msgid "Use All Screens Resolution"
+msgstr "使用所有屏幕分辨率"
+
 #. i18n: ectx: property (text), widget (QLabel, widthLabel)
-#: rdp/rdppreferences.ui:94 vnc/vncpreferences.ui:136
+#: rdp/rdppreferences.ui:139 spice/spicepreferences.ui:144
+#: vnc/vncpreferences.ui:149
 #, kde-format
 msgid "&Width:"
 msgstr "宽度(&W)："
 
 #. i18n: ectx: property (whatsThis), widget (QSpinBox, kcfg_Width)
 #. i18n: ectx: property (whatsThis), widget (QSpinBox, kcfg_ScalingWidth)
-#: rdp/rdppreferences.ui:110 vnc/vncpreferences.ui:152
+#: rdp/rdppreferences.ui:155 vnc/vncpreferences.ui:165
 #, kde-format
 msgid ""
 "This is the width of the remote desktop. You can only change this value "
@@ -815,14 +1555,15 @@ msgstr ""
 "值。"
 
 #. i18n: ectx: property (text), widget (QLabel, heightLabel)
-#: rdp/rdppreferences.ui:126 vnc/vncpreferences.ui:168
+#: rdp/rdppreferences.ui:171 spice/spicepreferences.ui:176
+#: vnc/vncpreferences.ui:181
 #, kde-format
 msgid "H&eight:"
 msgstr "高度(&E)："
 
 #. i18n: ectx: property (whatsThis), widget (QSpinBox, kcfg_Height)
 #. i18n: ectx: property (whatsThis), widget (QSpinBox, kcfg_ScalingHeight)
-#: rdp/rdppreferences.ui:142 vnc/vncpreferences.ui:184
+#: rdp/rdppreferences.ui:187 vnc/vncpreferences.ui:197
 #, kde-format
 msgid ""
 "This is the height of the remote desktop. You can only change this value "
@@ -832,81 +1573,14 @@ msgstr ""
 "值。"
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_ScaleToSize)
-#: rdp/rdppreferences.ui:163
+#. i18n: ectx: property (text), widget (QCheckBox, kcfg_ScaleToWindow)
+#: rdp/rdppreferences.ui:212 spice/spicepreferences.ui:211
 #, kde-format
 msgid "Scale window contents to match resolution"
 msgstr "缩放窗口内容以匹配分辨率"
 
-#. i18n: ectx: property (text), widget (QLabel, accelerationLabel)
-#: rdp/rdppreferences.ui:173
-#, kde-format
-msgid "Acceleration:"
-msgstr "加速："
-
-#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Acceleration)
-#: rdp/rdppreferences.ui:196
-#, kde-format
-msgctxt "Use best acceleration supported by both the server and krdc"
-msgid "Use Best Available"
-msgstr "使用可用的最佳方案"
-
-#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Acceleration)
-#: rdp/rdppreferences.ui:201
-#, kde-format
-msgid "Force H.264"
-msgstr "强制 H.264"
-
-#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Acceleration)
-#: rdp/rdppreferences.ui:206
-#, kde-format
-msgid "Force RemoteFX"
-msgstr "强制 RemoteFX"
-
-#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Acceleration)
-#: rdp/rdppreferences.ui:211
-#, kde-format
-msgid "Disable All Acceleration"
-msgstr "禁用所有加速"
-
-#. i18n: ectx: property (text), widget (QLabel, colorDepthLabel)
-#: rdp/rdppreferences.ui:219
-#, kde-format
-msgid "Color &depth:"
-msgstr "颜色深度(&D)："
-
-#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_ColorDepth)
-#: rdp/rdppreferences.ui:245
-#, kde-format
-msgctxt "Use best color depth supported by both the server and krdc"
-msgid "Use Best Available"
-msgstr "使用可用的最佳方案"
-
-#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_ColorDepth)
-#: rdp/rdppreferences.ui:250
-#, kde-format
-msgid "True Color with Alpha (32 Bit)"
-msgstr "带 Alpha 通道的真彩色(32位)"
-
-#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_ColorDepth)
-#: rdp/rdppreferences.ui:255
-#, kde-format
-msgid "True Color (24 Bit)"
-msgstr "真彩色(24位)"
-
-#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_ColorDepth)
-#: rdp/rdppreferences.ui:260
-#, kde-format
-msgid "High Color (16 Bit)"
-msgstr "高彩色(16位)"
-
-#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_ColorDepth)
-#: rdp/rdppreferences.ui:265
-#, kde-format
-msgid "Low Color (8 Bit)"
-msgstr "低彩色(8位)"
-
 #. i18n: ectx: property (text), widget (QLabel, desktopScaleFactorLabel)
-#: rdp/rdppreferences.ui:273
+#: rdp/rdppreferences.ui:222
 #, kde-format
 msgid "Desktop scale factor:"
 msgstr "桌面缩放倍数："
@@ -914,56 +1588,157 @@ msgstr "桌面缩放倍数："
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_DesktopScaleFactor)
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_DeviceScaleFactor)
 #. i18n: ectx: property (text), item, widget (QComboBox, kcfg_GatewayTransportType)
-#: rdp/rdppreferences.ui:295 rdp/rdppreferences.ui:363
-#: rdp/rdppreferences.ui:977
+#: rdp/rdppreferences.ui:256 rdp/rdppreferences.ui:324
+#: rdp/rdppreferences.ui:884
 #, kde-format
 msgid "Auto"
 msgstr "自动"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_DesktopScaleFactor)
-#: rdp/rdppreferences.ui:300
+#: rdp/rdppreferences.ui:261
 #, kde-format
 msgid "Do not scale"
 msgstr "不缩放"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_DesktopScaleFactor)
-#: rdp/rdppreferences.ui:305
+#: rdp/rdppreferences.ui:266
 #, kde-format
 msgid "Custom"
 msgstr "自定义"
 
 #. i18n: ectx: property (text), widget (QLabel, deviceScaleFactorLabel)
-#: rdp/rdppreferences.ui:337
+#: rdp/rdppreferences.ui:298
 #, kde-format
 msgid "Device scale factor:"
 msgstr "设备缩放倍数："
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_DeviceScaleFactor)
-#: rdp/rdppreferences.ui:368
+#: rdp/rdppreferences.ui:329
 #, kde-format
 msgid "100"
 msgstr "100"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_DeviceScaleFactor)
-#: rdp/rdppreferences.ui:373
+#: rdp/rdppreferences.ui:334
 #, kde-format
 msgid "140"
 msgstr "140"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_DeviceScaleFactor)
-#: rdp/rdppreferences.ui:378
+#: rdp/rdppreferences.ui:339
 #, kde-format
 msgid "180"
 msgstr "180"
 
+#. i18n: ectx: property (text), widget (QLabel, accelerationLabel)
+#: rdp/rdppreferences.ui:347
+#, kde-format
+msgid "Acceleration:"
+msgstr "加速："
+
+#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Acceleration)
+#: rdp/rdppreferences.ui:370
+#, kde-format
+msgctxt "Use best acceleration supported by both the server and krdc"
+msgid "Use Best Available"
+msgstr "使用可用的最佳方案"
+
+#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Acceleration)
+#: rdp/rdppreferences.ui:375
+#, kde-format
+msgid "Force H.264"
+msgstr "强制 H.264"
+
+#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Acceleration)
+#: rdp/rdppreferences.ui:380
+#, kde-format
+msgid "Force RemoteFX"
+msgstr "强制 RemoteFX"
+
+#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Acceleration)
+#: rdp/rdppreferences.ui:385
+#, kde-format
+msgid "Disable All Acceleration"
+msgstr "禁用所有加速"
+
+#. i18n: ectx: property (text), widget (QLabel, colorDepthLabel)
+#: rdp/rdppreferences.ui:393
+#, kde-format
+msgid "Color &depth:"
+msgstr "颜色深度(&D)："
+
+#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_ColorDepth)
+#: rdp/rdppreferences.ui:419
+#, kde-format
+msgctxt "Use best color depth supported by both the server and krdc"
+msgid "Use Best Available"
+msgstr "使用可用的最佳方案"
+
+#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_ColorDepth)
+#: rdp/rdppreferences.ui:424
+#, kde-format
+msgid "True Color with Alpha (32 Bit)"
+msgstr "带 Alpha 通道的真彩色(32位)"
+
+#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_ColorDepth)
+#: rdp/rdppreferences.ui:429
+#, kde-format
+msgid "True Color (24 Bit)"
+msgstr "真彩色(24位)"
+
+#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_ColorDepth)
+#: rdp/rdppreferences.ui:434
+#, kde-format
+msgid "High Color (16 Bit)"
+msgstr "高彩色(16位)"
+
+#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_ColorDepth)
+#: rdp/rdppreferences.ui:439
+#, kde-format
+msgid "Low Color (8 Bit)"
+msgstr "低彩色(8位)"
+
+#. i18n: ectx: attribute (title), widget (QWidget, localResourcesTab)
+#. i18n: ectx: property (text), widget (QLabel, localResourcesHeading)
+#: rdp/rdppreferences.ui:448 spice/spicepreferences.ui:242
+#: vnc/vncpreferences.ui:237
+#, kde-format
+msgid "Local Resources"
+msgstr "本地资源"
+
+#. i18n: ectx: property (text), widget (QLabel, soundLabel)
+#: rdp/rdppreferences.ui:454
+#, kde-format
+msgctxt "label for soundsettings in preferences dialog"
+msgid "Sound:"
+msgstr "声音："
+
+#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Sound)
+#: rdp/rdppreferences.ui:480
+#, kde-format
+msgid "On This Computer"
+msgstr "在此电脑上播放"
+
+#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Sound)
+#: rdp/rdppreferences.ui:485
+#, kde-format
+msgid "On Remote Computer"
+msgstr "在远程电脑上播放"
+
+#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Sound)
+#: rdp/rdppreferences.ui:490
+#, kde-format
+msgid "Disable Sound"
+msgstr "禁用声音"
+
 #. i18n: ectx: property (text), widget (QLabel, layoutLabel)
-#: rdp/rdppreferences.ui:386
+#: rdp/rdppreferences.ui:498
 #, kde-format
 msgid "&Keyboard layout:"
 msgstr "键盘布局(&K)："
 
 #. i18n: ectx: property (whatsThis), widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:411
+#: rdp/rdppreferences.ui:523
 #, kde-format
 msgid ""
 "Use this to specify your keyboard layout. This layout setting is used to "
@@ -971,450 +1746,540 @@ msgid ""
 msgstr "使用此处指定您的键盘布局。此布局设置用于向服务器发送正确的键盘代码。"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:418
+#: rdp/rdppreferences.ui:530
+#, kde-format
+msgid "Same as This Computer"
+msgstr "与这台计算机相同"
+
+#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
+#: rdp/rdppreferences.ui:535
 #, kde-format
 msgid "Arabic (ar)"
 msgstr "阿拉伯语(ar)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:423
+#: rdp/rdppreferences.ui:540
 #, kde-format
 msgid "Czech (cs)"
 msgstr "捷克语(cs)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:428
+#: rdp/rdppreferences.ui:545
 #, kde-format
 msgid "Danish (da)"
 msgstr "丹麦语(da)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:433
+#: rdp/rdppreferences.ui:550
 #, kde-format
 msgid "German (de)"
 msgstr "德语(de)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:438
+#: rdp/rdppreferences.ui:555
 #, kde-format
 msgid "Swiss German (de-ch)"
 msgstr "瑞士德语(de-ch)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:443
+#: rdp/rdppreferences.ui:560
 #, kde-format
 msgid "American Dvorak (en-dv)"
 msgstr "美国德沃拉克(en-dv)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:448
+#: rdp/rdppreferences.ui:565
 #, kde-format
 msgid "British English (en-gb)"
 msgstr "英国英语(en-gb)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:453
+#: rdp/rdppreferences.ui:570
 #, kde-format
 msgid "US English (en-us)"
 msgstr "美国英语(en-us)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:458
+#: rdp/rdppreferences.ui:575
 #, kde-format
 msgid "Spanish (es)"
 msgstr "西班牙语(es)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:463
+#: rdp/rdppreferences.ui:580
 #, kde-format
 msgid "Estonian (et)"
 msgstr "爱沙尼亚语(et)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:468
+#: rdp/rdppreferences.ui:585
 #, kde-format
 msgid "Finnish (fi)"
 msgstr "芬兰语(fi)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:473
+#: rdp/rdppreferences.ui:590
 #, kde-format
 msgid "Faroese (fo)"
 msgstr "法罗语(fr)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:478
+#: rdp/rdppreferences.ui:595
 #, kde-format
 msgid "French (fr)"
 msgstr "法语(fr)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:483
+#: rdp/rdppreferences.ui:600
 #, kde-format
 msgid "Belgian (fr-be)"
 msgstr "比利时语(fr-be)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:488
+#: rdp/rdppreferences.ui:605
 #, kde-format
 msgid "French Canadian (fr-ca)"
 msgstr "法国加拿大语(fr)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:493
+#: rdp/rdppreferences.ui:610
 #, kde-format
 msgid "Swiss French (fr-ch)"
 msgstr "瑞士法语(fr)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:498
+#: rdp/rdppreferences.ui:615
 #, kde-format
 msgid "Hebrew (he)"
 msgstr "希伯莱语(he)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:503
+#: rdp/rdppreferences.ui:620
 #, kde-format
 msgid "Croatian (hr)"
 msgstr "克罗地亚语(hr)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:508
+#: rdp/rdppreferences.ui:625
 #, kde-format
 msgid "Hungarian (hu)"
 msgstr "匈牙利语(hu)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:513
+#: rdp/rdppreferences.ui:630
 #, kde-format
 msgid "Icelandic (is)"
 msgstr "冰岛语(is)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:518
+#: rdp/rdppreferences.ui:635
 #, kde-format
 msgid "Italian (it)"
 msgstr "意大利语(it)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:523
+#: rdp/rdppreferences.ui:640
 #, kde-format
 msgid "Japanese (ja)"
 msgstr "日语(ja)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:528
+#: rdp/rdppreferences.ui:645
 #, kde-format
 msgid "Korean (ko)"
 msgstr "韩语(no)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:533
+#: rdp/rdppreferences.ui:650
 #, kde-format
 msgid "Lithuanian (lt)"
 msgstr "立陶宛语(lt)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:538
+#: rdp/rdppreferences.ui:655
 #, kde-format
 msgid "Latvian (lv)"
 msgstr "拉脱维亚语(lv)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:543
+#: rdp/rdppreferences.ui:660
 #, kde-format
 msgid "Macedonian (mk)"
 msgstr "马其顿语(mk)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:548
+#: rdp/rdppreferences.ui:665
 #, kde-format
 msgid "Dutch (nl)"
 msgstr "荷兰语(nl)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:553
+#: rdp/rdppreferences.ui:670
 #, kde-format
 msgid "Belgian Dutch (nl-be)"
 msgstr "比利时荷兰语(fr-be)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:558
+#: rdp/rdppreferences.ui:675
 #, kde-format
 msgid "Norwegian (no)"
 msgstr "挪威语(no)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:563
+#: rdp/rdppreferences.ui:680
 #, kde-format
 msgid "Polish (pl)"
 msgstr "波兰语(pl)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:568
+#: rdp/rdppreferences.ui:685
 #, kde-format
 msgid "Portuguese (pt)"
 msgstr "葡萄牙语(pt)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:573
+#: rdp/rdppreferences.ui:690
 #, kde-format
 msgid "Brazilian (pt-br)"
 msgstr "巴西语(pt-br)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:578
+#: rdp/rdppreferences.ui:695
 #, kde-format
 msgid "Russian (ru)"
 msgstr "俄语(ru)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:583
+#: rdp/rdppreferences.ui:700
 #, kde-format
 msgid "Slovenian (sl)"
 msgstr "斯洛文尼亚语(sl)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:588
+#: rdp/rdppreferences.ui:705
 #, kde-format
 msgid "Swedish (sv)"
 msgstr "瑞典语(sv)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:593
+#: rdp/rdppreferences.ui:710
 #, kde-format
 msgid "Thai (th)"
 msgstr "泰语(th)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:598
+#: rdp/rdppreferences.ui:715
 #, kde-format
 msgid "Turkish (tr)"
 msgstr "土耳其语(tr)"
 
-#. i18n: ectx: property (text), widget (QLabel, soundLabel)
-#: rdp/rdppreferences.ui:606
-#, kde-format
-msgctxt "label for soundsettings in preferences dialog"
-msgid "Sound:"
-msgstr "声音："
-
-#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Sound)
-#: rdp/rdppreferences.ui:632
-#, kde-format
-msgid "On This Computer"
-msgstr "在此电脑上播放"
-
-#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Sound)
-#: rdp/rdppreferences.ui:637
-#, kde-format
-msgid "On Remote Computer"
-msgstr "在远程电脑上播放"
-
-#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Sound)
-#: rdp/rdppreferences.ui:642
-#, kde-format
-msgid "Disable Sound"
-msgstr "禁用声音"
-
 #. i18n: ectx: property (text), widget (QLabel, shareMediaLabel)
-#: rdp/rdppreferences.ui:650
+#: rdp/rdppreferences.ui:723
 #, kde-format
-msgid "Share Media:"
-msgstr "共享媒体"
+msgid "Shared folder:"
+msgstr "共享的文件夹："
+
+#. i18n: ectx: property (toolTip), widget (SharedFolderField, kcfg_ShareMedia)
+#: rdp/rdppreferences.ui:739
+#, kde-format
+msgid "A folder on this computer that the remote computer can read and write."
+msgstr "此计算机上可供远程计算机读写的一个文件夹。"
 
 #. i18n: ectx: property (text), widget (QLabel, shareSmartcardLabel)
-#: rdp/rdppreferences.ui:676
+#: rdp/rdppreferences.ui:746
 #, kde-format
-msgid "Share Smartcard:"
-msgstr "分享智能卡："
+msgctxt "@label:listbox"
+msgid "Shared smartcard:"
+msgstr "共享的智能卡："
 
-#. i18n: ectx: property (text), widget (QLabel, consoleModeLabel)
-#: rdp/rdppreferences.ui:689
+#. i18n: ectx: attribute (title), widget (QWidget, connectionTab)
+#: rdp/rdppreferences.ui:767
 #, kde-format
-msgid "Alternate Session Type:"
-msgstr "备用会话类型："
+msgid "Connection"
+msgstr "连接"
+
+#. i18n: ectx: property (text), widget (QLabel, sessionLabel)
+#: rdp/rdppreferences.ui:773
+#, kde-format
+msgid "Session:"
+msgstr "会话："
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_ConsoleMode)
-#: rdp/rdppreferences.ui:699
+#: rdp/rdppreferences.ui:780
 #, kde-format
-msgid "Admin (or console) session"
-msgstr "管理员 (或命令行终端) 会话"
+msgid "Connect to the console (admin) session"
+msgstr "连接到控制台 (管理员) 会话"
 
-#. i18n: ectx: property (text), widget (QLabel, preventSessionLockLabel)
-#: rdp/rdppreferences.ui:706
+#. i18n: ectx: property (toolTip), widget (QCheckBox, kcfg_ConsoleMode)
+#: rdp/rdppreferences.ui:783
 #, kde-format
-msgid "Session lock:"
-msgstr "会话锁定："
+msgid ""
+"Connect to the session an administrator uses to manage the remote computer, "
+"instead of a new user session."
+msgstr "连接到管理员用于管理远程计算机的会话，而不是创建一个新的用户会话。"
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_PreventSessionLock)
-#: rdp/rdppreferences.ui:716
+#: rdp/rdppreferences.ui:790
 #, kde-format
-msgid "Prevent remote session lock"
-msgstr "防止远程会话锁定"
+msgid "Keep the remote session from locking"
+msgstr "防止远程会话被锁定"
 
-#. i18n: ectx: attribute (title), widget (QWidget, securitySettingsTab)
-#: rdp/rdppreferences.ui:724
+#. i18n: ectx: property (toolTip), widget (QCheckBox, kcfg_PreventSessionLock)
+#: rdp/rdppreferences.ui:793
 #, kde-format
-msgid "Security"
-msgstr "安全性"
+msgid ""
+"Move the remote mouse pointer every few minutes so that the remote computer "
+"does not lock the session while it is idle."
+msgstr "每隔几分钟移动一下远程鼠标指针，以防止远程计算机在空闲时锁定会话。"
 
-#. i18n: ectx: property (text), widget (QLabel, gSecurityLabel)
-#: rdp/rdppreferences.ui:732
+#. i18n: ectx: property (text), widget (QCheckBox, kcfg_UseGateway)
+#: rdp/rdppreferences.ui:819
 #, kde-format
-msgid "Security:"
-msgstr "安全性："
+msgid "Connect through a Remote Desktop Gateway"
+msgstr "通过远程桌面网关连接"
 
-#. i18n: ectx: property (text), widget (QCheckBox, kcfg_SecurityNLA)
-#: rdp/rdppreferences.ui:744
-#, kde-format
-msgid "NLA"
-msgstr "NLA"
-
-#. i18n: ectx: property (text), widget (QCheckBox, kcfg_SecurityTLS)
-#: rdp/rdppreferences.ui:751
-#, kde-format
-msgid "TLS"
-msgstr "TLS"
-
-#. i18n: ectx: property (text), widget (QCheckBox, kcfg_SecurityRDP)
-#: rdp/rdppreferences.ui:758
-#, kde-format
-msgid "RDP"
-msgstr "RDP"
-
-#. i18n: ectx: property (text), widget (QCheckBox, kcfg_SecurityEXT)
-#: rdp/rdppreferences.ui:765
-#, kde-format
-msgid "Ext"
-msgstr "Ext"
-
-#. i18n: ectx: property (text), widget (QLabel, TlsSecLevelLabel)
-#: rdp/rdppreferences.ui:774
-#, kde-format
-msgid "TLS security level:"
-msgstr "TLS 安全等级："
-
-#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_TlsSecLevel)
-#: rdp/rdppreferences.ui:800
-#, kde-format
-msgid "any"
-msgstr "任意"
-
-#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_TlsSecLevel)
-#: rdp/rdppreferences.ui:805
-#, kde-format
-msgid "80 bit"
-msgstr "80 位"
-
-#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_TlsSecLevel)
-#: rdp/rdppreferences.ui:810
-#, kde-format
-msgid "112 bit"
-msgstr "112 位"
-
-#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_TlsSecLevel)
-#: rdp/rdppreferences.ui:815
-#, kde-format
-msgid "128 bit"
-msgstr "128 位"
-
-#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_TlsSecLevel)
-#: rdp/rdppreferences.ui:820
-#, kde-format
-msgid "192 bit"
-msgstr "192 位"
-
-#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_TlsSecLevel)
-#: rdp/rdppreferences.ui:825
-#, kde-format
-msgid "256 bit"
-msgstr "256 位"
-
-#. i18n: ectx: property (text), widget (QLabel, authPkgListLabel)
-#: rdp/rdppreferences.ui:833
-#, kde-format
-msgid "Authentication Package List:"
-msgstr "身份验证软件包列表："
-
-#. i18n: ectx: attribute (title), widget (QWidget, proxySettingsTab)
-#: rdp/rdppreferences.ui:849
-#, kde-format
-msgid "Proxy"
-msgstr "代理服务器"
-
-#. i18n: ectx: property (text), widget (QLabel, protocolLabel)
-#: rdp/rdppreferences.ui:857
-#, kde-format
-msgid "Protocol:"
-msgstr "协议："
-
-#. i18n: ectx: property (text), item, widget (QComboBox, kcfg_ProxyProtocol)
-#. i18n: ectx: property (text), item, widget (QComboBox, kcfg_GatewayTransportType)
-#: rdp/rdppreferences.ui:871 rdp/rdppreferences.ui:982
-#, kde-format
-msgid "HTTP"
-msgstr "HTTP"
-
-#. i18n: ectx: property (text), item, widget (QComboBox, kcfg_ProxyProtocol)
-#: rdp/rdppreferences.ui:876
-#, kde-format
-msgid "SOCKS"
-msgstr "SOCKS"
-
-#. i18n: ectx: property (text), widget (QLabel, pPasswordLabel)
-#. i18n: ectx: property (text), widget (QLabel, gPasswordLabel)
-#: rdp/rdppreferences.ui:887 rdp/rdppreferences.ui:943
-#, kde-format
-msgid "Password:"
-msgstr "密码："
-
-#. i18n: ectx: property (text), widget (QLabel, pUsernameLabel)
-#. i18n: ectx: property (text), widget (QLabel, gUsernameLabel)
-#: rdp/rdppreferences.ui:897 rdp/rdppreferences.ui:936
-#, kde-format
-msgid "Username:"
-msgstr "用户名："
-
-#. i18n: ectx: property (text), widget (QLabel, pHostLabel)
 #. i18n: ectx: property (text), widget (QLabel, gServerLabel)
-#: rdp/rdppreferences.ui:904 rdp/rdppreferences.ui:929
+#. i18n: ectx: property (text), widget (QLabel, pHostLabel)
+#: rdp/rdppreferences.ui:826 rdp/rdppreferences.ui:912
 #, kde-format
 msgid "Server:"
 msgstr "服务器："
 
-#. i18n: ectx: property (placeholderText), widget (KLineEdit, kcfg_ProxyHost)
 #. i18n: ectx: property (placeholderText), widget (KLineEdit, kcfg_GatewayServer)
-#: rdp/rdppreferences.ui:911 rdp/rdppreferences.ui:950
+#. i18n: ectx: property (placeholderText), widget (KLineEdit, kcfg_ProxyHost)
+#: rdp/rdppreferences.ui:833 rdp/rdppreferences.ui:919
 #, kde-format
 msgid "host:port"
 msgstr "主机:端口"
 
-#. i18n: ectx: attribute (title), widget (QWidget, gatewaySettingsTab)
-#: rdp/rdppreferences.ui:921
+#. i18n: ectx: property (text), widget (QLabel, gUsernameLabel)
+#. i18n: ectx: property (text), widget (QLabel, pUsernameLabel)
+#: rdp/rdppreferences.ui:840 rdp/rdppreferences.ui:926
 #, kde-format
-msgid "Gateway"
-msgstr "网关"
+msgid "Username:"
+msgstr "用户名："
+
+#. i18n: ectx: property (text), widget (QLabel, gPasswordLabel)
+#. i18n: ectx: property (text), widget (QLabel, pPasswordLabel)
+#: rdp/rdppreferences.ui:850 rdp/rdppreferences.ui:936
+#, kde-format
+msgid "Password:"
+msgstr "密码："
+
+#. i18n: ectx: property (text), widget (QLabel, gDomainLabel)
+#: rdp/rdppreferences.ui:860
+#, kde-format
+msgid "Domain:"
+msgstr "域："
 
 #. i18n: ectx: property (text), widget (QLabel, gTransportTypeLabel)
-#: rdp/rdppreferences.ui:963
+#: rdp/rdppreferences.ui:870
 #, kde-format
 msgid "Transport type:"
 msgstr "传输类型："
 
 #. i18n: ectx: property (text), item, widget (QComboBox, kcfg_GatewayTransportType)
-#: rdp/rdppreferences.ui:987
+#. i18n: ectx: property (text), item, widget (QComboBox, kcfg_ProxyProtocol)
+#: rdp/rdppreferences.ui:889 rdp/rdppreferences.ui:960
+#, kde-format
+msgid "HTTP"
+msgstr "HTTP"
+
+#. i18n: ectx: property (text), item, widget (QComboBox, kcfg_GatewayTransportType)
+#: rdp/rdppreferences.ui:894
 #, kde-format
 msgid "RPC"
 msgstr "RPC"
 
-#. i18n: ectx: property (text), widget (QLabel, gDomainLabel)
-#: rdp/rdppreferences.ui:995
+#. i18n: ectx: property (text), widget (QCheckBox, kcfg_UseProxy)
+#: rdp/rdppreferences.ui:905
 #, kde-format
-msgid "Domain:"
-msgstr "域："
+msgid "Connect through a proxy server"
+msgstr "通过代理服务器连接"
 
-#: rdp/rdpsession.cpp:869
+#. i18n: ectx: property (text), widget (QLabel, protocolLabel)
+#: rdp/rdppreferences.ui:946
+#, kde-format
+msgid "Protocol:"
+msgstr "协议："
+
+#. i18n: ectx: property (text), item, widget (QComboBox, kcfg_ProxyProtocol)
+#: rdp/rdppreferences.ui:965
+#, kde-format
+msgid "SOCKS"
+msgstr "SOCKS"
+
+#. i18n: ectx: attribute (title), widget (QWidget, securityTab)
+#: rdp/rdppreferences.ui:992
+#, kde-format
+msgid "Security"
+msgstr "安全性"
+
+#. i18n: ectx: property (text), widget (QLabel, protocolsLabel)
+#: rdp/rdppreferences.ui:998
+#, kde-format
+msgid "Protocols:"
+msgstr "协议："
+
+#. i18n: ectx: property (text), widget (QCheckBox, kcfg_SecurityNLA)
+#: rdp/rdppreferences.ui:1007
+#, kde-format
+msgid "NLA"
+msgstr "NLA"
+
+#. i18n: ectx: property (toolTip), widget (QCheckBox, kcfg_SecurityNLA)
+#: rdp/rdppreferences.ui:1010
+#, kde-format
+msgid "Network Level Authentication: sign in before the remote session starts."
+msgstr "网络级身份验证：在远程会话开始前登录。"
+
+#. i18n: ectx: property (text), widget (QCheckBox, kcfg_SecurityTLS)
+#: rdp/rdppreferences.ui:1017
+#, kde-format
+msgid "TLS"
+msgstr "TLS"
+
+#. i18n: ectx: property (toolTip), widget (QCheckBox, kcfg_SecurityTLS)
+#: rdp/rdppreferences.ui:1020
+#, kde-format
+msgid "TLS encryption, signing in on the login screen of the remote computer."
+msgstr "TLS 加密，在远程计算机的登录界面进行登录。"
+
+#. i18n: ectx: property (text), widget (QCheckBox, kcfg_SecurityRDP)
+#: rdp/rdppreferences.ui:1027
+#, kde-format
+msgid "RDP"
+msgstr "RDP"
+
+#. i18n: ectx: property (toolTip), widget (QCheckBox, kcfg_SecurityRDP)
+#: rdp/rdppreferences.ui:1030
+#, kde-format
+msgid "Standard RDP security, the older encryption built into the protocol."
+msgstr "标准 RDP 安全性，即协议内置的较早加密方式。"
+
+#. i18n: ectx: property (text), widget (QCheckBox, kcfg_SecurityEXT)
+#: rdp/rdppreferences.ui:1037
+#, kde-format
+msgid "Ext"
+msgstr "Ext"
+
+#. i18n: ectx: property (toolTip), widget (QCheckBox, kcfg_SecurityEXT)
+#: rdp/rdppreferences.ui:1040
+#, kde-format
+msgid ""
+"Extended Network Level Authentication, which also checks that the account "
+"may sign in before the session starts."
+msgstr "扩展的网络级别身份验证，此选项会在会话开始前检查账户是否可以登录。"
+
+#. i18n: ectx: property (text), widget (QLabel, TlsSecLevelLabel)
+#: rdp/rdppreferences.ui:1062
+#, kde-format
+msgid "TLS security level:"
+msgstr "TLS 安全等级："
+
+#. i18n: ectx: property (toolTip), widget (KComboBox, kcfg_TlsSecLevel)
+#: rdp/rdppreferences.ui:1072
+#, kde-format
+msgid ""
+"The weakest TLS encryption to accept. A higher level may refuse to connect "
+"to older servers."
+msgstr "可接受的最弱 TLS 加密级别。更高的级别可能会拒绝与较旧的服务器连接。"
+
+#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_TlsSecLevel)
+#: rdp/rdppreferences.ui:1082
+#, kde-format
+msgid "Any"
+msgstr "任意"
+
+#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_TlsSecLevel)
+#: rdp/rdppreferences.ui:1087
+#, kde-format
+msgid "80 bit"
+msgstr "80 位"
+
+#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_TlsSecLevel)
+#: rdp/rdppreferences.ui:1092
+#, kde-format
+msgid "112 bit"
+msgstr "112 位"
+
+#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_TlsSecLevel)
+#: rdp/rdppreferences.ui:1097
+#, kde-format
+msgid "128 bit"
+msgstr "128 位"
+
+#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_TlsSecLevel)
+#: rdp/rdppreferences.ui:1102
+#, kde-format
+msgid "192 bit"
+msgstr "192 位"
+
+#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_TlsSecLevel)
+#: rdp/rdppreferences.ui:1107
+#, kde-format
+msgid "256 bit"
+msgstr "256 位"
+
+#. i18n: ectx: property (text), widget (QLabel, authPkgListLabel)
+#: rdp/rdppreferences.ui:1115
+#, kde-format
+msgid "Authentication packages:"
+msgstr "身份验证软件包："
+
+#. i18n: ectx: property (toolTip), widget (QLabel, authPkgListLabel)
+#. i18n: ectx: property (toolTip), widget (QCheckBox, kcfg_AuthPkgKerberos)
+#. i18n: ectx: property (toolTip), widget (QCheckBox, kcfg_AuthPkgNtlm)
+#. i18n: ectx: property (toolTip), widget (QCheckBox, kcfg_AuthPkgU2u)
+#: rdp/rdppreferences.ui:1118 rdp/rdppreferences.ui:1130
+#: rdp/rdppreferences.ui:1140 rdp/rdppreferences.ui:1150
+#, kde-format
+msgid ""
+"Checked packages may be used during CredSSP/NLA negotiation; unchecked "
+"packages are explicitly forbidden. For Kerberos-only authentication (e.g. "
+"Active Directory Protected Users accounts), uncheck NTLM."
+msgstr ""
+"已勾选的身份验证包在 CredSSP/NLA 协商期间可被使用；未勾选的身份验证包将被明确"
+"禁用。对于仅使用 Kerberos 身份认证的情况 (例如 Active Directory 受保护用户账"
+"户)，请取消勾选 NTLM。"
+
+#. i18n: ectx: property (text), widget (QCheckBox, kcfg_AuthPkgKerberos)
+#: rdp/rdppreferences.ui:1127
+#, kde-format
+msgid "Kerberos"
+msgstr "Kerberos"
+
+#. i18n: ectx: property (text), widget (QCheckBox, kcfg_AuthPkgNtlm)
+#: rdp/rdppreferences.ui:1137
+#, kde-format
+msgid "NTLM"
+msgstr "NTLM"
+
+#. i18n: ectx: property (text), widget (QCheckBox, kcfg_AuthPkgU2u)
+#: rdp/rdppreferences.ui:1147
+#, kde-format
+msgid "U2U"
+msgstr "U2U"
+
+#. i18n: ectx: property (text), widget (QCheckBox, kcfg_UseDefaultKerberosRealm)
+#: rdp/rdppreferences.ui:1172
+#, kde-format
+msgid "Use the default Kerberos realm for unmapped domains"
+msgstr "对未映射的域使用默认 Kerberos 域"
+
+#. i18n: ectx: property (toolTip), widget (QCheckBox, kcfg_UseDefaultKerberosRealm)
+#: rdp/rdppreferences.ui:1175
+#, kde-format
+msgid ""
+"Enable this for an alternate sign-in suffix that uses the default realm in "
+"your Kerberos configuration. The desktop and gateway login names may be sent "
+"to that realm. Leave this unchecked if the default realm is unrelated to "
+"this connection."
+msgstr ""
+"启用此选项后，将使用 Kerberos 配置中的默认域作为备用登录后缀。桌面和网关登录"
+"名可能会发送到该域。如果默认域与此连接无关，请取消勾选此选项。"
+
+#: rdp/rdpsession.cpp:1407
 #, kde-format
 msgctxt "@label"
 msgid ""
@@ -1430,43 +2295,67 @@ msgstr ""
 "颁发机构：%5\n"
 "指纹：%6\n"
 
-#: rdp/rdpview.cpp:202
+#: rdp/rdpview.cpp:295
+#, kde-format
+msgctxt "@label"
+msgid "Access to the gateway and this system requires a username and password."
+msgstr "访问此网关和系统需要用户名和密码。"
+
+#: rdp/rdpview.cpp:296
 #, kde-format
 msgctxt "@label"
 msgid "Access to this system requires a username and password."
 msgstr "访问此系统需要用户名和密码。"
 
-#: rdp/rdpview.cpp:235
+#: rdp/rdpview.cpp:351
+#, kde-format
+msgctxt "@label %1 is a server address"
+msgid "Access to the gateway %1 requires a username and password."
+msgstr "访问网关 %1 需要用户名和密码。"
+
+#: rdp/rdpview.cpp:372
+#, kde-format
+msgctxt "@label"
+msgid "The certificate for this gateway is unknown. Do you wish to continue?"
+msgstr "此网关的证书未知。您确定要继续吗？"
+
+#: rdp/rdpview.cpp:373
 #, kde-format
 msgctxt "@label"
 msgid "The certificate for this system is unknown. Do you wish to continue?"
 msgstr "此系统的证书未知。您确定要继续吗？"
 
-#: rdp/rdpview.cpp:236
+#: rdp/rdpview.cpp:374
 #, kde-format
 msgctxt "@title:dialog"
 msgid "Verify Certificate"
 msgstr "验证证书"
 
-#: rdp/rdpview.cpp:241 rdp/rdpview.cpp:266
+#: rdp/rdpview.cpp:379 rdp/rdpview.cpp:411
 #, kde-format
 msgctxt "@label"
 msgid "Remember this certificate"
 msgstr "记住此证书"
 
-#: rdp/rdpview.cpp:260
+#: rdp/rdpview.cpp:404
+#, kde-format
+msgctxt "@label"
+msgid "The certificate for this gateway has changed. Do you wish to continue?"
+msgstr "此网关的证书已经改变。您确定要继续吗？"
+
+#: rdp/rdpview.cpp:405
 #, kde-format
 msgctxt "@label"
 msgid "The certificate for this system has changed. Do you wish to continue?"
 msgstr "此系统的证书已经改变。您确定要继续吗？"
 
-#: rdp/rdpview.cpp:261
+#: rdp/rdpview.cpp:406
 #, kde-format
 msgctxt "@title:dialog"
 msgid "Certificate has Changed"
 msgstr "证书已改变"
 
-#: rdp/rdpview.cpp:264
+#: rdp/rdpview.cpp:409
 #, kde-format
 msgctxt "@label"
 msgid ""
@@ -1480,131 +2369,337 @@ msgstr ""
 "新的证书：\n"
 "%2"
 
-#: rdp/rdpview.cpp:296
+#: rdp/rdpview.cpp:459
 #, kde-format
-msgctxt "@title:dialog"
-msgid "Login Failure"
-msgstr "登录失败"
+msgctxt "@label"
+msgid "The credentials for “%1” were not accepted."
+msgstr "“%1”的登录凭据没有被接受。"
 
-#: rdp/rdpview.cpp:297
+#: rdp/rdpview.cpp:462
+#, kde-format
+msgctxt "@info"
+msgid "Check the RD Gateway credentials in the host settings."
+msgstr "请检查主机设置中的 RD 网关登录凭据。"
+
+#: rdp/rdpview.cpp:478
+#, kde-format
+msgctxt "@label"
+msgid "This account may not log in remotely."
+msgstr "此账户无法远程登录。"
+
+#: rdp/rdpview.cpp:479
+#, kde-format
+msgctxt "@label"
+msgid "“%1” may not log in remotely."
+msgstr "“%1”无法远程登录。"
+
+#: rdp/rdpview.cpp:481 rdp/rdpview.cpp:574 rdp/rdpview.cpp:582
+#, kde-format
+msgctxt "@title connection error"
+msgid "Access denied"
+msgstr "访问被拒绝"
+
+#: rdp/rdpview.cpp:484
+#, kde-format
+msgctxt "@label"
+msgid "The gateway or the remote computer refused this login."
+msgstr "网关或远程计算机已拒绝此次登录。"
+
+#: rdp/rdpview.cpp:490
+#, kde-format
+msgctxt "@info"
+msgid "Check whether the account is locked, disabled or expired."
+msgstr "请检查账户是否被锁定、禁用或已过期。"
+
+#: rdp/rdpview.cpp:492
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Ask the administrator of the remote computer to add the account to the "
+"Remote Desktop Users group, or log in with a different account."
+msgstr ""
+"请让远程计算机的管理员将该账户添加到“远程桌面用户”组，或使用其他账户登录。"
+
+#: rdp/rdpview.cpp:500
+#, kde-format
+msgctxt "@label"
+msgid "The password must be changed before it can be used to log in remotely."
+msgstr "必须先更改密码，然后才能使用新密码进行远程登录。"
+
+#: rdp/rdpview.cpp:501
+#, kde-format
+msgctxt "@title connection error"
+msgid "Password expired"
+msgstr "密码已过期"
+
+#: rdp/rdpview.cpp:503
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Change the password by logging in locally on the remote computer, or ask its "
+"administrator to reset it."
+msgstr "请在远程计算机上本地登录来更改密码，或请管理员重置密码。"
+
+#: rdp/rdpview.cpp:508
+#, kde-format
+msgctxt "@label"
+msgid "The Kerberos domain controller could not be reached."
+msgstr "无法连接到 Kerberos 域控制器。"
+
+#: rdp/rdpview.cpp:510
+#, kde-format
+msgctxt "@info"
+msgid "Check the domain you entered when logging in."
+msgstr "请在登录时检查您输入的域名。"
+
+#: rdp/rdpview.cpp:511
+#, kde-format
+msgctxt "@info"
+msgid "Connect to the network or VPN of the domain."
+msgstr "连接到该域的网络或 VPN。"
+
+#: rdp/rdpview.cpp:516 spice/spiceview.cpp:964 vnc/vncview.cpp:298
+#, kde-format
+msgctxt "@label"
+msgid "No IP address was found for this name."
+msgstr "没有找到此主机名对应的 IP 地址。"
+
+#: rdp/rdpview.cpp:527
+#, kde-format
+msgctxt "@label"
+msgid "The server and KRDC could not agree on a security protocol."
+msgstr "服务器与 KRDC 无法就安全协议达成一致。"
+
+#: rdp/rdpview.cpp:530
 #, kde-format
 msgctxt "@label"
 msgid ""
-"Unable to login with the provided credentials. Please double check the user "
-"and password."
-msgstr "无法使用提供的凭据登录。请重新检查用户和密码。"
+"Logging in to the gateway failed, or the server and KRDC could not agree on "
+"a security protocol."
+msgstr "登录网关失败，或服务器与 KRDC 无法就安全协议达成一致。"
 
-#: rdp/rdpview.cpp:306
+#: rdp/rdpview.cpp:534
 #, kde-format
-msgctxt "@title:dialog"
-msgid "Account Problems"
-msgstr "账户问题"
-
-#: rdp/rdpview.cpp:307
-#, kde-format
-msgctxt "@label"
+msgctxt "@info"
 msgid ""
-"The provided account is not allowed to log in to this machine. Please "
-"contact your system administrator."
-msgstr "提供的账户不允许登录此机器。请联系您的系统管理员。"
+"NTLM is turned off for this host. Turn it on in the host settings unless the "
+"domain controller can be reached."
+msgstr ""
+"此主机的 NTLM 已关闭。除非可以访问域控制器，否则请在主机设置中将其开启。"
 
-#: rdp/rdpview.cpp:312
+#: rdp/rdpview.cpp:537
 #, kde-format
-msgctxt "@title:dialog"
-msgid "Password Problems"
-msgstr "密码问题"
-
-#: rdp/rdpview.cpp:313
-#, kde-format
-msgctxt "@label"
+msgctxt "@info"
 msgid ""
-"Unable to login with the provided password. Please contact your system "
-"administrator to change it."
-msgstr "无法使用提供的密码登录。请联系您的系统管理员进行修改。"
+"Set the TLS security level in the host settings to “Any”. The server may not "
+"support the level selected."
+msgstr ""
+"请在主机设置中将 TLS 安全级别设为“任意”。服务器可能不支持之前选择的安全级别。"
 
-#: rdp/rdpview.cpp:319
-#, kde-format
-msgctxt "@title:dialog"
-msgid "Connection Lost"
-msgstr "连接丢失"
-
-#: rdp/rdpview.cpp:320
+#: rdp/rdpview.cpp:541
 #, kde-format
 msgctxt "@label"
-msgid "Lost connection to the server."
-msgstr "与服务器失去连接。"
+msgid "The server requires Network Level Authentication (NLA)."
+msgstr "服务器要求使用网络级身份验证 (NLA)。"
 
-#: rdp/rdpview.cpp:322
+#: rdp/rdpview.cpp:542
 #, kde-format
-msgctxt "@title:dialog"
-msgid "Could not Connect"
-msgstr "无法连接"
+msgctxt "@info"
+msgid "Enable NLA in the security settings for this host."
+msgstr "请在此主机的安全设置中启用网络级别身份验证 (NLA)。"
 
-#: rdp/rdpview.cpp:323
+#: rdp/rdpview.cpp:560
 #, kde-format
-msgctxt "@label"
-msgid "Could not connect to the server."
-msgstr "无法连接到服务器。"
+msgctxt "@info"
+msgid ""
+"Check the RD Gateway settings for this host. The gateway “%1” may be "
+"unreachable or reject the connection."
+msgstr "请检查此主机的 RD 网关设置。网关“%1”可能无法访问或拒绝连接。"
 
-#: rdp/rdpview.cpp:328
-#, kde-format
-msgctxt "@title:dialog"
-msgid "Server not Found"
-msgstr "找不到服务器"
-
-#: rdp/rdpview.cpp:329
+#: rdp/rdpview.cpp:567
 #, kde-format
 msgctxt "@label"
-msgid "Could not find the server."
-msgstr "无法找到服务器。"
+msgid "The remote computer did not finish starting the session in time."
+msgstr "远程计算机未能及时完成会话的启动。"
 
-#: rdp/rdpview.cpp:332
+#: rdp/rdpview.cpp:568
 #, kde-format
-msgctxt "@title:dialog"
-msgid "Connection Refused"
-msgstr "连接被拒绝"
+msgctxt "@info"
+msgid ""
+"The remote computer may still be starting up or be under heavy load. Wait a "
+"minute, then connect again."
+msgstr "远程计算机可能仍在启动中或负载较重。请稍等片刻，然后重新连接。"
 
-#: rdp/rdpview.cpp:333
-#, kde-format
-msgctxt "@label"
-msgid "The server refused the connection request."
-msgstr "服务器拒绝了连接请求。"
-
-#: rdp/rdpview.cpp:343
-#, kde-format
-msgctxt "@title:dialog"
-msgid "Connection Closed"
-msgstr "连接关闭"
-
-#: rdp/rdpview.cpp:348
-#, kde-format
-msgctxt "@title:dialog"
-msgid "Connection Failed"
-msgstr "连接失败"
-
-#: rdp/rdpview.cpp:349
+#: rdp/rdpview.cpp:573
 #, kde-format
 msgctxt "@label"
-msgid "An unknown error occurred"
-msgstr "发生了未知错误"
+msgid "The gateway does not allow this account to connect to “%1”."
+msgstr "网关不允许此账户连接到“%1”。"
 
-#: rdp/rdpview.cpp:360
+#: rdp/rdpview.cpp:576
 #, kde-format
-msgctxt "@title:dialog"
-msgid "Logon Error"
-msgstr "登录错误"
+msgctxt "@info"
+msgid ""
+"Try the full name of the computer. The gateway may only know it by that name."
+msgstr "尝试使用计算机的全名。网关可能只能通过此名称识别该计算机。"
 
-#: rdp/rdpviewfactory.cpp:26
+#: rdp/rdpview.cpp:577
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Ask the administrator of the gateway to allow this account and computer in "
+"its resource authorization policy."
+msgstr "请要求网关管理员在其资源授权策略中允许此账户和此计算机。"
+
+#: rdp/rdpview.cpp:581
+#, kde-format
+msgctxt "@label"
+msgid "The gateway does not allow this device to connect."
+msgstr "网关不允许此设备连接。"
+
+#: rdp/rdpview.cpp:583
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Ask the administrator of the gateway to check its connection authorization "
+"policy."
+msgstr "请要求网关管理员检查其连接授权策略。"
+
+#: rdp/rdpview.cpp:586
+#, kde-format
+msgctxt "@label"
+msgid "The gateway could not reach “%1”."
+msgstr "网关无法连接到“%1”。"
+
+#: rdp/rdpview.cpp:588
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Make sure the remote computer is running, and that the gateway can reach it "
+"by this name."
+msgstr "请确保远程计算机正在运行，并且网关能够通过此名称访问它。"
+
+#: rdp/rdpview.cpp:592
+#, kde-format
+msgctxt "@label"
+msgid "It accepted the connection, then refused to start a session."
+msgstr "远程计算机接受了连接，但随后拒绝启动会话。"
+
+#: rdp/rdpview.cpp:593
+#, kde-format
+msgctxt "@title connection error"
+msgid "Session refused"
+msgstr "会话被拒绝"
+
+#: rdp/rdpview.cpp:597
+#, kde-format
+msgctxt "@label"
+msgid "The server did not accept the options selected for this host."
+msgstr "服务器没有接受为此主机选择的选项。"
+
+#: rdp/rdpview.cpp:600
+#, kde-format
+msgctxt "@label"
+msgid "An administrator or another program disconnected this session."
+msgstr "管理员或其他程序已断开此会话。"
+
+#: rdp/rdpview.cpp:603
+#, kde-format
+msgctxt "@label"
+msgid "An administrator signed this session out."
+msgstr "管理员已退出此会话。"
+
+#: rdp/rdpview.cpp:606
+#, kde-format
+msgctxt "@label"
+msgid "The session was disconnected from the remote computer."
+msgstr "会话已与远程计算机断开连接。"
+
+#: rdp/rdpview.cpp:613
+#, kde-format
+msgctxt "@label"
+msgid "Disconnected because someone else connected to this session."
+msgstr "由于其他人连接到此会话，连接已断开。"
+
+#: rdp/rdpview.cpp:614
+#, kde-format
+msgctxt "@info"
+msgid "Reconnect to take the session back. This disconnects the other user."
+msgstr "重新连接以恢复会话，这将断开另一用户的连接。"
+
+#: rdp/rdpview.cpp:617
+#, kde-format
+msgctxt "@label"
+msgid "The session was closed after being idle for too long."
+msgstr "会话因长时间闲置而被关闭。"
+
+#: rdp/rdpview.cpp:618
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Reconnect to continue. The idle time limit is set by the administrator of "
+"the server."
+msgstr "重新连接以继续。闲置时间限制由服务器管理员设置。"
+
+#: rdp/rdpview.cpp:632
+#, kde-format
+msgctxt "@label"
+msgid "The remote computer reported a problem while logging in."
+msgstr "远程计算机在登录时报告了问题。"
+
+#: rdp/rdpview.cpp:633
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Check that this user may log in to the remote computer, and that the session "
+"is not busy."
+msgstr "请检查该用户是否可以登录到远程计算机，以及会话是否处于忙碌状态。"
+
+#: rdp/rdpview.cpp:1007
+#, kde-format
+msgctxt "@title:window"
+msgid "KRDC – Screen %1"
+msgstr "KRDC – 屏幕 %1"
+
+#: rdp/rdpviewfactory.cpp:112
 #, kde-format
 msgid "Connect to a Windows Remote Desktop (RDP)"
 msgstr "连接到 Windows 远程桌面(RDP)"
 
-#: rdp/rdpviewfactory.cpp:109
+#: rdp/rdpviewfactory.cpp:193
+#, kde-format
+msgctxt "@info %1 is a server address"
+msgid "This file requires a gateway, but its address “%1” is not valid."
+msgstr "此文件需要一个网关，但其地址“%1”无效。"
+
+#: rdp/rdpviewfactory.cpp:194
+#, kde-format
+msgctxt "@title:window"
+msgid "Invalid Gateway"
+msgstr "无效的网关"
+
+#: rdp/rdpviewfactory.cpp:203
+#, kde-format
+msgctxt "@info %1 is a server address"
+msgid ""
+"This file connects through the gateway “%1”, which could capture your login "
+"details. Continue only if you trust this file."
+msgstr ""
+"此文件通过网关“%1”连接，该网关可能会捕获您的登录信息。仅当您信任此文件时，才"
+"应继续。"
+
+#: rdp/rdpviewfactory.cpp:206
+#, kde-format
+msgctxt "@title:window"
+msgid "Use Gateway from File?"
+msgstr "使用文件中的网关？"
+
+#: rdp/rdpviewfactory.cpp:280
 #, kde-format
 msgid "New RDP Connection…"
 msgstr "新建 RDP 连接…"
 
-#: rdp/rdpviewfactory.cpp:120
+#: rdp/rdpviewfactory.cpp:291
 #, kde-format
 msgid ""
 "<html>Enter the address here. Port is optional.<br /><i>Example: "
@@ -1612,6 +2707,80 @@ msgid ""
 msgstr ""
 "<html>在此输入地址，端口是可选字段。<br /><i>示例：rdpserver:3389 (主机:端"
 "口)</i></html>"
+
+#: rdp/sharedfolderfield.cpp:18
+#, kde-format
+msgctxt "@item:inlistbox shared folder"
+msgid "Not shared"
+msgstr "不共享"
+
+#: rdp/sharedfolderfield.cpp:20
+#, kde-format
+msgctxt "@item:inlistbox shared folder"
+msgid "Removable drives"
+msgstr "可移动磁盘"
+
+#: rdp/sharedfolderfield.cpp:22
+#, kde-format
+msgctxt "@info:tooltip"
+msgid ""
+"USB drives and memory cards, including ones plugged in during the session. "
+"Network shares are not included."
+msgstr "U 盘和存储卡，包括在会话期间插入的此类设备。网络共享不包含在内。"
+
+#: rdp/sharedfolderfield.cpp:33
+#, kde-format
+msgctxt "@item:inlistbox shared folder"
+msgid "Downloads"
+msgstr "下载"
+
+#: rdp/sharedfolderfield.cpp:34
+#, kde-format
+msgctxt "@item:inlistbox shared folder"
+msgid "Documents"
+msgstr "文档"
+
+#: rdp/sharedfolderfield.cpp:36
+#, kde-format
+msgctxt "@item:inlistbox shared folder"
+msgid "Other Folder…"
+msgstr "其他文件夹…"
+
+#: rdp/sharedfolderfield.cpp:65
+#, kde-format
+msgctxt "@item:inlistbox shared folder, %1 a stored value"
+msgid "%1 (not supported)"
+msgstr "%1 (不支持)"
+
+#: rdp/sharedfolderfield.cpp:69
+#, kde-format
+msgctxt "@item:inlistbox shared folder, %1 its name, %2 its path"
+msgid "%1 (%2)"
+msgstr "%1 (%2)"
+
+#: rdp/sharedfolderfield.cpp:102
+#, kde-format
+msgctxt "@title:window"
+msgid "Choose Shared Folder"
+msgstr "选择共享文件夹"
+
+#: rdp/smartcardreaderfield.cpp:33
+#, kde-format
+msgctxt "@item:inlistbox smartcard reader, %1 is its saved name"
+msgid "%1 (not detected)"
+msgstr "%1 (没有检测到)"
+
+#: rdp/smartcardreaderfield.cpp:50
+#, kde-format
+msgctxt "@item:inlistbox smartcard reader"
+msgid "Not shared"
+msgstr "不共享"
+
+#: rdp/smartcardreaderfield.cpp:51
+#, kde-format
+msgctxt "@item:inlistbox smartcard reader"
+msgid "All readers"
+msgstr "所有读卡器"
 
 #: remotedesktopsmodel.cpp:112
 #, kde-format
@@ -1670,100 +2839,169 @@ msgctxt "Header of the connections list, where this entry comes from"
 msgid "Source"
 msgstr "源"
 
-#: vnc/vncclientthread.cpp:315
+#. i18n: ectx: property (whatsThis), widget (KComboBox, kcfg_Resolution)
+#: spice/spicepreferences.ui:86
 #, kde-format
-msgid "VNC authentication type is not supported."
-msgstr "不支持的 VNC 认证类型。"
+msgid ""
+"The resolution requested from the remote desktop. The guest must have spice-"
+"vdagent running for dynamic resize to work."
+msgstr ""
+"远程桌面请求的分辨率。要实现动态调整大小，客户端必须运行 spice-vdagent。"
 
-#: vnc/vncclientthread.cpp:332
+#. i18n: ectx: property (whatsThis), widget (QSpinBox, kcfg_Width)
+#: spice/spicepreferences.ui:160
 #, kde-format
-msgid "Server not found."
-msgstr "未找到服务器。"
+msgid ""
+"Custom desktop width. Only editable when Custom Resolution is selected above."
+msgstr "自定义桌面宽度。仅在上方选择“自定义分辨率”时可编辑。"
 
-#: vnc/vncclientthread.cpp:349 vnc/vncclientthread.cpp:423
+#. i18n: ectx: property (whatsThis), widget (QSpinBox, kcfg_Height)
+#: spice/spicepreferences.ui:192
 #, kde-format
-msgid "VNC authentication failed."
-msgstr "VNC 认证失败"
+msgid ""
+"Custom desktop height. Only editable when Custom Resolution is selected "
+"above."
+msgstr "自定义桌面高度。仅在上方选择“自定义分辨率”时可编辑。"
 
-#: vnc/vncclientthread.cpp:354
+#. i18n: ectx: property (text), widget (QCheckBox, kcfg_EnableAudio)
+#: spice/spicepreferences.ui:249
 #, kde-format
-msgid "VNC authentication failed because of too many authentication tries."
-msgstr "VNC 认证失败，因为连接尝试次数过多。"
+msgid "Enable &audio playback"
+msgstr "启用音频回放(&A)"
 
-#: vnc/vncclientthread.cpp:358
+#. i18n: ectx: property (toolTip), widget (QCheckBox, kcfg_EnableAudio)
+#: spice/spicepreferences.ui:252
 #, kde-format
-msgid "VNC server closed connection."
-msgstr "VNC 服务器端关闭了连接。"
+msgid "Play audio from the remote host on this machine."
+msgstr "通过本机播放来自远程主机的音频。"
 
-#: vnc/vncclientthread.cpp:365
+#. i18n: ectx: property (text), widget (QLabel, networkHeading)
+#: spice/spicepreferences.ui:295 vnc/vncpreferences.ui:275
+#, kde-format
+msgid "Network"
+msgstr "网络"
+
+#: spice/spiceview.cpp:90
+#, kde-format
+msgctxt "@label"
+msgid "This connection needs its connection file."
+msgstr "此连接需要其连接文件。"
+
+#: spice/spiceview.cpp:91
+#, kde-format
+msgctxt "@info"
+msgid "Open a new .vv file for this virtual machine."
+msgstr "为此虚拟机打开一个新的 .vv 文件。"
+
+#: spice/spiceview.cpp:883
+#, kde-format
+msgctxt "@info"
+msgid ""
+"The server rejected the password in the connection file, which may have "
+"expired. Open a new file, or enter the password."
+msgstr ""
+"服务器拒绝了连接文件中的密码，该密码可能已过期。请打开新文件，或输入密码。"
+
+#: spice/spiceview.cpp:885
+#, kde-format
+msgid "Authentication is required to connect to <b>%1</b>."
+msgstr "连接到 <b>%1</b> 需要身份验证。"
+
+#: spice/spiceview.cpp:955
+#, kde-format
+msgctxt "@label"
+msgid "The TLS handshake failed."
+msgstr "TLS 握手失败。"
+
+#: spice/spiceview.cpp:956
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Check whether the server accepts TLS only on a separate port, and that its "
+"certificate is trusted."
+msgstr "请检查服务器是否仅在独立端口上接受 TLS，且已信任其证书。"
+
+#: spice/spiceview.cpp:959
+#, kde-format
+msgctxt "@label"
+msgid "The server rejected the SPICE connection."
+msgstr "服务器拒绝了 SPICE 连接。"
+
+#: spice/spiceview.cpp:960
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Check that this port belongs to a SPICE server with a compatible protocol "
+"version."
+msgstr "请确认此端口属于运行着兼容协议版本的 SPICE 服务器。"
+
+#: spice/spiceview.cpp:970
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Make sure the virtual machine is running, and its SPICE display listens on "
+"this address."
+msgstr "请确保虚拟机正在运行，并且其 SPICE 显示监听此地址。"
+
+#: spice/spiceviewfactory.cpp:174
+#, kde-format
+msgctxt "@info %1 is a server address"
+msgid ""
+"This file connects through the proxy “%1”, which could intercept the "
+"session. Continue only if you trust this file."
+msgstr ""
+"此文件通过代理服务器“%1”连接，该代理服务器可能会拦截会话。仅当您信任此文件"
+"时，才应继续。"
+
+#: spice/spiceviewfactory.cpp:176
+#, kde-format
+msgctxt "@title:window"
+msgid "Use Proxy from File?"
+msgstr "使用文件中的代理服务器？"
+
+#: spice/spiceviewfactory.cpp:203
+#, kde-format
+msgid "New SPICE Connection…"
+msgstr "新建 SPICE 连接…"
+
+#: spice/spiceviewfactory.cpp:208
+#, kde-format
+msgid "Connect to a SPICE Remote Desktop"
+msgstr "连接到 SPICE 远程桌面"
+
+#: spice/spiceviewfactory.cpp:214
+#, kde-format
+msgid ""
+"<html>Enter the address here.<br /><i>Example: spice://myhost:5900</i></html>"
+msgstr "<html>在此输入地址。<br /><i>示例：spice://myhost:5900</i></html>"
+
+#: vnc/vncclientthread.cpp:357
 #, kde-format
 msgid "Disconnected: %1."
 msgstr "断开连接：%1."
 
-#: vnc/vncclientthread.cpp:570
+#: vnc/vncclientthread.cpp:578
 #, kde-format
 msgid "Reconnecting."
 msgstr "正在重新连接。"
 
-#: vnc/vncclientthread.cpp:638
+#: vnc/vncclientthread.cpp:678
 #, kde-format
 msgid "Reconnected."
 msgstr "已经重新连接。"
 
-#: vnc/vncclientthread.cpp:640
+#: vnc/vncclientthread.cpp:680
 #, kde-format
 msgid "Connected."
 msgstr "已连接."
 
-#. i18n: ectx: property (title), widget (QGroupBox, vncGroupBox)
-#: vnc/vncpreferences.ui:17
+#: vnc/vncclientthread.cpp:785
 #, kde-format
-msgid "Connection"
-msgstr "连接"
-
-#. i18n: ectx: property (text), widget (QLabel, connectionLabel)
-#: vnc/vncpreferences.ui:23
-#, kde-format
-msgid "Connection &type:"
-msgstr "连接类型(&T)："
-
-#. i18n: ectx: property (whatsThis), widget (KComboBox, kcfg_Quality)
-#: vnc/vncpreferences.ui:39
-#, kde-format
-msgid ""
-"Use this to specify the performance of your connection. Note that you should "
-"select the speed of the weakest link - even if you have a high speed "
-"connection, it will not help you if the remote computer uses a slow modem. "
-"Choosing a level of quality that is too high on a slow link will cause "
-"slower response times. Choosing a lower quality will increase latencies in "
-"high speed connections and results in lower image quality, especially in "
-"'Low Quality' mode."
-msgstr ""
-"使用此选项指定连接的性能。请注意，您应当选择最差的连接速度 - 就算您有高速连"
-"接，但如果对方使用慢的调制解调器，您的高速网络也起不到作用。在慢速连接上选择"
-"太高的质量将导致响应时间变缓。选择较低质量将增加高速连接的等待时间并导致较低"
-"的图像质量，特别是“低质量”模式。"
-
-#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Quality)
-#: vnc/vncpreferences.ui:43
-#, kde-format
-msgid "High Quality (LAN, direct connection)"
-msgstr "高质量(局域网、直接连接)"
-
-#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Quality)
-#: vnc/vncpreferences.ui:48
-#, kde-format
-msgid "Medium Quality (DSL, Cable, fast Internet)"
-msgstr "中质量(DSL、有线电视网、快速 Internet)"
-
-#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Quality)
-#: vnc/vncpreferences.ui:53
-#, kde-format
-msgid "Low Quality (Modem, ISDN, slow Internet)"
-msgstr "低质量(调制解调器、ISDN、慢速 Internet)"
+msgid "Server not found."
+msgstr "未找到服务器。"
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_Scaling)
-#: vnc/vncpreferences.ui:63
+#: vnc/vncpreferences.ui:55
 #, kde-format
 msgid "Scale to Size:"
 msgstr "缩放为大小："
@@ -1799,13 +3037,13 @@ msgid "Very Large (1600x1200)"
 msgstr "很大(1600x1200)"
 
 #. i18n: ectx: property (text), widget (QCheckBox, dont_copy_passwords)
-#: vnc/vncpreferences.ui:211
+#: vnc/vncpreferences.ui:244
 #, kde-format
 msgid "Don't copy passwords from supported password managers to remote hosts"
 msgstr "不将密码复制到远程主机上 (需密码管理器支持)"
 
 #. i18n: ectx: property (toolTip), widget (QCheckBox, dont_copy_passwords)
-#: vnc/vncpreferences.ui:214
+#: vnc/vncpreferences.ui:247
 #, kde-format
 msgid ""
 "Supported password managers (like KeePassXC) mark copied passwords with an "
@@ -1815,20 +3053,90 @@ msgstr ""
 "支持的密码管理器会对已复制的密码标记上“x-kde-passwordManagerHint”的附加 MIME "
 "类型，本功能会依此进行过滤。"
 
-#: vnc/vncview.cpp:240
+#. i18n: ectx: property (text), widget (QLabel, connectionLabel)
+#: vnc/vncpreferences.ui:282
+#, kde-format
+msgid "Connection &type:"
+msgstr "连接类型(&T)："
+
+#. i18n: ectx: property (whatsThis), widget (KComboBox, kcfg_Quality)
+#: vnc/vncpreferences.ui:298
+#, kde-format
+msgid ""
+"Use this to specify the performance of your connection. Note that you should "
+"select the speed of the weakest link - even if you have a high speed "
+"connection, it will not help you if the remote computer uses a slow modem. "
+"Choosing a level of quality that is too high on a slow link will cause "
+"slower response times. Choosing a lower quality will increase latencies in "
+"high speed connections and results in lower image quality, especially in "
+"'Low Quality' mode."
+msgstr ""
+"使用此选项指定连接的性能。请注意，您应当选择最差的连接速度 - 就算您有高速连"
+"接，但如果对方使用慢的调制解调器，您的高速网络也起不到作用。在慢速连接上选择"
+"太高的质量将导致响应时间变缓。选择较低质量将增加高速连接的等待时间并导致较低"
+"的图像质量，特别是“低质量”模式。"
+
+#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Quality)
+#: vnc/vncpreferences.ui:302
+#, kde-format
+msgid "High Quality (LAN, direct connection)"
+msgstr "高质量(局域网、直接连接)"
+
+#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Quality)
+#: vnc/vncpreferences.ui:307
+#, kde-format
+msgid "Medium Quality (DSL, Cable, fast Internet)"
+msgstr "中质量(DSL、有线电视网、快速 Internet)"
+
+#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Quality)
+#: vnc/vncpreferences.ui:312
+#, kde-format
+msgid "Low Quality (Modem, ISDN, slow Internet)"
+msgstr "低质量(调制解调器、ISDN、慢速 Internet)"
+
+#: vnc/vncview.cpp:265
 #, kde-format
 msgid "Access to the system requires a password."
 msgstr "访问此系统需要密码。"
 
-#: vnc/vncview.cpp:240
+#: vnc/vncview.cpp:265
 #, kde-format
 msgid "Authentication failed. Please try again."
 msgstr "认证失败，请再试一次。"
 
-#: vnc/vncview.cpp:266
+#: vnc/vncview.cpp:317
 #, kde-format
-msgid "VNC failure"
-msgstr "VNC 失败"
+msgid "VNC authentication failed because of too many authentication tries."
+msgstr "VNC 认证失败，因为连接尝试次数过多。"
+
+#: vnc/vncview.cpp:320
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Wait a few minutes. The server blocks logins for a while after several "
+"failed attempts."
+msgstr "请稍等几分钟。服务器在多次登录失败后会暂时阻止登录。"
+
+#: vnc/vncview.cpp:321
+#, kde-format
+msgctxt "@info"
+msgid "Then connect again and enter the password carefully."
+msgstr "然后重新连接并小心输入密码。"
+
+#: vnc/vncview.cpp:327
+#, kde-format
+msgctxt "@label"
+msgid ""
+"The server requires an authentication method that KRDC does not support."
+msgstr "服务器要求一种 KRDC 不支持的身份认证方式。"
+
+#: vnc/vncview.cpp:329
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Configure the VNC server to use standard VNC password authentication, or "
+"connect through an SSH tunnel."
+msgstr "配置 VNC 服务器使用标准的 VNC 密码身份认证，或通过 SSH 隧道连接。"
 
 #: vnc/vncviewfactory.cpp:47
 #, kde-format

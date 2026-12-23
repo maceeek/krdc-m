@@ -9,12 +9,15 @@
 #ifndef REMOTEVIEW_H
 #define REMOTEVIEW_H
 
+#include "connectionerror.h"
 #include "krdccore_export.h"
 
 #include <QClipboard>
 #include <QMap>
 #include <QUrl>
 #include <QWidget>
+
+#include <functional>
 
 #ifdef HAVE_WAYLAND
 #include "shortcutinhibition_p.h"
@@ -32,6 +35,9 @@ struct ModifierKey {
 
 class HostPreferences;
 class KModifierKeyInfo;
+class KPasswordDialog;
+class QScreen;
+class QWindow;
 
 /**
  * Generic widget that displays a remote framebuffer.
@@ -284,6 +290,9 @@ public:
      */
     RemoteStatus status();
 
+    /** Whether the user canceled a backend prompt. @see setCanceledByUser() */
+    bool canceledByUser() const;
+
     /**
      * @return the current url
      */
@@ -335,6 +344,12 @@ public Q_SLOTS:
      *           false when switching from fullscreen.
      */
     virtual void switchFullscreen(bool on);
+
+    /**
+     * Called when the full screen window is minimized or restored.
+     * Backends using additional top-level windows can mirror the state there.
+     */
+    virtual void setFullscreenMinimized(bool minimized);
 
     /**
      * Sends a QKeyEvent to the remote server.
@@ -389,15 +404,26 @@ Q_SIGNALS:
     void disconnectedError();
 
     /**
-     * Emitted when the view has a specific error.
+     * Emitted when connecting failed or an established connection ended.
+     * The view may still be alive; the application closes it.
      */
-    void errorMessage(const QString &title, const QString &message);
+    void connectionError(const ConnectionError &error);
+
+    /** Emitted when the backend starts and finishes restoring a dropped connection. */
+    void reconnectingChanged(bool reconnecting, const QString &details);
 
     /**
      * Emitted when the status of the view changed.
      * @param s the new status
      */
     void statusChanged(RemoteView::RemoteStatus s);
+
+    /**
+     * Emitted when a backend needs the main window to enter or restore full
+     * screen mode on a particular local screen.
+     * @param screen the local screen that should contain the main window
+     */
+    void fullScreenRequested(QScreen *screen);
 
     /**
      * Emitted when the password dialog is shown or hidden.
@@ -448,6 +474,15 @@ protected:
      */
     virtual void setStatus(RemoteStatus s);
 
+    /** Emits connectionError(). */
+    void reportError(const ConnectionError &error);
+
+    /** Call before quitting because the user canceled a prompt, so no error is shown. */
+    void setCanceledByUser();
+
+    /** Best guess of the failing stage from the current status. */
+    ConnectionError::Stage stageForCurrentStatus() const;
+
     QCursor localDefaultCursor() const;
 
     void unpressModifiers();
@@ -456,6 +491,7 @@ protected:
 
     QString m_host;
     int m_port;
+    bool m_canceledByUser = false;
     bool m_viewOnly;
     bool m_grabAllKeys;
     bool m_scale;
@@ -463,6 +499,7 @@ protected:
     QUrl m_url;
     qreal m_factor;
     QClipboard *m_clipboard;
+    quint64 m_clipboardSourceId;
     QMap<int, ModifierKey> m_modifiers;
     KModifierKeyInfo *m_modifierKeyInfo;
 
@@ -470,11 +507,16 @@ protected:
     std::unique_ptr<ShortcutInhibition> m_inhibition;
 #endif
 
+    bool passwordStorageEnabled() const;
+    void initializePasswordDialog(KPasswordDialog &dialog);
+    bool acceptPasswordDialog(const KPasswordDialog &dialog);
+
     QString readWalletPassword(bool fromUserNameOnly = false);
     void saveWalletPassword(const QString &password, bool fromUserNameOnly = false);
     void deleteWalletPassword(bool fromUserNameOnly = false);
     QString readWalletPasswordForKey(const QString &key);
-    void saveWalletPasswordForKey(const QString &key, const QString &password);
+    // Writes asynchronously. onSaved runs only on success while this view still exists.
+    void saveWalletPasswordForKey(const QString &key, const QString &password, std::function<void()> onSaved = {});
     void deleteWalletPasswordForKey(const QString &key);
 
     LocalCursorState m_localCursorState;
@@ -482,13 +524,14 @@ protected:
 #ifdef USE_SSH_TUNNEL
 private:
     SshTunnelThread *m_sshTunnelThread;
+    bool m_saveSshPassword = false;
 
     QString readWalletSshPassword();
     void saveWalletSshPassword();
 
 private Q_SLOTS:
     void sshRequestPassword(SshTunnelThread::PasswordRequestFlags flags);
-    void sshErrorMessage(const QString &message);
+    void sshErrorMessage(const QString &message, SshTunnelThread::Failure failure);
 #endif
 };
 

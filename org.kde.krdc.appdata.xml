@@ -44,7 +44,6 @@
   <name xml:lang="sr-ijekavianlatin">KRDC</name>
   <name xml:lang="sv">Fjärranslutning till skrivbord</name>
   <name xml:lang="tr">KDRC</name>
-  <name xml:lang="ug">KRDC</name>
   <name xml:lang="uk">KRDC</name>
   <name xml:lang="zh-CN">KRDC</name>
   <name xml:lang="zh-TW">KRDC</name>
@@ -165,6 +164,7 @@
     <mediatype>application/x-krdc</mediatype>
   </provides>
   <releases>
+    <release version="26.12.0" date="2026-12-10"/>
     <release version="26.08.3" date="2026-11-05"/>
     <release version="26.08.2" date="2026-10-08"/>
     <release version="26.08.1" date="2026-09-10"/>

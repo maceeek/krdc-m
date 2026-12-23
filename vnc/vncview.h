@@ -62,6 +62,7 @@ private:
     int m_buttonMask;
     bool m_quitFlag;
     bool m_firstPasswordTry;
+    bool m_savePassword = false;
     qreal m_horizontalFactor;
     qreal m_verticalFactor;
     int m_wheelRemainderV;
@@ -69,12 +70,13 @@ private:
     VncHostPreferences *m_hostPreferences;
     QImage m_frame;
     bool m_forceLocalCursor;
+    bool m_reconnecting = false;
 
 private Q_SLOTS:
     void updateImage(int x, int y, int w, int h);
     void setCut(const QString &text);
     void requestPassword(bool includingUsername);
-    void outputErrorMessage(const QString &message);
+    void outputErrorMessage(VncClientThread::FailureReason reason, const QString &details);
 };
 
 #endif

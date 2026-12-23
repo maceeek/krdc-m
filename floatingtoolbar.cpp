@@ -85,10 +85,10 @@ FloatingToolBar::FloatingToolBar(QWidget *parent, QWidget *anchorWidget)
     d->anchorWidget = anchorWidget;
 
     d->animTimer = new QTimer(this);
-    connect(d->animTimer, SIGNAL(timeout()), this, SLOT(animate()));
+    connect(d->animTimer, &QTimer::timeout, this, &FloatingToolBar::animate);
 
     d->autoHideTimer = new QTimer(this);
-    connect(d->autoHideTimer, SIGNAL(timeout()), this, SLOT(hide()));
+    connect(d->autoHideTimer, &QTimer::timeout, this, &FloatingToolBar::hide);
 
     // apply a filter to get notified when anchor changes geometry
     d->anchorWidget->installEventFilter(this);
@@ -164,6 +164,17 @@ void FloatingToolBar::hide()
     if (underMouse())
         return;
 
+    // Delay the hide() if an open popup is parented to this toolbar
+    const auto topLevels = QApplication::topLevelWidgets();
+    for (QWidget *w : topLevels) {
+        if (w != this && w->isVisible() && w->parentWidget() && isAncestorOf(w->parentWidget())) {
+            if (!d->sticky) {
+                d->autoHideTimer->start(autoHideTimeout);
+            }
+            return;
+        }
+    }
+
     if (d->visible) {
         QPoint diff;
         switch (d->anchorSide) {
@@ -188,10 +199,27 @@ void FloatingToolBar::hide()
     }
 }
 
+bool FloatingToolBar::event(QEvent *e)
+{
+    switch (e->type()) {
+    case QEvent::MouseButtonPress:
+    case QEvent::MouseMove:
+    case QEvent::MouseButtonRelease:
+        return QWidget::event(e);
+    default:
+        return QToolBar::event(e);
+    }
+}
+
 bool FloatingToolBar::eventFilter(QObject *obj, QEvent *e)
 {
     if (obj == d->anchorWidget && e->type() == QEvent::Resize) {
-        showAndAnimate();
+        // showAndAnimate() ignores calls while already showing, which would drop a
+        // resize that arrives mid-animation and leave the bar placed for the old size
+        if (d->animState == Showing)
+            d->reposition();
+        else
+            showAndAnimate();
         return true;
     }
 
@@ -388,7 +416,7 @@ void FloatingToolBarPrivate::reposition()
         endPosition = getInnerPoint();
     } else {
         currentPosition = getInnerPoint();
-        endPosition = getOuterPoint();
+        endPosition = getInnerPoint();
     }
     q->move(currentPosition);
 }

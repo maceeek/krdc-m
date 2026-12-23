@@ -20,7 +20,8 @@ jobs:
             base-devel git cmake ninja extra-cmake-modules kdoctools libvncserver \
             qt6-base qt6-wayland qtkeychain-qt6 libssh kbookmarks kcmutils kcompletion \
             kconfig kconfigwidgets kcoreaddons kcrash kdnssd kguiaddons ki18n kio \
-            knotifyconfig kstatusnotifieritem kwidgetsaddons kxmlgui wayland
+            knotifyconfig kstatusnotifieritem kwidgetsaddons kxmlgui libkscreen \
+            solid spice-gtk wayland
 
       # KRDC-M needs FreeRDP-M, which replaces the freerdp package of Arch Linux.
       # Build it with its PKGBUILD, makepkg does not run as root.
