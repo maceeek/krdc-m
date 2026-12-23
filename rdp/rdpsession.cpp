@@ -137,15 +137,18 @@ std::vector<LocalScreenGeometry> rdpScreenLayout(const QList<QScreen *> &screens
     std::vector<LocalScreenGeometry> result;
     result.reserve(screens.size());
 
-    QRect unitedLogicalGeometry;
     for (qsizetype id = 0; id < screens.size(); ++id) {
         QScreen *screen = screens.at(id);
         const QRect logicalRect = screen->geometry();
-        if (!unitedLogicalGeometry.isNull() && unitedLogicalGeometry.intersects(logicalRect)) {
+        // Compare with each screen, not with the bounds of all of them: a screen
+        // between two others is within the bounds, but does not mirror any.
+        const bool mirrored = std::any_of(result.cbegin(), result.cend(), [&logicalRect](const LocalScreenGeometry &geometry) {
+            return geometry.logicalRect.intersects(logicalRect);
+        });
+        if (mirrored) {
             qCWarning(KRDC) << "Skipping mirrored screen:" << id << "/" << screens.size();
             continue;
         }
-        unitedLogicalGeometry = unitedLogicalGeometry.united(logicalRect);
 
         // On fractional-scale Wayland, QScreen::devicePixelRatio() can describe
         // the integer HiDPI backing buffer rather than the configured output
@@ -1228,8 +1231,9 @@ int RdpSession::initializeMultiMonitor(rdpSettings *settings, RdpSession *sessio
     if (!freerdp_settings_set_pointer_len(settings, FreeRDP_MonitorIds, nullptr, monitors.size())) {
         return -1;
     }
-    for (auto monitor : monitors) {
-        if (!freerdp_settings_set_pointer_array(settings, FreeRDP_MonitorIds, monitor.orig_screen, &monitor.orig_screen)) {
+    // The ids are not contiguous when a mirrored screen was skipped.
+    for (size_t index = 0; index < monitors.size(); ++index) {
+        if (!freerdp_settings_set_pointer_array(settings, FreeRDP_MonitorIds, index, &monitors[index].orig_screen)) {
             return -1;
         }
     }

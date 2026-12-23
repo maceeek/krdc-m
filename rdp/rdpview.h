@@ -9,8 +9,7 @@
 #ifndef RDPVIEW_H
 #define RDPVIEW_H
 
-#include <QElapsedTimer>
-
+#include "rdppainting.h"
 #include "rdpsession.h"
 #include "remoteview.h"
 
@@ -106,18 +105,16 @@ private:
     std::shared_ptr<RdpSession> m_session;
 
     QCursor m_remoteCursor;
-    QElapsedTimer m_renderStatistics;
-    quint64 m_paintedFrames = 0;
-    qint64 m_paintNanoseconds = 0;
+    RdpRenderStatistics m_renderStatistics;
 
-    void createMonitorWindows();
+    void createMonitorWindows(int mainWindowMonitorId);
     void destroyMonitorWindows();
     void restoreMonitorWindowsIfNeeded();
     void showMonitorWindowFullScreen(QWidget *window);
-    QRect primaryMonitorRect() const;
+    const RdpSession::MonitorGeometry *mainWindowMonitor() const;
     QVector<QWidget *> m_monitorWindows;
     QHash<QWidget *, QPointer<QScreen>> m_monitorScreens;
-    QPointer<QScreen> m_primaryScreen;
+    QPointer<QScreen> m_mainScreen;
     QRect m_fullscreenMonitorRect;
     bool m_monitorWindowsMinimized = false;
 };

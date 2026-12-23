@@ -207,21 +207,12 @@ bool RdpView::startConnection()
                 saveWalletPassword(m_password);
             }
             if (m_hostPreferences->resolution() == RdpHostPreferences::Resolution::AllScreens) {
-                QScreen *primaryScreen = nullptr;
-                const auto screens = QGuiApplication::screens();
-                for (const auto &monitor : m_session->monitors()) {
-                    if (monitor.primary && monitor.id >= 0 && monitor.id < screens.size()) {
-                        primaryScreen = screens.at(monitor.id);
-                        break;
-                    }
-                }
-                m_primaryScreen = primaryScreen;
-                Q_EMIT fullScreenRequested(primaryScreen);
-
-                // The main window may already have entered full screen while
-                // the connection was being established. In that case the
-                // monitor geometry was not available to switchFullscreen().
-                if (window()->isFullScreen() && m_fullscreenMonitorRect.isEmpty()) {
+                if (!window()->isFullScreen()) {
+                    Q_EMIT fullScreenRequested(QGuiApplication::primaryScreen());
+                } else if (m_fullscreenMonitorRect.isEmpty()) {
+                    // The main window entered full screen while the connection
+                    // was being established, when the monitor geometry was not
+                    // available to switchFullscreen().
                     switchFullscreen(true);
                 }
             }
@@ -734,9 +725,14 @@ void RdpView::switchFullscreen(bool on)
     }
 
     if (on) {
-        m_fullscreenMonitorRect = primaryMonitorRect();
-        if (m_monitorWindows.isEmpty()) {
-            createMonitorWindows();
+        // The main window can be on any screen, e.g. when full screen is
+        // turned on again after moving it. It shows the monitor of that screen
+        // and the other monitors get windows of their own.
+        const auto monitor = mainWindowMonitor();
+        m_fullscreenMonitorRect = monitor ? monitor->virtualRect : QRect{};
+        m_mainScreen = monitor ? QGuiApplication::screens().value(monitor->id) : nullptr;
+        if (monitor && m_monitorWindows.isEmpty()) {
+            createMonitorWindows(monitor->id);
         }
     } else {
         destroyMonitorWindows();
@@ -762,7 +758,7 @@ void RdpView::setFullscreenMinimized(bool minimized)
     // another group restore.
     m_monitorWindowsMinimized = minimized;
     if (!minimized) {
-        Q_EMIT fullScreenRequested(m_primaryScreen ? m_primaryScreen.data() : QGuiApplication::primaryScreen());
+        Q_EMIT fullScreenRequested(m_mainScreen ? m_mainScreen.data() : QGuiApplication::primaryScreen());
     }
     for (QWidget *window : std::as_const(m_monitorWindows)) {
         if (minimized) {
@@ -809,38 +805,22 @@ void RdpView::paintEvent(QPaintEvent *event)
         return;
     }
 
-    if (!m_renderStatistics.isValid()) {
-        m_renderStatistics.start();
-    }
-    QElapsedTimer paintTimer;
-    paintTimer.start();
+    m_renderStatistics.begin();
     QPainter painter(this);
     painter.setClipRegion(event->region());
-    // Scale directly into the backing store. Setting DPR on a shared QImage
-    // or calling image.scaled() would allocate another full frame per paint.
     QRect sourceRect = image.rect();
     QSizeF targetSize = QSizeF(image.size()) / m_session->outputScale();
     if (!m_fullscreenMonitorRect.isEmpty()) {
         // The other monitors are painted by their RdpMonitorView.
-        sourceRect = m_fullscreenMonitorRect.intersected(image.rect());
+        sourceRect = m_fullscreenMonitorRect;
         targetSize = size();
     } else if (m_hostPreferences->scaleToSize()) {
         targetSize.scale(size(), Qt::KeepAspectRatio);
         painter.setRenderHint(QPainter::SmoothPixmapTransform);
     }
-    if (!sourceRect.isEmpty()) {
-        painter.drawImage(QRectF(QPointF(), targetSize), image, sourceRect);
-    }
+    paintRemoteRect(painter, targetSize, image, sourceRect);
     painter.end();
-    m_paintNanoseconds += paintTimer.nsecsElapsed();
-    ++m_paintedFrames;
-    if (m_renderStatistics.elapsed() >= 5000) {
-        qCInfo(KRDC) << "Render stats: paint FPS" << m_paintedFrames * 1000.0 / m_renderStatistics.elapsed() << "mean paint ms"
-                     << m_paintNanoseconds / 1000000.0 / m_paintedFrames << "source" << sourceRect.size() << "target" << targetSize << "DPR" << devicePixelRatio();
-        m_renderStatistics.restart();
-        m_paintedFrames = 0;
-        m_paintNanoseconds = 0;
-    }
+    m_renderStatistics.end(sourceRect.size(), targetSize, this);
 }
 
 void RdpView::handleKeyEvent(QKeyEvent *event)
@@ -967,20 +947,27 @@ void RdpView::showMonitorWindowFullScreen(QWidget *window)
     window->showFullScreen();
 }
 
-QRect RdpView::primaryMonitorRect() const
+const RdpSession::MonitorGeometry *RdpView::mainWindowMonitor() const
 {
     if (!m_session) {
-        return {};
+        return nullptr;
     }
 
     const auto &monitors = m_session->monitors();
-    const auto primary = std::find_if(monitors.cbegin(), monitors.cend(), [](const RdpSession::MonitorGeometry &monitor) {
-        return monitor.primary;
+    const auto id = QGuiApplication::screens().indexOf(window()->screen());
+    auto monitor = std::find_if(monitors.cbegin(), monitors.cend(), [id](const RdpSession::MonitorGeometry &monitor) {
+        return monitor.id == id;
     });
-    return primary == monitors.cend() ? QRect{} : primary->virtualRect;
+    if (monitor == monitors.cend()) {
+        // A screen that mirrors another one or was connected later.
+        monitor = std::find_if(monitors.cbegin(), monitors.cend(), [](const RdpSession::MonitorGeometry &monitor) {
+            return monitor.primary;
+        });
+    }
+    return monitor == monitors.cend() ? nullptr : &*monitor;
 }
 
-void RdpView::createMonitorWindows()
+void RdpView::createMonitorWindows(int mainWindowMonitorId)
 {
     destroyMonitorWindows();
     m_monitorWindowsMinimized = false;
@@ -997,9 +984,9 @@ void RdpView::createMonitorWindows()
     const auto screens = QGuiApplication::screens();
 
     for (const auto &monitor : monitors) {
-        // The primary monitor is rendered by the RdpView embedded in the
-        // full-screen KRDC main window.
-        if (monitor.primary) {
+        // This monitor is rendered by the RdpView embedded in the full-screen
+        // KRDC main window.
+        if (monitor.id == mainWindowMonitorId) {
             continue;
         }
 
@@ -1036,6 +1023,11 @@ void RdpView::createMonitorWindows()
         window->setGeometry(screen->geometry());
         m_monitorWindows.push_back(window);
         m_monitorScreens.insert(window, screen);
+        // The user can close the window, which deletes it.
+        connect(window, &QObject::destroyed, this, [this, window]() {
+            m_monitorWindows.removeOne(window);
+            m_monitorScreens.remove(window);
+        });
         showMonitorWindowFullScreen(window);
     }
 }

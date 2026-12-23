@@ -8,6 +8,8 @@
 #include <QCursor>
 #include <QWidget>
 
+#include "rdppainting.h"
+
 class RdpSession;
 class QFocusEvent;
 class QKeyEvent;
@@ -51,4 +53,5 @@ private:
     QRect m_remoteRect;
     QCursor m_remoteCursor;
     bool m_showLocalCursor = false;
+    RdpRenderStatistics m_renderStatistics;
 };

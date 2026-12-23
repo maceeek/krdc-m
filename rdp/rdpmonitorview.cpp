@@ -47,17 +47,12 @@ void RdpMonitorView::paintEvent(QPaintEvent *event)
         return;
     }
 
+    m_renderStatistics.begin();
     QPainter painter(this);
     painter.setClipRegion(event->region());
-    painter.setRenderHint(QPainter::SmoothPixmapTransform, false);
-
-    const QRect srcRect = m_remoteRect.intersected(image.rect());
-    if (srcRect.isEmpty()) {
-        return;
-    }
-
-    const QRect dstRect = rect();
-    painter.drawImage(dstRect, image, srcRect);
+    paintRemoteRect(painter, size(), image, m_remoteRect);
+    painter.end();
+    m_renderStatistics.end(m_remoteRect.size(), size(), this);
 }
 
 void RdpMonitorView::keyPressEvent(QKeyEvent *event)
