@@ -39,6 +39,7 @@ change during the session.
 KRDC 26.12.0 has these problems with *Use All Screens Resolution*, which KRDC-M
 fixes:
 
+- The server did not get the scale of each monitor, only that of the primary one.
 - With three or more monitors, one between two others could be left out.
 - Full screen turned on again while KRDC was on another monitor than the primary
   one left the primary monitor empty.

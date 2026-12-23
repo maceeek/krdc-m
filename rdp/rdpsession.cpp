@@ -1193,6 +1193,11 @@ int RdpSession::initializeMultiMonitor(rdpSettings *settings, RdpSession *sessio
     if (!freerdp_settings_set_monitor_def_array_sorted(settings, monitors.data(), monitors.size())) {
         return -1;
     }
+    // Without this, FreeRDP does not send the scale and size of each monitor, and the server uses the scale of the
+    // primary one for all of them.
+    if (!freerdp_settings_set_bool(settings, FreeRDP_HasMonitorAttributes, TRUE)) {
+        return -1;
+    }
 
     // FreeRDP moves the primary monitor to (0, 0). Build the framebuffer
     // geometry from the translated definitions rather than from Qt's local
