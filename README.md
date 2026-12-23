@@ -53,6 +53,16 @@ vsync measurement; a static desktop does not produce 60 paints per second.
 ## Installing on Arch Linux and CachyOS
 
 ```sh
+curl -fsSL https://raw.githubusercontent.com/maceeek/krdc-m/main/packaging/install.sh | bash
+```
+
+This installs KRDC-M, the client, and the FreeRDP-M library it needs, by building
+both from source. It replaces the `krdc` and `freerdp` packages: pacman asks about
+each of them, answer yes. Run it again to update.
+
+To install it manually, build the package from a clone of this repository:
+
+```sh
 cd packaging/archlinux
 makepkg -si
 ```
