@@ -24,6 +24,7 @@
 #include <freerdp/freerdp.h>
 #include <freerdp/version.h>
 
+class QScreen;
 class RdpClipboard;
 class RdpDisplay;
 class RdpGraphics;
@@ -132,6 +133,7 @@ public:
     Q_SIGNAL void sizeChanged();
 
     qreal outputScale() const;
+    qreal outputScale(const QScreen *screen) const;
 
     int port() const;
     void setPort(int port);

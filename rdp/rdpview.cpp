@@ -116,7 +116,8 @@ QSize RdpView::sizeHint() const
         return remoteSize.scaled(parentWidget()->size(), Qt::KeepAspectRatio);
     }
 
-    return remoteSize / m_session->outputScale();
+    // The window can still be on another screen while it changes to full screen.
+    return remoteSize / m_session->outputScale(m_fullscreenMonitorRect.isEmpty() ? screen() : m_mainScreen.data());
 }
 
 void RdpView::startQuittingConnection()

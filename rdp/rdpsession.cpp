@@ -1551,7 +1551,11 @@ void RdpSession::setSize(QSize size)
 
 qreal RdpSession::outputScale() const
 {
-    QScreen *screen = m_view->screen();
+    return outputScale(m_view->screen());
+}
+
+qreal RdpSession::outputScale(const QScreen *screen) const
+{
     if (!screen) {
         return m_view->devicePixelRatio();
     }
