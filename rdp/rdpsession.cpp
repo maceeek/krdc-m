@@ -87,6 +87,13 @@ QHash<QString, qreal> outputScaleFactors()
     return result;
 }
 
+// The logical size of a screen is rounded, e.g. 2560 pixels at 150 % are 1707 and not 1706.67. Multiplying it gives 2561,
+// so go to the nearest even number, which the pixel sizes of screens are.
+QSize screenPixelSize(const QSize &logicalSize, qreal scale)
+{
+    return QSize{qRound(logicalSize.width() * scale / 2), qRound(logicalSize.height() * scale / 2)} * 2;
+}
+
 int intervalGap(int firstStart, int firstLength, int secondStart, int secondLength)
 {
     return std::max(0, std::max(firstStart, secondStart) - std::min(firstStart + firstLength, secondStart + secondLength));
@@ -154,8 +161,7 @@ std::vector<LocalScreenGeometry> rdpScreenLayout(const QList<QScreen *> &screens
         // the integer HiDPI backing buffer rather than the configured output
         // scale. KScreen exposes the latter directly.
         const qreal scale = scaleFactors.value(screen->name(), screen->devicePixelRatio());
-        const QSize rdpSize{qRound(logicalRect.width() * scale), qRound(logicalRect.height() * scale)};
-        result.push_back({id, screen, logicalRect, QRect{QPoint{}, rdpSize}, scale, false});
+        result.push_back({id, screen, logicalRect, QRect{QPoint{}, screenPixelSize(logicalRect.size(), scale)}, scale, false});
     }
 
     auto primary = std::find_if(result.begin(), result.end(), [](const LocalScreenGeometry &geometry) {
@@ -1573,8 +1579,7 @@ bool RdpSession::start()
     switch (m_preferences->resolution()) {
     case RdpHostPreferences::Resolution::MatchScreen: {
         if (QScreen *screen = m_view->screen()) {
-            const QSize logicalSize = screen->geometry().size();
-            m_size = QSize{qRound(logicalSize.width() * scale), qRound(logicalSize.height() * scale)};
+            m_size = screenPixelSize(screen->geometry().size(), scale);
         }
         break;
     }
