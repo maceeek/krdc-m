@@ -26,7 +26,7 @@ update, restart KRDC if it is running.
 
 ## Manual installation on Arch Linux
 
-Install [FreeRDP-M](https://github.com/maceeek/freerdp-m#installing-on-arch-linux-and-cachyos)
+Install [FreeRDP-M](https://github.com/maceeek/freerdp-m#installation)
 (`freerdp-m-git`) first. Then build and install KRDC-M:
 
 ```bash
@@ -38,12 +38,13 @@ makepkg -si
 This builds the `main` branch of this repository, not your local changes, and
 replaces `krdc`.
 
-## VNC
+## VNC and SPICE
 
-VNC needs the optional package `libvncserver`:
+VNC needs the optional package `libvncserver`, SPICE needs `spice-gtk`. Install
+the ones you use:
 
 ```bash
-sudo pacman -S libvncserver
+sudo pacman -S libvncserver spice-gtk
 ```
 
 ## Building from source

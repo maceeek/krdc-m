@@ -82,7 +82,7 @@ cat <<EOF
 This is the client: it connects this computer to others.
 Start KRDC from the application menu.
 AV1 needs a server that supports it, e.g. $base_url/krdp-m
-Other servers use H.264 or RemoteFX. VNC needs the optional package libvncserver.
+Other servers use H.264 or RemoteFX. VNC needs the optional package libvncserver, SPICE spice-gtk.
 EOF
 if [[ $updating && $changed ]]; then
     printf '\nIf KRDC is running, it is still the previous version. Restart it.\n'
