@@ -19,6 +19,7 @@
 #include <KWindowSystem>
 
 #include <QChar>
+#include <QDialog>
 #include <QDir>
 #include <QEvent>
 #include <QInputDialog>
@@ -267,6 +268,14 @@ bool RdpView::startConnection()
     return true;
 }
 
+// The dialogs block the main window. Without this, a click on it hides them behind it, and KRDC seems to hang while
+// connecting. A parent widget would do the same, but would delete a dialog on the stack.
+static void keepAbove(QDialog &dialog, const QWidget *view)
+{
+    dialog.winId(); // creates the window handle
+    dialog.windowHandle()->setTransientParent(view->window()->windowHandle());
+}
+
 void RdpView::onAuthRequested()
 {
     if (m_quitting) {
@@ -289,6 +298,7 @@ void RdpView::onAuthRequested()
     dialog->setDomain(m_domain);
     dialog->setPassword(m_password);
 
+    keepAbove(*dialog, this);
     if (!dialog->exec()) {
         setCanceledByUser();
         return;
@@ -343,6 +353,7 @@ void RdpView::onGatewayAuthRequested()
     dialog.setUsername(m_session->gatewayUser());
     dialog.setDomain(m_session->gatewayDomain());
 
+    keepAbove(dialog, this);
     if (!dialog.exec()) {
         setCanceledByUser();
         return;
@@ -371,6 +382,7 @@ void RdpView::onVerifyCertificate(RdpSession::CertificateResult *ret, const QStr
 
     dialog.setButtons(KStandardGuiItem::cont(), KGuiItem(), KStandardGuiItem::cancel());
 
+    keepAbove(dialog, this);
     const auto result = static_cast<KMessageDialog::ButtonType>(dialog.exec());
     if (result == KMessageDialog::Cancel) {
         setCanceledByUser();
@@ -403,6 +415,7 @@ void RdpView::onVerifyChangedCertificate(RdpSession::CertificateResult *ret, con
 
     dialog.setButtons(KStandardGuiItem::cont(), KGuiItem(), KStandardGuiItem::cancel());
 
+    keepAbove(dialog, this);
     const auto result = static_cast<KMessageDialog::ButtonType>(dialog.exec());
     if (result == KMessageDialog::Cancel) {
         setCanceledByUser();
