@@ -23,6 +23,7 @@
 #include <QMouseEvent>
 #include <QScreen>
 #include <QThreadPool>
+#include <QVarLengthArray>
 
 #ifdef HAVE_KRB5
 #include <krb5.h>
@@ -1302,11 +1303,17 @@ BOOL RdpSession::endPaint(rdpContext *context)
 
     // The views only see published frames: publish before telling them which
     // parts changed.
-    session->m_completedFrames.publish(session->m_videoBuffer);
-    const QSize size = session->size();
+    QVarLengthArray<QRect, 64> changes;
     for (INT32 x = 0; x < ninvalid; x++) {
         auto &rgn = cinvalid[x];
-        auto rect = QRect{rgn.x, rgn.y, rgn.w, rgn.h};
+        changes.append(QRect{rgn.x, rgn.y, rgn.w, rgn.h});
+    }
+    // Refer to the buffer GDI draws into: resizeDisplay() can be replacing
+    // m_videoBuffer on another thread, without the update lock held here.
+    const QImage frame(gdi->primary_buffer, gdi->width, gdi->height, gdi->stride, QImage::Format_RGB32);
+    session->m_completedFrames.publish(frame, changes);
+    const QSize size = session->size();
+    for (const QRect &rect : std::as_const(changes)) {
         Q_EMIT session->rectangleUpdated(rect, size);
     }
 
